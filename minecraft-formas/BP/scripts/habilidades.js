@@ -137,7 +137,13 @@ export const HABILIDADES = {
   creeper(j) {
     // Resistencia V = inmune un instante, para no morir con la propia explosión.
     j.addEffect("resistance", 20, { amplifier: 4, showParticles: false });
-    j.dimension.createExplosion(j.location, 3, { source: j, breaksBlocks: world.gameRules.mobGriefing });
+    const breaksBlocks = world.gameRules.mobGriefing;
+    try {
+      j.dimension.createExplosion(j.location, 3, { source: j, breaksBlocks });
+    } catch {
+      // Algunas versiones no aceptan a un jugador como origen: explota igual, sin autor.
+      j.dimension.createExplosion(j.location, 3, { breaksBlocks });
+    }
   },
 
   spider(j) {
@@ -180,7 +186,7 @@ export const HABILIDADES = {
     for (let i = 0; i < 3; i++) {
       system.runTimeout(() => {
         if (!j.isValid) return;
-        lanzar(j, "minecraft:small_fireball", 1.5);
+        lanzar(j, "formas:bola_fuego", 1.5);
         sonido(j, "mob.blaze.shoot");
       }, i * 6);
     }
