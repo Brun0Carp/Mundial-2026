@@ -2,7 +2,7 @@
 // Uso: node tools/build.mjs   → también crea dist/MonarcaUmbral.mcaddon
 import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url"; import { execFileSync } from "node:child_process";
 import { MOBS, RANKS } from "../BP/scripts/mobs.js"; import { MODELS, FIT } from "./models.mjs";
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), VER = [0, 2, 0], ENGINE = [1, 21, 90];
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), VER = [0, 3, 0], ENGINE = [1, 21, 90];
 const J = (p, o) => { const f = path.join(ROOT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof o === "string" ? o : JSON.stringify(o, null, 1) + "\n"); };
 for (const d of ["RP", "BP/entities", "BP/items", "BP/recipes", "BP/texts"]) fs.rmSync(path.join(ROOT, d), { recursive: true, force: true });
 
@@ -21,8 +21,8 @@ const noise = (x, y, s) => { const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7
 // ───────── Manifiestos ─────────
 const U = { bp: "336dc84e-9ba2-4e0f-9a8a-de5ac31cfca4", bd: "e0c1bb5f-6cdb-4e5e-896c-36fe530af23d", bs: "9939c638-8560-4f58-b990-47b5a8bd714c", rp: "46707bb2-3e6c-456e-bfc4-bef58145073a", rr: "79edba60-0715-4545-8ca8-a978619a64bd" };
 const meta = { authors: ["Monarca Umbral"] };
-J("BP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.2 [Comportamiento]", description: "Sube de nivel, despierta y haz surgir un ejército de sombras.", uuid: U.bp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "data", uuid: U.bd, version: VER }, { type: "script", language: "javascript", uuid: U.bs, entry: "scripts/main.js", version: VER }], dependencies: [{ uuid: U.rp, version: VER }, { module_name: "@minecraft/server", version: "2.0.0" }, { module_name: "@minecraft/server-ui", version: "2.0.0" }], metadata: meta });
-J("RP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.2 [Recursos]", description: "Modelos, iconos y partículas originales.", uuid: U.rp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "resources", uuid: U.rr, version: VER }], metadata: meta });
+J("BP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.3 [Comportamiento]", description: "Sube de nivel, despierta y haz surgir un ejército de sombras.", uuid: U.bp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "data", uuid: U.bd, version: VER }, { type: "script", language: "javascript", uuid: U.bs, entry: "scripts/main.js", version: VER }], dependencies: [{ uuid: U.rp, version: VER }, { module_name: "@minecraft/server", version: "2.0.0" }, { module_name: "@minecraft/server-ui", version: "2.0.0" }], metadata: meta });
+J("RP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.3 [Recursos]", description: "Modelos, iconos y partículas originales.", uuid: U.rp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "resources", uuid: U.rr, version: VER }], metadata: meta });
 
 // ───────── Entidades ─────────
 const other = (v, op) => ({ test: "is_family", subject: "other", operator: op, value: v });
@@ -118,9 +118,19 @@ rec("daga", [" A", "AI", "S "].map((r) => r.padEnd(2)), { A: "minecraft:amethyst
 const lang = [...Object.entries(items).map(([k, v]) => `item.umbral:${k}=${v}`), ...Object.entries(MOBS).map(([k, m]) => `entity.umbral:s_${k}.name=Sombra de ${m.n}`)].join("\n") + "\n";
 for (const p of ["RP", "BP"]) { J(`${p}/texts/languages.json`, ["en_US", "es_ES", "es_MX"]); for (const l of ["en_US", "es_ES", "es_MX"]) J(`${p}/texts/${l}.lang`, lang); }
 
+// ───────── Diagnóstico sin scripts ─────────
+// Si el paquete carga pero los scripts no arrancan, el jugador nunca recibe la etiqueta y ve este aviso.
+J("BP/functions/tick.json", { values: ["umbral_aviso"] });
+J("BP/functions/umbral_aviso.mcfunction", `scoreboard objectives add umbral_t dummy
+scoreboard players add @a[tag=!umbral_ok] umbral_t 1
+execute as @a[tag=!umbral_ok,scores={umbral_t=300}] run titleraw @s actionbar {"rawtext":[{"text":"§cMonarca Umbral: scripts apagados"}]}
+execute as @a[tag=!umbral_ok,scores={umbral_t=300..}] run tellraw @s {"rawtext":[{"text":"§c[Monarca Umbral] El paquete cargó, pero tu Minecraft no puede ejecutar sus scripts. Actualiza el juego a 1.21.90 o superior."}]}
+scoreboard players set @a[tag=!umbral_ok,scores={umbral_t=300..}] umbral_t 0
+`);
+
 // ───────── Empaquetado ─────────
-fs.rmSync(path.join(ROOT, "dist"), { recursive: true, force: true }); fs.mkdirSync(path.join(ROOT, "dist"));
-const out = path.join(ROOT, "dist/MonarcaUmbral_v0.2.mcaddon"), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "umbral-"));
+fs.mkdirSync(path.join(ROOT, "dist"), { recursive: true }); for (const f of fs.readdirSync(path.join(ROOT, "dist"))) if (f.endsWith(".mcaddon")) fs.rmSync(path.join(ROOT, "dist", f));
+const out = path.join(ROOT, "dist/MonarcaUmbral_v0.3.mcaddon"), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "umbral-"));
 for (const [d, n] of [["BP", "MonarcaUmbral_BP"], ["RP", "MonarcaUmbral_RP"]]) fs.cpSync(path.join(ROOT, d), path.join(tmp, n), { recursive: true });
 execFileSync("zip", ["-q", "-r", "-X", "-D", out, "."], { cwd: tmp }); fs.rmSync(tmp, { recursive: true });
 console.log(Object.keys(MOBS).length, "sombras ·", (fs.statSync(out).size / 1024).toFixed(0), "KB");

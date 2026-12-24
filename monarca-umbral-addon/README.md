@@ -4,12 +4,16 @@ Add-on original para **Minecraft Bedrock** (celular, tablet, consola con importa
 
 Es una obra propia inspirada en el género de "cazadores que suben de nivel": nombre, textos, rangos, modelos, iconos y texturas son originales.
 
-## Instalar en el celular
+## La forma más fácil: mundo listo
 
-1. Descarga `dist/MonarcaUmbral_v0.2.mcaddon`.
+Abre `dist/MonarcaUmbral_v0.3.mcworld` con Minecraft. Se añade a tu lista de mundos con el add-on ya incluido y activado.
+
+## Instalar en un mundo tuyo
+
+1. Descarga `dist/MonarcaUmbral_v0.3.mcaddon`.
 2. Ábrelo con Minecraft (Archivos → tocar el archivo → *Abrir con Minecraft*) y espera el aviso de importación completada.
-3. Crea o edita un mundo → **Paquetes de comportamiento** → activa *Monarca Umbral v0.2*. Comprueba que en **Paquetes de recursos** también esté activo.
-4. Entra al mundo: debe salir el título «MONARCA UMBRAL v0.2 activo» y recibirás tres objetos.
+3. Crea o edita un mundo → **Paquetes de comportamiento** → activa *Monarca Umbral v0.3*. Comprueba que en **Paquetes de recursos** también esté activo.
+4. Entra al mundo: debe salir el título «MONARCA UMBRAL v0.3 activo» y recibirás tres objetos.
 
 Requiere Minecraft **1.21.90 o superior**. No hacen falta funciones experimentales. Haz una copia del mundo antes de añadirlo a una partida importante.
 

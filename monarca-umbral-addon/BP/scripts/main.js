@@ -6,9 +6,9 @@ import { initFx, marks, damage } from "./fx.js";
 import { initShadows, infoOf, ownerOf, onShadowDeath, onShadowHit, meleeDamage, addEcho, extract, recallAll, summonBest, activeOf, shadowXp } from "./shadows.js";
 import { cast, cycle } from "./skills.js";
 import { initTrial, awaken } from "./trial.js";
-import { openMain, giveKit } from "./menus.js";
+import { openMain, openStart, giveKit } from "./menus.js";
 
-export const VERSION = "0.2";
+export const VERSION = "0.3";
 const lastHit = new Map(); // id del enemigo → { pid, rec, t }: para muertes por caída, fuego, etc.
 
 // ───────── Daño ─────────
@@ -80,13 +80,14 @@ world.afterEvents.playerBreakBlock.subscribe((ev) => questAdd(ev.player, "m", 1)
 // ───────── Entrada y salida ─────────
 const greeted = new Set();
 function welcome(player) {
-  greeted.add(player.id);
+  greeted.add(player.id); player.addTag("umbral_ok"); // la función de diagnóstico busca esta etiqueta
   const p = getP(player), first = !p.given;
   p.mana = Math.min(p.mana, maxMana(p));
   giveKit(player); // solo entrega lo que falte
   p.given = true; save(player); applyStats(player);
   player.onScreenDisplay.setTitle("§5§lMONARCA UMBRAL", { subtitle: `§dv${VERSION} activo`, fadeInDuration: 10, stayDuration: 60, fadeOutDuration: 20 });
   player.sendMessage(`§5[Sistema]§r Monarca Umbral §dv${VERSION}§r está funcionando.`);
+  if (!p.started) system.runTimeout(() => { if (ok(player)) openStart(player); }, 60);
   if (first) player.sendMessage("§5[Sistema]§r Has sido elegido como §dCazador§r. Pon el §5Núcleo del Sistema§r en tu mano y mantén pulsada la pantalla para abrir tu ventana de estado.");
 }
 world.afterEvents.playerSpawn.subscribe(({ player }) => applyStats(player));

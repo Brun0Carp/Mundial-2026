@@ -1,11 +1,11 @@
 // Ventanas del Sistema.
-import { ItemStack } from "@minecraft/server";
+import { ItemStack, system } from "@minecraft/server";
 import { ActionFormData, ModalFormData, MessageFormData } from "@minecraft/server-ui";
 import { MOBS, RANKS, rankOf } from "./mobs.js";
-import { getP, save, STATS, gradeOf, className, xpNeed, maxMana, maxActive, maxStore, applyStats, quests } from "./player.js";
+import { getP, save, STATS, gradeOf, className, xpNeed, maxMana, maxActive, maxStore, applyStats, quests, setLevel } from "./player.js";
 import { SKILLS, usable } from "./skills.js";
 import { activeOf, isOut, label, need, power, meleeDamage, recallAll, recallRec, release, setMode, shadowName, shadowXp, summon, summonBest } from "./shadows.js";
-import { startTrial, inTrial } from "./trial.js";
+import { startTrial, inTrial, awaken } from "./trial.js";
 import { attempt, heal, hpOf, ok } from "./util.js";
 
 const MODES = { agresivo: "Agresivo (atacan a todo monstruo)", defensivo: "Defensivo (solo te protegen)", quieto: "Guardia (vigilan su posición)" };
@@ -18,6 +18,23 @@ async function pick(pl, title, body, items) {
   if (!r.canceled && ok(pl)) await items[r.selection][1]?.();
 }
 export const openMain = (pl) => guard(main(pl));
+
+/** Primera ventana: sale sola y, si el jugador está ocupado (chat, inventario...), se reintenta. */
+export const openStart = (pl) => guard(start(pl));
+async function start(pl, tries = 60) {
+  const r = await new ActionFormData().title("§5MONARCA UMBRAL").body("El Sistema te ha elegido.\n\n§dInicio rápido§r: nivel 10, ya despierto y con tres sombras (zombi, araña y esqueleto).\n\n§7Desde cero§r: nivel 1. Despiertas en el nivel 10.\n")
+    .button("§5Inicio rápido\n§8Con sombras desde ya").button("Empezar desde cero").show(pl);
+  if (!ok(pl)) return;
+  if (r.canceled) { if (r.cancelationReason === "UserBusy" && tries > 0) system.runTimeout(() => { if (ok(pl)) guard(start(pl, tries - 1)); }, 40); return; }
+  getP(pl).started = true;
+  if (r.selection === 0) quickStart(pl); else save(pl);
+}
+export function quickStart(pl) {
+  const p = getP(pl); p.started = true;
+  setLevel(pl, 10); if (!p.cls) awaken(pl);
+  for (const t of ["zombie", "spider", "skeleton"]) p.sh.push({ i: p.next++, t, l: 5, x: 0, n: "", down: 0 });
+  save(pl); summonBest(pl);
+}
 
 async function main(pl) {
   const p = getP(pl), g = gradeOf(p.lvl), h = hpOf(pl);
