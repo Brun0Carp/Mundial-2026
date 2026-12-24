@@ -1,0 +1,35 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "umbral:daga"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " A",
+   "AI",
+   "S "
+  ],
+  "key": {
+   "A": {
+    "item": "minecraft:amethyst_shard"
+   },
+   "I": {
+    "item": "minecraft:iron_ingot"
+   },
+   "S": {
+    "item": "minecraft:stick"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:amethyst_shard"
+   }
+  ],
+  "result": {
+   "item": "umbral:daga"
+  }
+ }
+}

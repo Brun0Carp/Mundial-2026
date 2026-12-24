@@ -1,0 +1,33 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "umbral:s_cave_spider",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/umbral/cave_spider"
+   },
+   "geometry": {
+    "default": "geometry.umbral.cave_spider"
+   },
+   "animations": {
+    "base": "animation.umbral.base",
+    "attack": "animation.umbral.attack"
+   },
+   "scripts": {
+    "scale": "0.65",
+    "animate": [
+     "base",
+     {
+      "attack": "variable.attack_time > 0.0"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.umbral"
+   ]
+  }
+ }
+}

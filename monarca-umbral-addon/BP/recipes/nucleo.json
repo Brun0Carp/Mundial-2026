@@ -1,0 +1,32 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "umbral:nucleo"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " A ",
+   "ACA",
+   " A "
+  ],
+  "key": {
+   "A": {
+    "item": "minecraft:amethyst_shard"
+   },
+   "C": {
+    "item": "minecraft:coal"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:amethyst_shard"
+   }
+  ],
+  "result": {
+   "item": "umbral:nucleo"
+  }
+ }
+}

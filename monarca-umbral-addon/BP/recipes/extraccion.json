@@ -1,0 +1,35 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "umbral:extraccion"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "BAB",
+   "ACA",
+   "BAB"
+  ],
+  "key": {
+   "A": {
+    "item": "minecraft:amethyst_shard"
+   },
+   "B": {
+    "item": "minecraft:bone"
+   },
+   "C": {
+    "item": "minecraft:coal"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:amethyst_shard"
+   }
+  ],
+  "result": {
+   "item": "umbral:extraccion"
+  }
+ }
+}

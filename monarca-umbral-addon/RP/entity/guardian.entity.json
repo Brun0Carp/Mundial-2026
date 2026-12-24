@@ -1,0 +1,35 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "umbral:s_guardian",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/umbral/guardian"
+   },
+   "geometry": {
+    "default": "geometry.umbral.guardian"
+   },
+   "animations": {
+    "base": "animation.umbral.base",
+    "attack": "animation.umbral.attack",
+    "float": "animation.umbral.float"
+   },
+   "scripts": {
+    "scale": "0.75",
+    "animate": [
+     "base",
+     {
+      "attack": "variable.attack_time > 0.0"
+     },
+     "float"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.umbral"
+   ]
+  }
+ }
+}

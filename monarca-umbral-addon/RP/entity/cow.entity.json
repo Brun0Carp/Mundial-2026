@@ -1,0 +1,33 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "umbral:s_cow",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/umbral/cow"
+   },
+   "geometry": {
+    "default": "geometry.umbral.cow"
+   },
+   "animations": {
+    "base": "animation.umbral.base",
+    "attack": "animation.umbral.attack"
+   },
+   "scripts": {
+    "scale": "0.66",
+    "animate": [
+     "base",
+     {
+      "attack": "variable.attack_time > 0.0"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.umbral"
+   ]
+  }
+ }
+}

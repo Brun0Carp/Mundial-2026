@@ -1,0 +1,35 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "umbral:filo"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   " AD",
+   "ADA",
+   "GA "
+  ],
+  "key": {
+   "A": {
+    "item": "minecraft:amethyst_shard"
+   },
+   "D": {
+    "item": "minecraft:diamond"
+   },
+   "G": {
+    "item": "umbral:daga"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:amethyst_shard"
+   }
+  ],
+  "result": {
+   "item": "umbral:filo"
+  }
+ }
+}

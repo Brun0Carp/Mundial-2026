@@ -1,0 +1,35 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "umbral:artes"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "PAP",
+   "ACA",
+   "PAP"
+  ],
+  "key": {
+   "A": {
+    "item": "minecraft:amethyst_shard"
+   },
+   "P": {
+    "item": "minecraft:paper"
+   },
+   "C": {
+    "item": "minecraft:coal"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:amethyst_shard"
+   }
+  ],
+  "result": {
+   "item": "umbral:artes"
+  }
+ }
+}

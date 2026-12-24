@@ -1,0 +1,35 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "umbral:s_ender_dragon",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/umbral/ender_dragon"
+   },
+   "geometry": {
+    "default": "geometry.umbral.ender_dragon"
+   },
+   "animations": {
+    "base": "animation.umbral.base",
+    "attack": "animation.umbral.attack",
+    "float": "animation.umbral.float"
+   },
+   "scripts": {
+    "scale": "0.95",
+    "animate": [
+     "base",
+     {
+      "attack": "variable.attack_time > 0.0"
+     },
+     "float"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.umbral"
+   ]
+  }
+ }
+}

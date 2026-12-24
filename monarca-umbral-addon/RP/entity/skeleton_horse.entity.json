@@ -1,0 +1,33 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "umbral:s_skeleton_horse",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/umbral/skeleton_horse"
+   },
+   "geometry": {
+    "default": "geometry.umbral.skeleton_horse"
+   },
+   "animations": {
+    "base": "animation.umbral.base",
+    "attack": "animation.umbral.attack"
+   },
+   "scripts": {
+    "scale": "0.753",
+    "animate": [
+     "base",
+     {
+      "attack": "variable.attack_time > 0.0"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.umbral"
+   ]
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:item": {
+  "description": {
+   "identifier": "umbral:daga",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": "umbral_daga",
+   "minecraft:display_name": {
+    "value": "item.umbral:daga"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:damage": 8,
+   "minecraft:durability": {
+    "max_durability": 900
+   },
+   "minecraft:hand_equipped": true,
+   "minecraft:enchantable": {
+    "slot": "sword",
+    "value": 15
+   },
+   "minecraft:can_destroy_in_creative": false,
+   "minecraft:tags": {
+    "tags": [
+     "minecraft:is_sword"
+    ]
+   },
+   "minecraft:repairable": {
+    "repair_items": [
+     {
+      "items": [
+       "minecraft:amethyst_shard"
+      ],
+      "repair_amount": 200
+     }
+    ]
+   }
+  }
+ }
+}

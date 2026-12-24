@@ -1,0 +1,150 @@
+# Monarca Umbral
+
+Add-on original para **Minecraft Bedrock** (celular, tablet, consola con importación y PC). Subes de nivel, repartes estadísticas, despiertas como invocador y haces surgir como sombras a los enemigos que derrotas. Las 89 sombras cubren todos los mobs del juego y cada una tiene una habilidad exclusiva.
+
+Es una obra propia inspirada en el género de "cazadores que suben de nivel": nombre, textos, rangos, modelos, iconos y texturas son originales.
+
+## Instalar en el celular
+
+1. Descarga `dist/MonarcaUmbral.mcaddon`.
+2. Ábrelo con Minecraft (Archivos → tocar el archivo → *Abrir con Minecraft*) y espera el aviso de importación completada.
+3. Crea o edita un mundo → **Paquetes de comportamiento** → activa *Monarca Umbral*. El paquete de recursos se activa solo; si no, actívalo también.
+
+Requiere Minecraft **1.26.10 o superior**. No hacen falta funciones experimentales. Haz una copia del mundo antes de añadirlo a una partida importante.
+
+## Cómo se juega
+
+| Objeto | Usar (mantener pulsado) | Agachado + usar |
+|---|---|---|
+| **Núcleo del Sistema** | Abre el menú | — |
+| **Sello de Extracción** | «¡Surge!»: intenta alzar los ecos a 12 bloques | Invoca o guarda a todo el ejército |
+| **Sello de Artes** | Lanza el arte elegida | Cambia de arte |
+
+Los recibes al entrar. Si los pierdes: `/umbral:menu` → Tienda → *Recuperar Núcleo y Sellos* (gratis).
+
+1. **Niveles 1–9.** Derrota mobs y completa el entrenamiento diario. Cada nivel da 3 puntos para Fuerza, Agilidad, Vitalidad, Inteligencia o Percepción.
+2. **Nivel 10.** Menú → *Prueba del Despertar*: tres oleadas. Al ganarla eres **Invocador Umbral**.
+3. **Extracción.** Los enemigos que derrotes (tú o tus sombras) dejan un eco durante 60 s, con 3 intentos. Los más fuertes se resisten más.
+4. **Nivel 40.** Te conviertes en **Soberano Umbral** y desbloqueas *Eclipse del Soberano*.
+
+Rango del cazador: E → D (10) → C (20) → B (35) → A (50) → S (70) → S+ (90).
+
+### Rangos de las sombras
+
+| Rango | Nivel | Vida | Daño |
+|---|---|---|---|
+| Eco | 1 | x1 | x1 |
+| Colmillo | 10 | x1.4 | x1.2 |
+| Centinela | 20 | x1.9 | x1.45 (habilidades un 20 % más rápidas) |
+| Verdugo | 35 | x2.6 | x1.75 |
+| Señor de Guerra | 50 | x3.5 | x2.1 (habilidades un 25 % más potentes) |
+| Tirano | 70 | x4.8 | x2.5 |
+| Astro Oscuro | 90 | x6.5 | x3 |
+
+Suben de nivel luchando. También puedes hacer que una absorba a otra. Si caen, regresan a los 5 s gastando tu maná; sin maná, tardan 60 s. No rompen bloques ni dañan a jugadores con habilidades de área.
+
+### Comandos
+
+- `/umbral:menu` — abre el Sistema (sin trucos)
+- `/umbral:nivel 40` — sube a ese nivel (requiere trucos)
+- `/umbral:despertar` — despierta sin la prueba (requiere trucos)
+
+## Habilidades
+
+![Las 89 sombras](docs/sombras.png)
+
+| Sombra de | Habilidad | Tipo | Efecto |
+|---|---|---|---|
+| Zombi | Mordida Desgarradora | al golpear | Muerde y deja al enemigo sangrando. |
+| Aldeano Zombi | Contagio | al golpear | La mordida infecta y se propaga a los enemigos cercanos. |
+| Momia | Maldición de Sequía | al golpear | Reseca al enemigo: lo debilita y le roba velocidad. |
+| Ahogado | Tridente Abisal | a distancia | Lanza un tridente de agua oscura que empuja. |
+| Zombi Helado | Garra Glacial | al golpear | Congela al enemigo en el sitio y le causa daño por frío. |
+| Piglin Zombificado | Venganza de la Horda | al golpear | Cada golpe enfurece a todas tus sombras cercanas. |
+| Esqueleto | Flecha Perforante | a distancia | Dispara una flecha oscura que atraviesa en línea. |
+| Esqueleto Glacial | Flecha Escarchada | a distancia | Flecha helada que ralentiza mucho. |
+| Esqueleto Pantanoso | Flecha de Esporas | a distancia | La flecha estalla en una nube tóxica. |
+| Esqueleto Reseco | Flecha del Desierto | a distancia | Quita la fuerza y nubla la vista. |
+| Esqueleto del Wither | Tajo Marchito | al golpear | Su espada marchita el cuerpo del enemigo. |
+| Fantasma | Picado Nocturno | a distancia | Se lanza en picado y golpea muy fuerte. |
+| Caballo Esqueleto | Galope Fúnebre | a distancia | Embiste e invoca una descarga sobre el objetivo. |
+| Caballo Zombi | Coz Putrefacta | al golpear | Patea lejos al enemigo y le pudre la herida. |
+| Nautilo Zombi | Embate Coralino | a distancia | Carga con su concha y astilla la armadura del enemigo. |
+| Camello Momia | Tormenta de Arena | a distancia | Levanta arena que ciega y daña a todos alrededor. |
+| Zoglin | Furia Ciega | al golpear | Cornea a todo lo que tiene cerca. |
+| Araña | Telaraña y Ponzoña | al golpear | Lanza una telaraña que atrapa y ralentiza, y su mordida envenena. |
+| Araña de Cueva | Veneno Letal | al golpear | Veneno concentrado que se acumula con cada mordida. |
+| Lepisma | Enjambre Roedor | al golpear | Aparece una plaga que muerde muchas veces seguidas. |
+| Endermite | Parásito del Vacío | al golpear | Se incrusta en el enemigo y lo teletransporta sin control. |
+| Abeja | Aguijón Real | al golpear | Pica con veneno y te cura con miel. |
+| Creeper | Detonación Umbral | a distancia | Explota sin morir y sin romper bloques. |
+| Slime | Cuerpo Pegajoso | al golpear | Rebota al enemigo y lo deja pegado al suelo. |
+| Cubo de Magma | Salto Volcánico | a distancia | Cae sobre el enemigo y deja un charco ardiente. |
+| Cubo de Azufre | Gas Sulfúrico | a distancia | Suelta un gas que marea y corroe. |
+| Enderman | Paso Fantasma | a distancia | Aparece a la espalda del enemigo y asesta un golpe crítico. |
+| Bruja | Caldero Maldito | a distancia | Lanza una pócima al azar: veneno, debilidad, fuego o ceguera. |
+| Guardián | Rayo Marino | a distancia | Rayo continuo que aumenta su daño. |
+| Guardián Anciano | Maldición del Océano | a distancia | Rayo potente que agota y marca al objetivo. |
+| Shulker | Proyectil Ingrávido | a distancia | Eleva al enemigo por los aires para que caiga. |
+| Crujidor | Raíces del Jardín Pálido | al golpear | Raíces que inmovilizan y drenan vida. |
+| Brisa | Carga de Viento | a distancia | Ráfaga que lanza muy alto a un grupo de enemigos. |
+| Warden | Estallido Sónico | a distancia | Onda que atraviesa todo y sume en la oscuridad. |
+| Saqueador | Ráfaga de Ballesta | a distancia | Dispara tres virotes seguidos. |
+| Vindicador | Hacha del Verdugo | al golpear | Ejecuta a los enemigos con menos de una cuarta parte de vida. |
+| Evocador | Colmillos del Suelo | a distancia | Hilera de colmillos que brota bajo los enemigos. |
+| Vex | Estocada Espectral | a distancia | Atraviesa al enemigo tres veces ignorando obstáculos. |
+| Devastador | Rugido Demoledor | a distancia | Rugido que aturde y arroja a todos a su alrededor. |
+| Blaze | Trío Ígneo | a distancia | Tres bolas de fuego que incendian. |
+| Ghast | Llanto Explosivo | a distancia | Bola de fuego que explota a gran distancia. |
+| Piglin | Codicia Dorada | al golpear | Cada tanto arranca oro del enemigo para ti. |
+| Piglin Bruto | Golpe Brutal | al golpear | Hachazo que rompe la guardia: el enemigo recibe más daño. |
+| Hoglin | Colmillada Ascendente | al golpear | Lanza al enemigo por los aires y lo remata al caer. |
+| Lavagante | Manto de Lava | pasiva | Te da resistencia al fuego y quema a los enemigos próximos. |
+| Wither | Tríada de la Ruina | a distancia | Tres cráneos que explotan y marchitan en área. |
+| Dragón del End | Aliento del Vacío | a distancia | Aliento que deja una gran zona de energía destructiva. |
+| Gólem de Hierro | Puño de Coloso | al golpear | Eleva al enemigo, atrae la atención y te protege. |
+| Gólem de Nieve | Ventisca | a distancia | Metralla de nieve que daña y frena. |
+| Gólem de Cobre | Pararrayos Viviente | a distancia | Descarga que salta entre varios enemigos. |
+| Aldeano | Trato Justo | pasiva | De vez en cuando consigue esmeraldas y Esencia para ti. |
+| Vendedor Ambulante | Pócima de Viajero | pasiva | Te vuelve invisible un momento si estás malherido y te cura. |
+| Vaca | Leche Purificadora | pasiva | Elimina tus efectos negativos. |
+| Champivaca | Estofado Vital | pasiva | Quita el hambre y suelta esporas que confunden al enemigo. |
+| Cerdo | Embestida Glotona | a distancia | Embiste y se cura con lo que muerde. |
+| Oveja | Vellón Protector | pasiva | Te envuelve en lana que absorbe daño. |
+| Gallina | Pluma Ligera | pasiva | Evita que te hagas daño al caer y bombardea con huevos. |
+| Conejo | Patada Lunar | al golpear | Patadas veloces y te presta su salto. |
+| Caballo | Carga de Caballería | a distancia | Carga que derriba y te contagia su velocidad. |
+| Burro | Coz Terca | al golpear | Patea hacia atrás y se vuelve casi inamovible. |
+| Mula | Lomo de Hierro | pasiva | Carga con parte del castigo: protege a todas las sombras. |
+| Cabra | Topetazo Montés | a distancia | Embestida que lanza lejísimos. |
+| Llama | Escupitajo Ácido | a distancia | Escupe y corroe la defensa. |
+| Llama Mercader | Lluvia de Escupitajos | a distancia | Escupe a varios enemigos a la vez. |
+| Camello | Pisotón del Desierto | a distancia | Pisotea y sacude el suelo. |
+| Olfateador | Olfato Ancestral | pasiva | Desentierra semillas y revela enemigos ocultos. |
+| Lobo | Instinto de Jauría | al golpear | Hace más daño por cada sombra aliada cercana y provoca sangrado. |
+| Gato | Nueve Vidas | al golpear | Araña y cura a la sombra aliada más herida. |
+| Ocelote | Acecho Felino | a distancia | Salta desde las sombras con daño doble si la víctima está sana. |
+| Zorro | Ladrón Astuto | a distancia | Salta sobre su presa y a veces roba objetos. |
+| Panda | Rodada Aplastante | a distancia | Rueda por encima del enemigo y lo aturde. |
+| Oso Polar | Zarpazo Ártico | al golpear | Zarpazo amplio que hiela a los que tiene delante. |
+| Loro | Eco Burlón | a distancia | Imita ruidos aterradores que espantan al enemigo. |
+| Murciélago | Beso Vampírico | al golpear | Drena vida al enemigo y te la entrega. |
+| Armadillo | Coraza Rodante | al golpear | Se enrolla y devuelve el golpe con púas. |
+| Allay | Melodía Azul | pasiva | Canción que regenera tu maná y sana a tus sombras. |
+| Ghast Feliz | Nube Benévola | pasiva | Te regenera y hace caer suavemente a los aliados. |
+| Rana | Lengua Látigo | a distancia | Atrapa a distancia y arrastra al enemigo hacia ella. |
+| Renacuajo | Potencial Latente | al golpear | Débil, pero aprende rápido y te da experiencia extra. |
+| Bacalao | Coletazo | al golpear | Bofetada húmeda que apaga la fuerza del rival. |
+| Salmón | Salto a Contracorriente | a distancia | Sale disparado como un torpedo. |
+| Pez Tropical | Destello Tropical | a distancia | Un estallido de color que deslumbra a varios enemigos. |
+| Pez Globo | Púas Tóxicas | a distancia | Se infla y envenena a todos los que están cerca. |
+| Calamar | Tinta Cegadora | a distancia | Chorro de tinta que deja a ciegas. |
+| Calamar Brillante | Tinta Luminosa | a distancia | Marca al objetivo y te da visión nocturna. |
+| Delfín | Gracia Marina | a distancia | Nado y velocidad para ti, y un golpe sónico al enemigo. |
+| Tortuga | Caparazón Ancestral | pasiva | Te cubre con un caparazón que reduce mucho el daño. |
+| Ajolote | Regeneración Rosada | al golpear | Muerde y te regenera a ti y al ejército. |
+| Nautilo | Espiral Marina | a distancia | Remolino que arrastra a los enemigos hacia el centro. |
+
+## Desarrollo
+
+`BP/scripts/mobs.js` contiene el catálogo (vida, daño, habilidad) y `tools/models.mjs` los modelos. Tras editar, ejecuta `node tools/build.mjs` para regenerar los paquetes y el `.mcaddon`. `python3 tools/preview.py salida.png` dibuja los modelos sin abrir el juego.
