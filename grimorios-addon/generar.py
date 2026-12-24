@@ -7,7 +7,7 @@ from datos import G
 from arte import textura, geometria, estrella
 from vista import render, pose
 A=Path(__file__).parent; OUT=A/"build"; BP=OUT/"Grimorios_BP"; RP=OUT/"Grimorios_RP"
-VER=[1,0,0]; MIN=[1,21,90]
+VER=[1,1,0]; MIN=[1,21,90]
 shutil.rmtree(OUT,ignore_errors=True)
 def J(p,o): p.parent.mkdir(parents=True,exist_ok=True); p.write_text(json.dumps(o,ensure_ascii=False,indent=1),"utf-8")
 U=lambda k:str(uuid.uuid5(uuid.NAMESPACE_URL,"grimorios-estelares/"+k))
@@ -16,14 +16,14 @@ RAREZA={3:"common",4:"rare",5:"epic"}; TONO=dict(fuego="§6",agua="§9",tierra="
 # --- manifiestos ---
 J(BP/"manifest.json",{"format_version":2,"header":{"name":"Grimorios Estelares","description":"10 grimorios 3D con 40 hechizos (comportamiento)","uuid":U("bp"),"version":VER,"min_engine_version":MIN},
  "modules":[{"type":"data","uuid":U("bpd"),"version":VER},{"type":"script","language":"javascript","entry":"scripts/main.js","uuid":U("bps"),"version":VER}],
- "dependencies":[{"uuid":U("rp"),"version":VER},{"module_name":"@minecraft/server","version":"2.0.0"}]})
+ "dependencies":[{"uuid":U("rp"),"version":VER},{"module_name":"@minecraft/server","version":"2.0.0"},{"module_name":"@minecraft/server-ui","version":"2.0.0"}]})
 J(RP/"manifest.json",{"format_version":2,"header":{"name":"Grimorios Estelares (recursos)","description":"Modelos, texturas y animaciones","uuid":U("rp"),"version":VER,"min_engine_version":MIN},
  "modules":[{"type":"resources","uuid":U("rpd"),"version":VER}]})
 # --- objetos ---
-def item(i,rareza,stack):
+def item(i,rareza,stack,nombre):
     J(BP/f"items/{i}.json",{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":f"grim:{i}","menu_category":{"category":"equipment"}},
-      "components":{"minecraft:icon":f"grim_{i}","minecraft:max_stack_size":stack,"minecraft:display_name":{"value":f"grim.item.{i}"},"minecraft:rarity":rareza}}})
-textos={"grim.item.sellado":"Grimorio Sellado","entity.grim:libro.name":"Grimorio"}; iconos={}
+      "components":{"minecraft:icon":f"grim_{i}","minecraft:max_stack_size":stack,"minecraft:display_name":{"value":nombre},"minecraft:rarity":rareza}}})
+textos={"entity.grim:libro.name":"Grimorio"}; iconos={}
 libros={}
 (RP/"textures/entity").mkdir(parents=True); (RP/"textures/items").mkdir(parents=True); (RP/"textures/particle").mkdir(parents=True)
 geos={n:geometria(n) for n in(3,4,5)}
@@ -35,15 +35,14 @@ def icono(tex,n):
 for i,g in enumerate(G):
     k,nom,n,col,*_=g; tex=textura(g); tex.save(RP/f"textures/entity/grim_{k}.png",optimize=True)
     ic=icono(tex,n); ic.putalpha(ic.getchannel("A").point(lambda v:255 if v>110 else 0)); ic.save(RP/f"textures/items/grim_{k}.png")
-    item(k,RAREZA[n],1); iconos[f"grim_{k}"]={"textures":f"textures/items/grim_{k}"}; textos[f"grim.item.{k}"]=nom
+    item(k,RAREZA[n],1,nom); iconos[f"grim_{k}"]={"textures":f"textures/items/grim_{k}"};
     libros[k]={"i":i,"nombre":nom,"estrella":n,"color":[round(c/255,2) for c in col],"tono":TONO[k]}
-gs=("sellado","",4,(120,230,255),(60,60,84),(150,150,170),["orbe"]*4)
-ic=icono(textura(gs),4); d=ImageDraw.Draw(ic); ic.putalpha(ic.getchannel("A").point(lambda v:255 if v>110 else 0))
-d.line((6,15,26,17),fill=(150,150,165,255),width=2); d.line((15,3,17,28),fill=(110,110,125,255),width=2); d.rectangle((13,13,19,19),fill=(235,190,70,255),outline=(120,80,20,255))
-ic.save(RP/"textures/items/grim_sellado.png"); iconos["grim_sellado"]={"textures":"textures/items/grim_sellado"}; item("sellado","uncommon",16)
+gs=("grimorios","",4,(120,230,255),(96,44,128),(240,196,84),["orbe"]*4)   # libro cerrado
+ic=icono(textura(gs),4); ic.putalpha(ic.getchannel("A").point(lambda v:255 if v>110 else 0))
+ic.save(RP/"textures/items/grim_grimorios.png"); iconos["grim_grimorios"]={"textures":"textures/items/grim_grimorios"}; item("grimorios","uncommon",16,"Grimorios")
 J(RP/"textures/item_texture.json",{"resource_pack_name":"grimorios","texture_name":"atlas.items","texture_data":iconos})
-J(BP/"recipes/sellado.json",{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"grim:sellado"},"tags":["crafting_table"],"unlock":[{"item":"minecraft:book"}],
-  "pattern":["ALA","LBL","ADA"],"key":{"A":{"item":"minecraft:amethyst_shard"},"L":{"item":"minecraft:lapis_lazuli"},"B":{"item":"minecraft:book"},"D":{"item":"minecraft:diamond"}},"result":{"item":"grim:sellado"}}})
+J(BP/"recipes/grimorios.json",{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"grim:grimorios"},"tags":["crafting_table"],"unlock":[{"item":"minecraft:book"}],
+  "pattern":["ALA","LBL","ADA"],"key":{"A":{"item":"minecraft:amethyst_shard"},"L":{"item":"minecraft:lapis_lazuli"},"B":{"item":"minecraft:book"},"D":{"item":"minecraft:diamond"}},"result":{"item":"grim:grimorios"}}})
 # --- entidad del libro flotante ---
 prop=lambda t,df,**k:{"type":t,"default":df,"client_sync":True,**k}
 J(BP/"entities/libro.json",{"format_version":"1.21.90","minecraft:entity":{"description":{"identifier":"grim:libro","is_spawnable":False,"is_summonable":True,

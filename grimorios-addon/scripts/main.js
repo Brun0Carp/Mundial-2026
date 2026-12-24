@@ -1,4 +1,5 @@
 import { world, system, ItemStack, GameMode } from "@minecraft/server";
+import { ActionFormData } from "@minecraft/server-ui";
 import { LIBROS } from "./libros.js";
 import { HECHIZOS } from "./hechizos.js";
 import { LIBRO, V, chispa, circulo, sello, sonido, seguro, cargarTemporales } from "./magia.js";
@@ -89,24 +90,40 @@ function sortear(minimo = 3) {
   const lista = IDS.filter((k) => LIBROS[k].estrella === rareza);
   return lista[Math.floor(Math.random() * lista.length)];
 }
-function romperSello(p) {
+function romperSello(p, elegido) {
   const eq = p.getComponent("minecraft:equippable"), it = eq.getEquipment("Mainhand");
-  if (it?.typeId !== "grim:sellado") return;
+  if (it?.typeId !== "grim:grimorios") return;
   if (p.getGameMode() !== GameMode.Creative) {
     if (it.amount > 1) { it.amount--; eq.setEquipment("Mainhand", it); } else eq.setEquipment("Mainhand", undefined);
   }
-  const k = sortear(), b = LIBROS[k], d = p.dimension;
+  const k = elegido ?? sortear(), b = LIBROS[k], d = p.dimension;
   const resto = p.getComponent("minecraft:inventory").container.addItem(new ItemStack("grim:" + k, 1));
   if (resto) d.spawnItem(resto, p.location);
   sello(d, p.location, b.color, 4); circulo(d, V.mas(p.location, { x: 0, y: 1.2, z: 0 }), b.color, 2);
   for (let i = 0; i < 24; i++) chispa(d, V.mas(p.location, { x: Math.cos(i) * 1.2, y: i * 0.1, z: Math.sin(i) * 1.2 }), b.color, 0.35);
   sonido(d, b.estrella === 5 ? "mob.enderdragon.growl" : b.estrella === 4 ? "random.toast" : "random.levelup", p.location, 1, 0.8);
   p.sendMessage(`${b.tono}§l${b.nombre}§r §7te ha elegido. Estrella de ${b.estrella} puntas.`);
-  if (b.estrella === 5) world.sendMessage(`§4§l¡Un grimorio prohibido ha despertado!§r §7${p.name} obtuvo ${b.tono}${b.nombre}§7.`);
+  if (b.estrella === 5 && !elegido) world.sendMessage(`§4§l¡Un grimorio prohibido ha despertado!§r §7${p.name} obtuvo ${b.tono}${b.nombre}§7.`);
 }
 
+/** En creativo, el libro "Grimorios" abre un menu para elegir cualquiera. */
+async function elegir(p) {
+  const f = new ActionFormData().title("Grimorios").body("Elige un grimorio:");
+  for (const k of IDS) f.button(`${LIBROS[k].nombre}\nEstrella de ${LIBROS[k].estrella} puntas`, `textures/items/grim_${k}`);
+  const r = await f.show(p);
+  if (!r.canceled && p.isValid) romperSello(p, IDS[r.selection]);
+}
+/** La primera vez que alguien entra al mundo recibe un libro "Grimorios". */
+world.afterEvents.playerSpawn.subscribe(({ player: p, initialSpawn }) => {
+  if (!initialSpawn || p.getDynamicProperty("grim:bienvenida")) return;
+  const resto = p.getComponent("minecraft:inventory").container.addItem(new ItemStack("grim:grimorios", 1));
+  if (resto) p.dimension.spawnItem(resto, p.location);
+  p.setDynamicProperty("grim:bienvenida", true);
+  p.sendMessage("§d§lGrimorios§r §7está activo: tienes un libro nuevo en tu inventario. Selecciónalo y mantén pulsada la pantalla.");
+});
+
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack }) => {
-  if (itemStack.typeId === "grim:sellado") return romperSello(p);
+  if (itemStack.typeId === "grim:grimorios") return p.getGameMode() === GameMode.Creative ? elegir(p) : romperSello(p);
   const tipo = enMano(p);
   if (!tipo || itemStack.typeId !== "grim:" + tipo) return;
   const e = estado(p);

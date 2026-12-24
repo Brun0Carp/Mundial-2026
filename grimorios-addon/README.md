@@ -15,7 +15,7 @@ Diez libros de magia 3D originales, con 40 hechizos. La estrella en relieve de l
 - El maná se recupera solo (8 por segundo). En creativo no se gasta.
 
 ## Conseguir
-- **Grimorio Sellado:** se fabrica en la mesa y al usarlo te toca un grimorio al azar: 3 puntas 75 %, 4 puntas 20 %, 5 puntas 5 %.
+- **Grimorios** (libro cerrado, `grim:grimorios`): recibes uno la primera vez que entras al mundo y puedes fabricar más en la mesa. En creativo abre un menú para elegir; en supervivencia te toca un grimorio al azar: 3 puntas 75 %, 4 puntas 20 %, 5 puntas 5 %.
 
   | | | |
   |---|---|---|
