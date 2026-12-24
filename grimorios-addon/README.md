@@ -1,11 +1,14 @@
 # Grimorios Estelares (Minecraft Bedrock 1.21.90 o superior)
 
-Versión 0.3. Diez libros de magia 3D originales, con 40 hechizos animados. La estrella en relieve de la tapa indica la rareza.
+Versión 0.4. Diez libros de magia 3D originales, con 40 hechizos animados. La estrella en relieve de la tapa indica la rareza.
 
 ![Vista previa](vista-previa.png)
 
 ## Instalar
-1. Descarga `Grimorios_v0.3.mcaddon` en el celular y ábrelo con Minecraft.
+**Lo más fácil:** abre `Grimorios_v0.4_mundo.mcworld`. Importa un mundo creativo con el add-on ya activado.
+
+**En un mundo tuyo:**
+1. Descarga `Grimorios_v0.4.mcaddon` en el celular y ábrelo con Minecraft.
 2. Al crear o editar un mundo, activa **Grimorios Estelares** en *Paquetes de comportamiento* y comprueba que también esté activo en *Paquetes de recursos*. No necesita experimentos.
 
 ## Usar
@@ -70,6 +73,7 @@ Versión 0.3. Diez libros de magia 3D originales, con 40 hechizos animados. La e
 | Hueso (`grim:hueso`) | 5 | Coraza Ósea | 45 | Armadura de costillas que daña al contacto |
 
 ## Versiones
+- **0.4:** mundo listo para jugar con el add-on activado; cada paquete ahora requiere al otro.
 - **0.3:** libro más grande y detallado (tamaño ajustable), menú para elegir hechizo, 40 modelos 3D animados.
 - **1.1 y 1.0:** primeras versiones, antes de cambiar la numeración.
 

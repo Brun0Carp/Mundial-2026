@@ -8,8 +8,8 @@ from arte import textura, geometria, estrella, simbolo
 import efectos
 from vista import render, pose
 A=Path(__file__).parent; OUT=A/"build"; BP=OUT/"Grimorios_BP"; RP=OUT/"Grimorios_RP"
-VERSION="0.3"            # la que ve el jugador
-VER=[1,3,0]              # interna: siempre debe subir (0.4 -> [1,4,0]) para que Minecraft reemplace la anterior
+VERSION="0.4"            # la que ve el jugador
+VER=[1,4,0]              # interna: siempre debe subir (0.5 -> [1,5,0]) para que Minecraft reemplace la anterior
 MIN=[1,21,90]
 shutil.rmtree(OUT,ignore_errors=True)
 def J(p,o): p.parent.mkdir(parents=True,exist_ok=True); p.write_text(json.dumps(o,ensure_ascii=False,indent=1),"utf-8")
@@ -21,7 +21,8 @@ J(BP/"manifest.json",{"format_version":2,"header":{"name":f"Grimorios Estelares 
  "modules":[{"type":"data","uuid":U("bpd"),"version":VER},{"type":"script","language":"javascript","entry":"scripts/main.js","uuid":U("bps"),"version":VER}],
  "dependencies":[{"uuid":U("rp"),"version":VER},{"module_name":"@minecraft/server","version":"2.0.0"},{"module_name":"@minecraft/server-ui","version":"2.0.0"}]})
 J(RP/"manifest.json",{"format_version":2,"header":{"name":f"Grimorios Estelares v{VERSION} (recursos)","description":"Modelos, texturas y animaciones","uuid":U("rp"),"version":VER,"min_engine_version":MIN},
- "modules":[{"type":"resources","uuid":U("rpd"),"version":VER}]})
+ "modules":[{"type":"resources","uuid":U("rpd"),"version":VER}],
+ "dependencies":[{"uuid":U("bp"),"version":VER}]})
 # --- objetos ---
 def item(i,rareza,stack,nombre):
     J(BP/f"items/{i}.json",{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":f"grim:{i}","menu_category":{"category":"equipment"}},
