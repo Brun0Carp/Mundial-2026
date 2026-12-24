@@ -4,6 +4,7 @@ import { MOBS, RANKS, rankOf, TIER_LEVEL } from "./mobs.js";
 import { now, ok, alive, attempt, clamp, dist, hpOf, mid, burst, smoke, spark, ring, sound, later, isShadow, FAMILY, DIMS, freeSpot } from "./util.js";
 import { getP, save, maxActive, maxStore } from "./player.js";
 import { run } from "./fx.js";
+import { plate } from "./ui.js";
 
 /** clave "idJugador|idSombra" → { e, pid, rec, cd, miss } */
 export const active = new Map();
@@ -16,7 +17,14 @@ export const alliesOf = (o) => (ok(o) ? activeOf(o.id).map((a) => a.e).filter(ok
 export const ownerOf = (e) => { const a = infoOf(e); return a && world.getAllPlayers().find((p) => p.id === a.pid); };
 export const isOut = (pid, rec) => active.has(keyOf(pid, rec.i));
 export const shadowName = (r) => r.n || MOBS[r.t].n;
-export const label = (r) => { const k = RANKS[rankOf(r.l)]; return `${k.c}${shadowName(r)} §7Nv.${r.l}\n${k.c}«${k.n}»`; };
+/** Actualiza la placa sobre la cabeza solo si algo cambió. */
+export function refresh(a, p) {
+  if (!ok(a.e)) return;
+  const h = hpOf(a.e); if (!h) return;
+  const t = plate(a.rec, shadowName(a.rec), h.currentValue, h.effectiveMax, meleeDamage(a.rec, p), p.opt.plate);
+  if (t !== a.tag) { a.e.nameTag = t; a.tag = t; }
+}
+export const refreshAll = (player) => { for (const a of activeOf(player.id)) refresh(a, getP(player)); };
 export const need = (l) => 15 + l * 10;
 /** Potencia de habilidades: nivel de la sombra + Inteligencia del dueño. */
 export const power = (rec, p) => (1 + rec.l * 0.025) * (1 + p.st.int * 0.008) * (rankOf(rec.l) >= 4 ? 1.25 : 1);
@@ -70,8 +78,7 @@ export function summon(player, rec, at) {
   attempt(() => e.getComponent("minecraft:tameable")?.tame(player));
   active.set(key, { e, pid: player.id, rec, cd: now() + 40, miss: 0 });
   e.triggerEvent(`umbral:rango_${rankOf(rec.l)}`); e.triggerEvent(`umbral:modo_${p.mode}`);
-  e.nameTag = label(rec);
-  later(2, () => { if (ok(e)) hpOf(e)?.resetToMaxValue(); });
+  later(2, () => { if (ok(e)) { hpOf(e)?.resetToMaxValue(); const a = active.get(key); if (a) refresh(a, p); } });
   burst(e.dimension, mid(e), "7a20ff"); smoke(e.dimension, e.location);
   return "";
 }
@@ -101,7 +108,7 @@ export function shadowXp(player, rec, n) {
   getP(player).dirty = true;
   if (!up) return;
   const a = active.get(keyOf(player.id, rec.i)), r = rankOf(rec.l);
-  if (a && ok(a.e)) { a.e.nameTag = label(rec); burst(a.e.dimension, mid(a.e), "c58bff"); }
+  if (a && ok(a.e)) { refresh(a, getP(player)); burst(a.e.dimension, mid(a.e), "c58bff"); }
   if (r > before) {
     player.sendMessage(`§5[Sistema]§r ${shadowName(rec)} asciende a ${RANKS[r].c}${RANKS[r].n}§r (Nv.${rec.l}).`);
     sound(player.dimension, "random.totem", player.location, 0.5, 1.3);
@@ -150,6 +157,7 @@ export function initShadows() {
       a.miss = 0;
       if (!alive(a.e)) continue;
       try {
+        refresh(a, getP(pl));
         if (a.e.dimension.id !== pl.dimension.id || dist(a.e.location, pl.location) > 32) {
           if (alive(pl)) a.e.teleport(freeSpot(pl.dimension, pl.location), { dimension: pl.dimension });
           continue;

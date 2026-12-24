@@ -1,8 +1,8 @@
 // Genera BP/ y RP/ a partir del catálogo (BP/scripts/mobs.js) y de los modelos (models.mjs).
 // Uso: node tools/build.mjs   → también crea dist/MonarcaUmbral.mcaddon
 import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url"; import { execFileSync } from "node:child_process";
-import { MOBS, RANKS } from "../BP/scripts/mobs.js"; import { MODELS, FIT } from "./models.mjs";
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), VER = [0, 3, 0], ENGINE = [1, 21, 90];
+import { MOBS, RANKS } from "../BP/scripts/mobs.js"; import { MODELS, FIT } from "./models.mjs"; import { ORDER, CODE, GLYPHS, FRAMES, sheet, glyphPixel, frame } from "./art.mjs";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), VER = [0, 4, 0], ENGINE = [1, 21, 90];
 const J = (p, o) => { const f = path.join(ROOT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof o === "string" ? o : JSON.stringify(o, null, 1) + "\n"); };
 for (const d of ["RP", "BP/entities", "BP/items", "BP/recipes", "BP/texts"]) fs.rmSync(path.join(ROOT, d), { recursive: true, force: true });
 
@@ -21,8 +21,8 @@ const noise = (x, y, s) => { const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7
 // ───────── Manifiestos ─────────
 const U = { bp: "336dc84e-9ba2-4e0f-9a8a-de5ac31cfca4", bd: "e0c1bb5f-6cdb-4e5e-896c-36fe530af23d", bs: "9939c638-8560-4f58-b990-47b5a8bd714c", rp: "46707bb2-3e6c-456e-bfc4-bef58145073a", rr: "79edba60-0715-4545-8ca8-a978619a64bd" };
 const meta = { authors: ["Monarca Umbral"] };
-J("BP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.3 [Comportamiento]", description: "Sube de nivel, despierta y haz surgir un ejército de sombras.", uuid: U.bp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "data", uuid: U.bd, version: VER }, { type: "script", language: "javascript", uuid: U.bs, entry: "scripts/main.js", version: VER }], dependencies: [{ uuid: U.rp, version: VER }, { module_name: "@minecraft/server", version: "2.0.0" }, { module_name: "@minecraft/server-ui", version: "2.0.0" }], metadata: meta });
-J("RP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.3 [Recursos]", description: "Modelos, iconos y partículas originales.", uuid: U.rp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "resources", uuid: U.rr, version: VER }], metadata: meta });
+J("BP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.4 [Comportamiento]", description: "Sube de nivel, despierta y haz surgir un ejército de sombras.", uuid: U.bp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "data", uuid: U.bd, version: VER }, { type: "script", language: "javascript", uuid: U.bs, entry: "scripts/main.js", version: VER }], dependencies: [{ uuid: U.rp, version: VER }, { module_name: "@minecraft/server", version: "2.0.0" }, { module_name: "@minecraft/server-ui", version: "2.0.0" }], metadata: meta });
+J("RP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.4 [Recursos]", description: "Modelos, iconos y partículas originales.", uuid: U.rp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "resources", uuid: U.rr, version: VER }], metadata: meta });
 
 // ───────── Entidades ─────────
 const other = (v, op) => ({ test: "is_family", subject: "other", operator: op, value: v });
@@ -42,7 +42,7 @@ function server(id, m) {
       "minecraft:type_family": { family: ["umbral_sombra", "mob"] }, "minecraft:collision_box": { width: Math.min(m.w, 1.4), height: Math.min(m.h, 2.9) }, "minecraft:health": { value: m.hp, max: m.hp },
       "minecraft:attack": { damage: m.dm }, "minecraft:movement": { value: m.sp }, "minecraft:jump.static": {}, "minecraft:follow_range": { value: 40, max: 40 }, "minecraft:persistent": {}, "minecraft:fire_immune": {}, "minecraft:pushable": { is_pushable: false, is_pushable_by_piston: true },
       "minecraft:breathable": { total_supply: 15, suffocate_time: 0, breathes_air: true, breathes_water: true, breathes_lava: true, breathes_solids: true },
-      "minecraft:tameable": { probability: 0 }, "minecraft:is_tamed": {}, "minecraft:nameable": { always_show: false, allow_name_tag_renaming: false }, "minecraft:loot": { table: "loot_tables/empty.json" }, "minecraft:experience_reward": { on_death: 0 },
+      "minecraft:tameable": { probability: 0 }, "minecraft:is_tamed": {}, "minecraft:nameable": { always_show: true, allow_name_tag_renaming: false }, "minecraft:loot": { table: "loot_tables/empty.json" }, "minecraft:experience_reward": { on_death: 0 },
       "minecraft:damage_sensor": { triggers: [{ on_damage: { filters: { any_of: [other("umbral_sombra", "=="), other("player", "==")] } }, deals_damage: "no" }, ...["fall", "suffocation", "drowning", "fly_into_wall", "contact"].map((cause) => ({ cause, deals_damage: "no" }))] },
       ...move,
       "minecraft:behavior.owner_hurt_by_target": { priority: 1, entity_types: [{ filters: { all_of: [other("umbral_sombra", "!="), other("player", "!=")] } }] }, "minecraft:behavior.owner_hurt_target": { priority: 2, entity_types: [{ filters: other("umbral_sombra", "!=") }] },
@@ -118,6 +118,50 @@ rec("daga", [" A", "AI", "S "].map((r) => r.padEnd(2)), { A: "minecraft:amethyst
 const lang = [...Object.entries(items).map(([k, v]) => `item.umbral:${k}=${v}`), ...Object.entries(MOBS).map(([k, m]) => `entity.umbral:s_${k}.name=Sombra de ${m.n}`)].join("\n") + "\n";
 for (const p of ["RP", "BP"]) { J(`${p}/texts/languages.json`, ["en_US", "es_ES", "es_MX"]); for (const l of ["en_US", "es_ES", "es_MX"]) J(`${p}/texts/${l}.lang`, lang); }
 
+// ───────── Interfaz ─────────
+J("BP/scripts/glifos.js", `// Generado por tools/build.mjs\nexport const CODE = ${JSON.stringify(CODE)};\n`);
+png("RP/font/glyph_E3.png", 256, 256, sheet);
+for (const n of GLYPHS) png(`RP/textures/umbral/i/${n}.png`, 32, 32, (x, y) => glyphPixel(n, x >> 1, y >> 1));
+for (const [n, [S, cut, o]] of Object.entries(FRAMES)) { png(`RP/textures/umbral/ui/${n}.png`, S, S, frame(S, o)); J(`RP/textures/umbral/ui/${n}.json`, { nineslice_size: cut, base_size: [S, S] }); }
+{
+  const F = { win: "§u§m§b§r", tab: "§1§2§r", act: "§1§3§r", card: "§1§4§r", solo: "§1§5§r" }; // mismas marcas que menus.js
+  const has = (prop, f) => `(not ((${prop} - '${f}') = ${prop}))`, no = (prop, f) => `((${prop} - '${f}') = ${prop})`;
+  const see = (e) => ({ binding_type: "view", source_property_name: e, target_property_name: "#visible" });
+  const col = (n, o) => ({ binding_name: n, ...(o ? { binding_name_override: o } : {}), binding_type: "collection", binding_collection_name: "form_buttons" });
+  const T = "#form_button_text", tx = (n) => `textures/umbral/ui/${n}`, title = { binding_name: "#title_text" };
+  const img = (n, layer = 1, extra = {}) => ({ type: "image", texture: tx(n), size: ["100%", "100%"], layer, ...extra });
+  const label = (o) => ({ type: "label", text: T, localize: false, shadow: true, layer: 6, anchor_from: "left_middle", anchor_to: "left_middle", bindings: [col(T)], ...o });
+  const icon = (px, x) => ({ type: "image", size: [px, px], offset: [x, 0], layer: 6, anchor_from: "left_middle", anchor_to: "left_middle", bindings: [col("#form_button_texture", "#texture"), col("#form_button_texture_file_system", "#texture_file_system"), see("(not ((#texture = '') or (#texture = 'loading')))")] });
+  // Un botón visible solo si su texto cumple `cond`; los ocultos no ocupan sitio en la lista.
+  const item = (h, cond, controls, w = "100%") => ({ type: "panel", size: [w, h], bindings: [col(T), see(cond)], controls: [{ "boton@common.button": { $pressed_button_name: "button.form_button_click", size: ["100%", "100% - 2px"], anchor_from: "top_left", anchor_to: "top_left", bindings: [{ binding_type: "collection_details", binding_collection_name: "form_buttons" }], controls } }] });
+  const list = (id) => ({ type: "stack_panel", orientation: "vertical", size: ["100%", "100%c"], anchor_from: "top_left", anchor_to: "top_left", factory: { name: "buttons", control_ids: { button: `@server_form.${id}` } }, collection_name: "form_buttons", bindings: [{ binding_name: "#form_button_contents", binding_name_override: "#collection_length" }] });
+  const states = (n, h) => [{ default: img(n) }, { hover: img(h) }, { pressed: img(h, 1, { alpha: 0.8 }) }];
+  J("RP/ui/server_form.json", {
+    namespace: "server_form",
+    main_screen_content: { type: "panel", size: [0, 0], controls: [{ server_form_factory: { type: "factory", control_ids: { long_form: "@server_form.umbral_router", custom_form: "@server_form.custom_form" } } }] },
+    umbral_router: { type: "panel", size: [0, 0], controls: [
+      { "clasica@server_form.long_form": { bindings: [title, see(no("#title_text", F.win))] } },
+      { "umbral@server_form.umbral_window": { bindings: [title, see(has("#title_text", F.win))] } }] },
+    umbral_window: { type: "panel", size: [332, 206], layer: 2, controls: [
+      { fondo: img("ventana", 0) },
+      { titulo: { type: "label", text: "#title_text", localize: false, shadow: true, layer: 6, text_alignment: "center", anchor_from: "top_middle", anchor_to: "top_middle", offset: [0, 9], bindings: [title] } },
+      { "cerrar@common.close_button": { $close_button_offset: [-8, 6] } },
+      { emblema: { type: "image", texture: "textures/umbral/i/rango6", size: [72, 72], offset: [16, 8], layer: 2, anchor_from: "left_middle", anchor_to: "left_middle", bindings: [title, see(has("#title_text", F.solo))] } },
+      { pestanas: { type: "panel", size: [84, "100% - 36px"], offset: [10, 26], layer: 2, anchor_from: "top_left", anchor_to: "top_left", controls: [{ "lista@server_form.umbral_tabs": {} }] } },
+      { contenido: { type: "panel", size: ["100% - 108px", "100% - 36px"], offset: [-10, 26], layer: 2, anchor_from: "top_right", anchor_to: "top_right", controls: [
+        { fondo: img("panel", 0) },
+        { "scroll@common.scrolling_panel": { anchor_from: "top_left", anchor_to: "top_left", $show_background: false, size: ["100% - 6px", "100% - 6px"], offset: [3, 3], $scrolling_content: "server_form.umbral_content", $scroll_size: [4, "100% - 4px"], $scrolling_pane_size: ["100%", "100%"], $scrolling_pane_offset: [0, 0], $scroll_bar_right_padding_size: [0, 0] } }] } }] },
+    umbral_tabs: list("umbral_tab"),
+    umbral_content: { type: "stack_panel", orientation: "vertical", size: ["100% - 5px", "100%c"], anchor_from: "top_left", anchor_to: "top_left", controls: [{ "lista@server_form.umbral_rows": {} }] },
+    umbral_rows: { ...list("umbral_row") },
+    umbral_tab: item(24, has(T, F.tab), [...states("pest", "pest_h"), { activa: img("pest_a", 2, { bindings: [col(T), see(has(T, F.act))] }) }, { icono: icon(14, 5) }, { texto: label({ offset: [23, 0], size: ["100% - 26px", "default"] }) }]),
+    umbral_row: { type: "stack_panel", orientation: "vertical", size: ["100%", "100%c"], controls: [{ "fila@server_form.umbral_plain": {} }, { "ficha@server_form.umbral_card": {} }] },
+    umbral_plain: item(36, `(${no(T, F.tab)} and ${no(T, F.card)})`, [...states("fila", "fila_h"), { icono: icon(26, 5) }, { texto: label({ offset: [36, 0], size: ["100% - 40px", "default"] }) }]),
+    umbral_card: item(76, has(T, F.card), [{ default: img("ficha") }, { hover: img("ficha") }, { pressed: img("ficha") }, { icono: icon(52, 8) }, { texto: label({ offset: [66, 0], size: ["100% - 72px", "default"] }) }]),
+  });
+}
+execFileSync("python3", [path.join(ROOT, "tools/preview.py"), "--retratos"]);
+
 // ───────── Diagnóstico sin scripts ─────────
 // Si el paquete carga pero los scripts no arrancan, el jugador nunca recibe la etiqueta y ve este aviso.
 J("BP/functions/tick.json", { values: ["umbral_aviso"] });
@@ -130,7 +174,7 @@ scoreboard players set @a[tag=!umbral_ok,scores={umbral_t=300..}] umbral_t 0
 
 // ───────── Empaquetado ─────────
 fs.mkdirSync(path.join(ROOT, "dist"), { recursive: true }); for (const f of fs.readdirSync(path.join(ROOT, "dist"))) if (f.endsWith(".mcaddon")) fs.rmSync(path.join(ROOT, "dist", f));
-const out = path.join(ROOT, "dist/MonarcaUmbral_v0.3.mcaddon"), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "umbral-"));
+const out = path.join(ROOT, "dist/MonarcaUmbral_v0.4.mcaddon"), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "umbral-"));
 for (const [d, n] of [["BP", "MonarcaUmbral_BP"], ["RP", "MonarcaUmbral_RP"]]) fs.cpSync(path.join(ROOT, d), path.join(tmp, n), { recursive: true });
 execFileSync("zip", ["-q", "-r", "-X", "-D", out, "."], { cwd: tmp }); fs.rmSync(tmp, { recursive: true });
 console.log(Object.keys(MOBS).length, "sombras ·", (fs.statSync(out).size / 1024).toFixed(0), "KB");

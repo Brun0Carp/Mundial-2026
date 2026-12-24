@@ -6,14 +6,14 @@ Es una obra propia inspirada en el género de "cazadores que suben de nivel": no
 
 ## La forma más fácil: mundo listo
 
-Abre `dist/MonarcaUmbral_v0.3.mcworld` con Minecraft. Se añade a tu lista de mundos con el add-on ya incluido y activado.
+Abre `dist/MonarcaUmbral_v0.4.mcworld` con Minecraft. Se añade a tu lista de mundos con el add-on ya incluido y activado.
 
 ## Instalar en un mundo tuyo
 
-1. Descarga `dist/MonarcaUmbral_v0.3.mcaddon`.
+1. Descarga `dist/MonarcaUmbral_v0.4.mcaddon`.
 2. Ábrelo con Minecraft (Archivos → tocar el archivo → *Abrir con Minecraft*) y espera el aviso de importación completada.
-3. Crea o edita un mundo → **Paquetes de comportamiento** → activa *Monarca Umbral v0.3*. Comprueba que en **Paquetes de recursos** también esté activo.
-4. Entra al mundo: debe salir el título «MONARCA UMBRAL v0.3 activo» y recibirás tres objetos.
+3. Crea o edita un mundo → **Paquetes de comportamiento** → activa *Monarca Umbral v0.4*. Comprueba que en **Paquetes de recursos** también esté activo.
+4. Entra al mundo: debe salir el título «MONARCA UMBRAL v0.4 activo» y recibirás tres objetos.
 
 Requiere Minecraft **1.21.90 o superior**. No hacen falta funciones experimentales. Haz una copia del mundo antes de añadirlo a una partida importante.
 
@@ -153,3 +153,19 @@ Suben de nivel luchando. También puedes hacer que una absorba a otra. Si caen, 
 ## Desarrollo
 
 `BP/scripts/mobs.js` contiene el catálogo (vida, daño, habilidad) y `tools/models.mjs` los modelos. Tras editar, ejecuta `node tools/build.mjs` para regenerar los paquetes y el `.mcaddon`. `python3 tools/preview.py salida.png` dibuja los modelos sin abrir el juego.
+
+## Novedades de la v0.4
+
+- **Placa sobre cada sombra**, siempre visible: emblema de rango, nombre, rango, nivel, barra de vida, vida exacta y daño por golpe. Se elige completa, compacta u oculta en *Ajustes*.
+- **Ventana del Sistema** con siete pestañas, retratos de las 89 sombras e iconos propios.
+- **Interfaz clásica** de reserva: usa el Núcleo agachado, o actívala en *Ajustes*.
+
+Las imágenes `docs/interfaz.png` y `docs/placas.png` son simulaciones hechas con las texturas del add-on, no capturas del juego.
+
+### Actualizar un mundo que ya tienes
+
+1. Haz una copia del mundo (Editar mundo → Copiar mundo).
+2. Abre `MonarcaUmbral_v0.4.mcaddon`.
+3. En los ajustes del mundo, quita la v0.3 y activa la v0.4 en **Paquetes de comportamiento** y en **Paquetes de recursos**.
+
+El add-on conserva su identificador, así que el progreso guardado sigue siendo válido.

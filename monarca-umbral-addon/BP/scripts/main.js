@@ -6,9 +6,10 @@ import { initFx, marks, damage } from "./fx.js";
 import { initShadows, infoOf, ownerOf, onShadowDeath, onShadowHit, meleeDamage, addEcho, extract, recallAll, summonBest, activeOf, shadowXp } from "./shadows.js";
 import { cast, cycle } from "./skills.js";
 import { initTrial, awaken } from "./trial.js";
+import { g, bar } from "./ui.js";
 import { openMain, openStart, giveKit } from "./menus.js";
 
-export const VERSION = "0.3";
+export const VERSION = "0.4";
 const lastHit = new Map(); // id del enemigo → { pid, rec, t }: para muertes por caída, fuego, etc.
 
 // ───────── Daño ─────────
@@ -67,7 +68,7 @@ const hostileType = (k) => ["silverfish", "endermite", "slime"].includes(k);
 // ───────── Objetos ─────────
 world.afterEvents.itemUse.subscribe((ev) => {
   const pl = ev.source, id = ev.itemStack.typeId;
-  if (id === "umbral:nucleo") openMain(pl);
+  if (id === "umbral:nucleo") openMain(pl, pl.isSneaking); // agachado: interfaz clásica
   else if (id === "umbral:artes") pl.isSneaking ? cycle(pl) : cast(pl);
   else if (id === "umbral:extraccion") {
     if (!pl.isSneaking) return void extract(pl);
@@ -114,14 +115,14 @@ system.runInterval(() => {
   for (const pl of world.getAllPlayers()) {
     const p = getP(pl); if (!p.opt.hud || !alive(pl)) continue;
     const h = hpOf(pl);
-    pl.onScreenDisplay.setActionBar(`§5Nv.${p.lvl} §d${Math.floor(clamp(p.xp / xpNeed(p.lvl), 0, 1) * 100)}%  §c❤ ${Math.ceil(h.currentValue)}/${Math.ceil(h.effectiveMax)}  §9✦ ${Math.floor(p.mana)}/${maxMana(p)}${p.cls ? `  §5☽ ${activeOf(pl.id).length}/${maxActive(p)}` : ""}`);
+    pl.onScreenDisplay.setActionBar(`§f${g("nivel")}§d${p.lvl} ${bar(p.xp, xpNeed(p.lvl), 5, "vio")}  §f${g("vida")}§c${Math.ceil(h.currentValue)}§8/§7${Math.ceil(h.effectiveMax)}  §f${g("mana")}§b${Math.floor(p.mana)}§8/§7${maxMana(p)}${p.cls ? `  §f${g("sombra")}§d${activeOf(pl.id).length}§8/§7${maxActive(p)}` : ""}`);
   }
 }, 40);
 
 // ───────── Comandos (requieren trucos): /scriptevent umbral:nivel 40 ─────────
 system.afterEvents.scriptEventReceive.subscribe((ev) => {
   const pl = ev.sourceEntity; if (!pl || !isPlayer(pl)) return;
-  if (ev.id === "umbral:menu") openMain(pl);
+  if (ev.id === "umbral:menu") openMain(pl, ev.message === "clasico");
   else if (ev.id === "umbral:nivel") { const n = parseInt(ev.message); n > 0 ? setLevel(pl, n) : pl.sendMessage("§5[Sistema]§c Ejemplo: /scriptevent umbral:nivel 40"); }
   else if (ev.id === "umbral:despertar") awaken(pl);
 }, { namespaces: ["umbral"] });

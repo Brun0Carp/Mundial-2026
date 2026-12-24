@@ -23,7 +23,7 @@ const cache = new Map();
 const fresh = () => ({
   v: 1, lvl: 1, xp: 0, pts: 0, gold: 0, cls: 0, mana: 60, skill: "velo", mode: "agresivo", given: false, started: false, next: 1,
   st: { fue: 0, agi: 0, vit: 0, int: 0, per: 0 }, sh: [], day: -1, q: { k: 0, w: 0, m: 0, done: false },
-  opt: { hud: true, speed: true, penal: false },
+  opt: { hud: true, speed: true, penal: false, plate: 0, classic: false },
 });
 
 export function getP(player) {

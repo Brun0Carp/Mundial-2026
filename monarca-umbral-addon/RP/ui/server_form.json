@@ -1,0 +1,721 @@
+{
+ "namespace": "server_form",
+ "main_screen_content": {
+  "type": "panel",
+  "size": [
+   0,
+   0
+  ],
+  "controls": [
+   {
+    "server_form_factory": {
+     "type": "factory",
+     "control_ids": {
+      "long_form": "@server_form.umbral_router",
+      "custom_form": "@server_form.custom_form"
+     }
+    }
+   }
+  ]
+ },
+ "umbral_router": {
+  "type": "panel",
+  "size": [
+   0,
+   0
+  ],
+  "controls": [
+   {
+    "clasica@server_form.long_form": {
+     "bindings": [
+      {
+       "binding_name": "#title_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "((#title_text - '§u§m§b§r') = #title_text)",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "umbral@server_form.umbral_window": {
+     "bindings": [
+      {
+       "binding_name": "#title_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#title_text - '§u§m§b§r') = #title_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "umbral_window": {
+  "type": "panel",
+  "size": [
+   332,
+   206
+  ],
+  "layer": 2,
+  "controls": [
+   {
+    "fondo": {
+     "type": "image",
+     "texture": "textures/umbral/ui/ventana",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "layer": 0
+    }
+   },
+   {
+    "titulo": {
+     "type": "label",
+     "text": "#title_text",
+     "localize": false,
+     "shadow": true,
+     "layer": 6,
+     "text_alignment": "center",
+     "anchor_from": "top_middle",
+     "anchor_to": "top_middle",
+     "offset": [
+      0,
+      9
+     ],
+     "bindings": [
+      {
+       "binding_name": "#title_text"
+      }
+     ]
+    }
+   },
+   {
+    "cerrar@common.close_button": {
+     "$close_button_offset": [
+      -8,
+      6
+     ]
+    }
+   },
+   {
+    "emblema": {
+     "type": "image",
+     "texture": "textures/umbral/i/rango6",
+     "size": [
+      72,
+      72
+     ],
+     "offset": [
+      16,
+      8
+     ],
+     "layer": 2,
+     "anchor_from": "left_middle",
+     "anchor_to": "left_middle",
+     "bindings": [
+      {
+       "binding_name": "#title_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#title_text - '§1§5§r') = #title_text))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "pestanas": {
+     "type": "panel",
+     "size": [
+      84,
+      "100% - 36px"
+     ],
+     "offset": [
+      10,
+      26
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "controls": [
+      {
+       "lista@server_form.umbral_tabs": {}
+      }
+     ]
+    }
+   },
+   {
+    "contenido": {
+     "type": "panel",
+     "size": [
+      "100% - 108px",
+      "100% - 36px"
+     ],
+     "offset": [
+      -10,
+      26
+     ],
+     "layer": 2,
+     "anchor_from": "top_right",
+     "anchor_to": "top_right",
+     "controls": [
+      {
+       "fondo": {
+        "type": "image",
+        "texture": "textures/umbral/ui/panel",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "layer": 0
+       }
+      },
+      {
+       "scroll@common.scrolling_panel": {
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "$show_background": false,
+        "size": [
+         "100% - 6px",
+         "100% - 6px"
+        ],
+        "offset": [
+         3,
+         3
+        ],
+        "$scrolling_content": "server_form.umbral_content",
+        "$scroll_size": [
+         4,
+         "100% - 4px"
+        ],
+        "$scrolling_pane_size": [
+         "100%",
+         "100%"
+        ],
+        "$scrolling_pane_offset": [
+         0,
+         0
+        ],
+        "$scroll_bar_right_padding_size": [
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "umbral_tabs": {
+  "type": "stack_panel",
+  "orientation": "vertical",
+  "size": [
+   "100%",
+   "100%c"
+  ],
+  "anchor_from": "top_left",
+  "anchor_to": "top_left",
+  "factory": {
+   "name": "buttons",
+   "control_ids": {
+    "button": "@server_form.umbral_tab"
+   }
+  },
+  "collection_name": "form_buttons",
+  "bindings": [
+   {
+    "binding_name": "#form_button_contents",
+    "binding_name_override": "#collection_length"
+   }
+  ]
+ },
+ "umbral_content": {
+  "type": "stack_panel",
+  "orientation": "vertical",
+  "size": [
+   "100% - 5px",
+   "100%c"
+  ],
+  "anchor_from": "top_left",
+  "anchor_to": "top_left",
+  "controls": [
+   {
+    "lista@server_form.umbral_rows": {}
+   }
+  ]
+ },
+ "umbral_rows": {
+  "type": "stack_panel",
+  "orientation": "vertical",
+  "size": [
+   "100%",
+   "100%c"
+  ],
+  "anchor_from": "top_left",
+  "anchor_to": "top_left",
+  "factory": {
+   "name": "buttons",
+   "control_ids": {
+    "button": "@server_form.umbral_row"
+   }
+  },
+  "collection_name": "form_buttons",
+  "bindings": [
+   {
+    "binding_name": "#form_button_contents",
+    "binding_name_override": "#collection_length"
+   }
+  ]
+ },
+ "umbral_tab": {
+  "type": "panel",
+  "size": [
+   "100%",
+   24
+  ],
+  "bindings": [
+   {
+    "binding_name": "#form_button_text",
+    "binding_type": "collection",
+    "binding_collection_name": "form_buttons"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(not ((#form_button_text - '§1§2§r') = #form_button_text))",
+    "target_property_name": "#visible"
+   }
+  ],
+  "controls": [
+   {
+    "boton@common.button": {
+     "$pressed_button_name": "button.form_button_click",
+     "size": [
+      "100%",
+      "100% - 2px"
+     ],
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "bindings": [
+      {
+       "binding_type": "collection_details",
+       "binding_collection_name": "form_buttons"
+      }
+     ],
+     "controls": [
+      {
+       "default": {
+        "type": "image",
+        "texture": "textures/umbral/ui/pest",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "layer": 1
+       }
+      },
+      {
+       "hover": {
+        "type": "image",
+        "texture": "textures/umbral/ui/pest_h",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "layer": 1
+       }
+      },
+      {
+       "pressed": {
+        "type": "image",
+        "texture": "textures/umbral/ui/pest_h",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "layer": 1,
+        "alpha": 0.8
+       }
+      },
+      {
+       "activa": {
+        "type": "image",
+        "texture": "textures/umbral/ui/pest_a",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "layer": 2,
+        "bindings": [
+         {
+          "binding_name": "#form_button_text",
+          "binding_type": "collection",
+          "binding_collection_name": "form_buttons"
+         },
+         {
+          "binding_type": "view",
+          "source_property_name": "(not ((#form_button_text - '§1§3§r') = #form_button_text))",
+          "target_property_name": "#visible"
+         }
+        ]
+       }
+      },
+      {
+       "icono": {
+        "type": "image",
+        "size": [
+         14,
+         14
+        ],
+        "offset": [
+         5,
+         0
+        ],
+        "layer": 6,
+        "anchor_from": "left_middle",
+        "anchor_to": "left_middle",
+        "bindings": [
+         {
+          "binding_name": "#form_button_texture",
+          "binding_name_override": "#texture",
+          "binding_type": "collection",
+          "binding_collection_name": "form_buttons"
+         },
+         {
+          "binding_name": "#form_button_texture_file_system",
+          "binding_name_override": "#texture_file_system",
+          "binding_type": "collection",
+          "binding_collection_name": "form_buttons"
+         },
+         {
+          "binding_type": "view",
+          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+          "target_property_name": "#visible"
+         }
+        ]
+       }
+      },
+      {
+       "texto": {
+        "type": "label",
+        "text": "#form_button_text",
+        "localize": false,
+        "shadow": true,
+        "layer": 6,
+        "anchor_from": "left_middle",
+        "anchor_to": "left_middle",
+        "bindings": [
+         {
+          "binding_name": "#form_button_text",
+          "binding_type": "collection",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "offset": [
+         23,
+         0
+        ],
+        "size": [
+         "100% - 26px",
+         "default"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "umbral_row": {
+  "type": "stack_panel",
+  "orientation": "vertical",
+  "size": [
+   "100%",
+   "100%c"
+  ],
+  "controls": [
+   {
+    "fila@server_form.umbral_plain": {}
+   },
+   {
+    "ficha@server_form.umbral_card": {}
+   }
+  ]
+ },
+ "umbral_plain": {
+  "type": "panel",
+  "size": [
+   "100%",
+   36
+  ],
+  "bindings": [
+   {
+    "binding_name": "#form_button_text",
+    "binding_type": "collection",
+    "binding_collection_name": "form_buttons"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(((#form_button_text - '§1§2§r') = #form_button_text) and ((#form_button_text - '§1§4§r') = #form_button_text))",
+    "target_property_name": "#visible"
+   }
+  ],
+  "controls": [
+   {
+    "boton@common.button": {
+     "$pressed_button_name": "button.form_button_click",
+     "size": [
+      "100%",
+      "100% - 2px"
+     ],
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "bindings": [
+      {
+       "binding_type": "collection_details",
+       "binding_collection_name": "form_buttons"
+      }
+     ],
+     "controls": [
+      {
+       "default": {
+        "type": "image",
+        "texture": "textures/umbral/ui/fila",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "layer": 1
+       }
+      },
+      {
+       "hover": {
+        "type": "image",
+        "texture": "textures/umbral/ui/fila_h",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "layer": 1
+       }
+      },
+      {
+       "pressed": {
+        "type": "image",
+        "texture": "textures/umbral/ui/fila_h",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "layer": 1,
+        "alpha": 0.8
+       }
+      },
+      {
+       "icono": {
+        "type": "image",
+        "size": [
+         26,
+         26
+        ],
+        "offset": [
+         5,
+         0
+        ],
+        "layer": 6,
+        "anchor_from": "left_middle",
+        "anchor_to": "left_middle",
+        "bindings": [
+         {
+          "binding_name": "#form_button_texture",
+          "binding_name_override": "#texture",
+          "binding_type": "collection",
+          "binding_collection_name": "form_buttons"
+         },
+         {
+          "binding_name": "#form_button_texture_file_system",
+          "binding_name_override": "#texture_file_system",
+          "binding_type": "collection",
+          "binding_collection_name": "form_buttons"
+         },
+         {
+          "binding_type": "view",
+          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+          "target_property_name": "#visible"
+         }
+        ]
+       }
+      },
+      {
+       "texto": {
+        "type": "label",
+        "text": "#form_button_text",
+        "localize": false,
+        "shadow": true,
+        "layer": 6,
+        "anchor_from": "left_middle",
+        "anchor_to": "left_middle",
+        "bindings": [
+         {
+          "binding_name": "#form_button_text",
+          "binding_type": "collection",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "offset": [
+         36,
+         0
+        ],
+        "size": [
+         "100% - 40px",
+         "default"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "umbral_card": {
+  "type": "panel",
+  "size": [
+   "100%",
+   76
+  ],
+  "bindings": [
+   {
+    "binding_name": "#form_button_text",
+    "binding_type": "collection",
+    "binding_collection_name": "form_buttons"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(not ((#form_button_text - '§1§4§r') = #form_button_text))",
+    "target_property_name": "#visible"
+   }
+  ],
+  "controls": [
+   {
+    "boton@common.button": {
+     "$pressed_button_name": "button.form_button_click",
+     "size": [
+      "100%",
+      "100% - 2px"
+     ],
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "bindings": [
+      {
+       "binding_type": "collection_details",
+       "binding_collection_name": "form_buttons"
+      }
+     ],
+     "controls": [
+      {
+       "default": {
+        "type": "image",
+        "texture": "textures/umbral/ui/ficha",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "layer": 1
+       }
+      },
+      {
+       "hover": {
+        "type": "image",
+        "texture": "textures/umbral/ui/ficha",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "layer": 1
+       }
+      },
+      {
+       "pressed": {
+        "type": "image",
+        "texture": "textures/umbral/ui/ficha",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "layer": 1
+       }
+      },
+      {
+       "icono": {
+        "type": "image",
+        "size": [
+         52,
+         52
+        ],
+        "offset": [
+         8,
+         0
+        ],
+        "layer": 6,
+        "anchor_from": "left_middle",
+        "anchor_to": "left_middle",
+        "bindings": [
+         {
+          "binding_name": "#form_button_texture",
+          "binding_name_override": "#texture",
+          "binding_type": "collection",
+          "binding_collection_name": "form_buttons"
+         },
+         {
+          "binding_name": "#form_button_texture_file_system",
+          "binding_name_override": "#texture_file_system",
+          "binding_type": "collection",
+          "binding_collection_name": "form_buttons"
+         },
+         {
+          "binding_type": "view",
+          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+          "target_property_name": "#visible"
+         }
+        ]
+       }
+      },
+      {
+       "texto": {
+        "type": "label",
+        "text": "#form_button_text",
+        "localize": false,
+        "shadow": true,
+        "layer": 6,
+        "anchor_from": "left_middle",
+        "anchor_to": "left_middle",
+        "bindings": [
+         {
+          "binding_name": "#form_button_text",
+          "binding_type": "collection",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "offset": [
+         66,
+         0
+        ],
+        "size": [
+         "100% - 72px",
+         "default"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
