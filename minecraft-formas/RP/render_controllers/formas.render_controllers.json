@@ -1,0 +1,165 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.formas.cow": {
+      "geometry": "Geometry.formas_cow",
+      "materials": [
+        {
+          "*": "Material.formas_cow"
+        }
+      ],
+      "textures": [
+        "Texture.formas_cow"
+      ]
+    },
+    "controller.render.formas.pig": {
+      "geometry": "Geometry.formas_pig",
+      "materials": [
+        {
+          "*": "Material.formas_pig"
+        }
+      ],
+      "textures": [
+        "Texture.formas_pig"
+      ]
+    },
+    "controller.render.formas.sheep": {
+      "geometry": "Geometry.formas_sheep",
+      "materials": [
+        {
+          "*": "Material.formas_sheep"
+        }
+      ],
+      "textures": [
+        "Texture.formas_sheep"
+      ]
+    },
+    "controller.render.formas.chicken": {
+      "geometry": "Geometry.formas_chicken",
+      "materials": [
+        {
+          "*": "Material.formas_chicken"
+        },
+        {
+          "leg*": "Material.formas_chicken_legs"
+        }
+      ],
+      "textures": [
+        "Texture.formas_chicken"
+      ]
+    },
+    "controller.render.formas.rabbit": {
+      "geometry": "Geometry.formas_rabbit",
+      "materials": [
+        {
+          "*": "Material.formas_rabbit"
+        }
+      ],
+      "textures": [
+        "Texture.formas_rabbit"
+      ]
+    },
+    "controller.render.formas.wolf": {
+      "geometry": "Geometry.formas_wolf",
+      "materials": [
+        {
+          "*": "Material.formas_wolf"
+        }
+      ],
+      "textures": [
+        "Texture.formas_wolf"
+      ]
+    },
+    "controller.render.formas.zombie": {
+      "geometry": "Geometry.formas_zombie",
+      "materials": [
+        {
+          "*": "Material.formas_zombie"
+        }
+      ],
+      "textures": [
+        "Texture.formas_zombie"
+      ]
+    },
+    "controller.render.formas.skeleton": {
+      "geometry": "Geometry.formas_skeleton",
+      "materials": [
+        {
+          "*": "Material.formas_skeleton"
+        }
+      ],
+      "textures": [
+        "Texture.formas_skeleton"
+      ]
+    },
+    "controller.render.formas.creeper": {
+      "geometry": "Geometry.formas_creeper",
+      "materials": [
+        {
+          "*": "Material.formas_creeper"
+        }
+      ],
+      "textures": [
+        "Texture.formas_creeper"
+      ]
+    },
+    "controller.render.formas.spider": {
+      "geometry": "Geometry.formas_spider",
+      "materials": [
+        {
+          "*": "Material.formas_spider"
+        }
+      ],
+      "textures": [
+        "Texture.formas_spider"
+      ]
+    },
+    "controller.render.formas.enderman": {
+      "geometry": "Geometry.formas_enderman",
+      "materials": [
+        {
+          "*": "Material.formas_enderman"
+        }
+      ],
+      "textures": [
+        "Texture.formas_enderman"
+      ]
+    },
+    "controller.render.formas.blaze": {
+      "geometry": "Geometry.formas_blaze",
+      "materials": [
+        {
+          "*": "Material.formas_blaze"
+        },
+        {
+          "head": "Material.formas_blaze_head"
+        }
+      ],
+      "textures": [
+        "Texture.formas_blaze"
+      ]
+    },
+    "controller.render.formas.iron_golem": {
+      "geometry": "Geometry.formas_iron_golem",
+      "materials": [
+        {
+          "*": "Material.formas_iron_golem"
+        }
+      ],
+      "textures": [
+        "Texture.formas_iron_golem"
+      ]
+    },
+    "controller.render.formas.bat": {
+      "geometry": "Geometry.formas_bat",
+      "materials": [
+        {
+          "*": "Material.formas_bat"
+        }
+      ],
+      "textures": [
+        "Texture.formas_bat"
+      ]
+    }
+  }
+}

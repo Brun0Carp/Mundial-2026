@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Formas de Mobs (recursos)",
+    "description": "Modelos y texturas de Formas de Mobs",
+    "uuid": "48289ac3-e19c-5d15-afc6-27b43f1157a0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "6f24debe-235c-5ba4-a36f-1ed25ea59a20",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b35e1c8d-3e17-5ab6-8c15-e9e98e4e72d9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

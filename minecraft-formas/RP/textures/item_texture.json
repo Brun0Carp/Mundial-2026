@@ -1,0 +1,12 @@
+{
+  "resource_pack_name": "formas",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "formas_cristal": {
+      "textures": "textures/items/formas_cristal"
+    },
+    "formas_garra": {
+      "textures": "textures/items/formas_garra"
+    }
+  }
+}
