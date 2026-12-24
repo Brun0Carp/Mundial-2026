@@ -1,8 +1,8 @@
 // Genera BP/ y RP/ a partir del catálogo (BP/scripts/mobs.js) y de los modelos (models.mjs).
 // Uso: node tools/build.mjs   → también crea dist/MonarcaUmbral.mcaddon
-import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url"; import { execFileSync } from "node:child_process";
+import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url"; import { execFileSync } from "node:child_process";
 import { MOBS, RANKS } from "../BP/scripts/mobs.js"; import { MODELS, FIT } from "./models.mjs";
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), VER = [1, 0, 0], ENGINE = [1, 26, 10];
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), VER = [0, 2, 0], ENGINE = [1, 21, 90];
 const J = (p, o) => { const f = path.join(ROOT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof o === "string" ? o : JSON.stringify(o, null, 1) + "\n"); };
 for (const d of ["RP", "BP/entities", "BP/items", "BP/recipes", "BP/texts"]) fs.rmSync(path.join(ROOT, d), { recursive: true, force: true });
 
@@ -19,10 +19,10 @@ const hex = (h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)), mix = 
 const noise = (x, y, s) => { const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return n - Math.floor(n); };
 
 // ───────── Manifiestos ─────────
-const U = { bp: "4d0f6c52-8f0e-4e0b-9b1c-2a7f3c5d9e10", bd: "8a1b7c3e-52d4-4f6a-b0c9-6e1d2f3a4b51", bs: "c27e9d14-3b6f-4a85-8d20-f1a2b3c4d5e6", rp: "e95a3f70-1c2d-4b7e-a6f8-0d9c8b7a6f52", rr: "17f2c8b6-9e3a-4d51-8c7b-5a4f3e2d1c03" };
-const meta = { authors: ["Monarca Umbral"], product_type: "addon" };
-J("BP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral [Comportamiento]", description: "Sube de nivel, despierta y haz surgir un ejército de sombras.", uuid: U.bp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "data", uuid: U.bd, version: VER }, { type: "script", language: "javascript", uuid: U.bs, entry: "scripts/main.js", version: VER }], dependencies: [{ uuid: U.rp, version: VER }, { module_name: "@minecraft/server", version: "2.6.0" }, { module_name: "@minecraft/server-ui", version: "2.0.0" }], metadata: meta });
-J("RP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral [Recursos]", description: "Modelos, iconos y partículas originales.", uuid: U.rp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "resources", uuid: U.rr, version: VER }], metadata: meta });
+const U = { bp: "336dc84e-9ba2-4e0f-9a8a-de5ac31cfca4", bd: "e0c1bb5f-6cdb-4e5e-896c-36fe530af23d", bs: "9939c638-8560-4f58-b990-47b5a8bd714c", rp: "46707bb2-3e6c-456e-bfc4-bef58145073a", rr: "79edba60-0715-4545-8ca8-a978619a64bd" };
+const meta = { authors: ["Monarca Umbral"] };
+J("BP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.2 [Comportamiento]", description: "Sube de nivel, despierta y haz surgir un ejército de sombras.", uuid: U.bp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "data", uuid: U.bd, version: VER }, { type: "script", language: "javascript", uuid: U.bs, entry: "scripts/main.js", version: VER }], dependencies: [{ uuid: U.rp, version: VER }, { module_name: "@minecraft/server", version: "2.0.0" }, { module_name: "@minecraft/server-ui", version: "2.0.0" }], metadata: meta });
+J("RP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.2 [Recursos]", description: "Modelos, iconos y partículas originales.", uuid: U.rp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "resources", uuid: U.rr, version: VER }], metadata: meta });
 
 // ───────── Entidades ─────────
 const other = (v, op) => ({ test: "is_family", subject: "other", operator: op, value: v });
@@ -43,7 +43,7 @@ function server(id, m) {
       "minecraft:attack": { damage: m.dm }, "minecraft:movement": { value: m.sp }, "minecraft:jump.static": {}, "minecraft:follow_range": { value: 40, max: 40 }, "minecraft:persistent": {}, "minecraft:fire_immune": {}, "minecraft:pushable": { is_pushable: false, is_pushable_by_piston: true },
       "minecraft:breathable": { total_supply: 15, suffocate_time: 0, breathes_air: true, breathes_water: true, breathes_lava: true, breathes_solids: true },
       "minecraft:tameable": { probability: 0 }, "minecraft:is_tamed": {}, "minecraft:nameable": { always_show: false, allow_name_tag_renaming: false }, "minecraft:loot": { table: "loot_tables/empty.json" }, "minecraft:experience_reward": { on_death: 0 },
-      "minecraft:damage_sensor": { triggers: ["fall", "suffocation", "drowning", "fly_into_wall", "contact"].map((cause) => ({ cause, deals_damage: "no" })) },
+      "minecraft:damage_sensor": { triggers: [{ on_damage: { filters: { any_of: [other("umbral_sombra", "=="), other("player", "==")] } }, deals_damage: "no" }, ...["fall", "suffocation", "drowning", "fly_into_wall", "contact"].map((cause) => ({ cause, deals_damage: "no" }))] },
       ...move,
       "minecraft:behavior.owner_hurt_by_target": { priority: 1, entity_types: [{ filters: { all_of: [other("umbral_sombra", "!="), other("player", "!=")] } }] }, "minecraft:behavior.owner_hurt_target": { priority: 2, entity_types: [{ filters: other("umbral_sombra", "!=") }] },
       "minecraft:behavior.hurt_by_target": { priority: 3, entity_types: [{ filters: { all_of: [other("umbral_sombra", "!="), other("player", "!=")] } }] },
@@ -119,5 +119,8 @@ const lang = [...Object.entries(items).map(([k, v]) => `item.umbral:${k}=${v}`),
 for (const p of ["RP", "BP"]) { J(`${p}/texts/languages.json`, ["en_US", "es_ES", "es_MX"]); for (const l of ["en_US", "es_ES", "es_MX"]) J(`${p}/texts/${l}.lang`, lang); }
 
 // ───────── Empaquetado ─────────
-fs.mkdirSync(path.join(ROOT, "dist"), { recursive: true }); const out = path.join(ROOT, "dist/MonarcaUmbral.mcaddon"); fs.rmSync(out, { force: true });
-execFileSync("zip", ["-q", "-r", "-X", out, "BP", "RP"], { cwd: ROOT }); console.log(Object.keys(MOBS).length, "sombras ·", (fs.statSync(out).size / 1024).toFixed(0), "KB");
+fs.rmSync(path.join(ROOT, "dist"), { recursive: true, force: true }); fs.mkdirSync(path.join(ROOT, "dist"));
+const out = path.join(ROOT, "dist/MonarcaUmbral_v0.2.mcaddon"), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "umbral-"));
+for (const [d, n] of [["BP", "MonarcaUmbral_BP"], ["RP", "MonarcaUmbral_RP"]]) fs.cpSync(path.join(ROOT, d), path.join(tmp, n), { recursive: true });
+execFileSync("zip", ["-q", "-r", "-X", "-D", out, "."], { cwd: tmp }); fs.rmSync(tmp, { recursive: true });
+console.log(Object.keys(MOBS).length, "sombras ·", (fs.statSync(out).size / 1024).toFixed(0), "KB");

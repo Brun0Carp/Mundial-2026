@@ -1,35 +1,39 @@
-import { world, system, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus } from "@minecraft/server";
+import { world, system } from "@minecraft/server";
 import { MOBS, mobKey, TIER_XP } from "./mobs.js";
-import { G, now, ok, alive, attempt, isPlayer, isShadow, clamp, burst, mid, hpOf, dist, sound } from "./util.js";
+import { isOwnDamage, heal, now, ok, alive, attempt, isPlayer, isShadow, clamp, burst, mid, hpOf, dist, sound } from "./util.js";
 import { getP, save, forget, applyStats, addXp, addMana, setLevel, maxMana, maxActive, xpNeed, questAdd, questDay } from "./player.js";
-import { initFx, marks } from "./fx.js";
+import { initFx, marks, damage } from "./fx.js";
 import { initShadows, infoOf, ownerOf, onShadowDeath, onShadowHit, meleeDamage, addEcho, extract, recallAll, summonBest, activeOf, shadowXp } from "./shadows.js";
 import { cast, cycle } from "./skills.js";
 import { initTrial, awaken } from "./trial.js";
 import { openMain, giveKit } from "./menus.js";
 
+export const VERSION = "0.2";
 const lastHit = new Map(); // id del enemigo → { pid, rec, t }: para muertes por caída, fuego, etc.
 
 // ───────── Daño ─────────
-world.beforeEvents.entityHurt.subscribe((ev) => {
+// Se ajusta justo después del golpe para funcionar también en versiones antiguas del juego.
+function extra(v, src, n) {
+  const h = hpOf(v); if (!h || n <= 0 || h.currentValue <= 0) return;
+  if (h.currentValue > n) attempt(() => h.setCurrentValue(h.currentValue - n));
+  else damage({ s: src, o: src, delay: 11 }, v, n + 5); // golpe final, cuando acaba la inmunidad
+}
+function onHurt(ev) {
   const v = ev.hurtEntity, a = ev.damageSource.damagingEntity;
-  if (isShadow(v)) { if (a && (isPlayer(a) || isShadow(a))) ev.cancel = true; return; }
-  if (a && isShadow(a)) {
-    const inf = infoOf(a); if (!inf) return;
-    if (v.id === inf.pid) { ev.cancel = true; return; }
-    const o = ownerOf(a);
-    if (!G.ability && o) ev.damage = meleeDamage(inf.rec, getP(o)) * markMult(v);
-  } else if (a && isPlayer(a) && !G.ability) {
+  if (!a || !ok(v) || isOwnDamage(v.id)) return;
+  if (isPlayer(v)) {
+    const p = getP(v), h = hpOf(v); if (!h || h.currentValue <= 0) return;
+    if (Math.random() < Math.min(0.35, p.st.agi * 0.003)) { heal(v, ev.damage); v.onScreenDisplay.setActionBar("§a¡Esquivado!"); sound(v.dimension, "mob.phantom.swoop", v.location, 0.3, 1.8); }
+    else heal(v, ev.damage * Math.min(0.4, p.st.vit * 0.004));
+  } else if (isShadow(a)) {
+    const inf = infoOf(a), o = ownerOf(a);
+    if (inf && o) extra(v, a, meleeDamage(inf.rec, getP(o)) * markMult(v) - ev.damage);
+  } else if (isPlayer(a) && !isShadow(v)) {
     const p = getP(a); let m = 1 + p.st.fue * 0.02;
-    if (Math.random() < Math.min(0.5, 0.03 + p.st.per * 0.005)) { m *= 1.75; system.run(() => { if (ok(v)) { burst(v.dimension, mid(v), "ffe14a"); sound(v.dimension, "random.orb", v.location, 0.5, 0.6); } }); }
-    ev.damage = ev.damage * m * markMult(v);
+    if (Math.random() < Math.min(0.5, 0.03 + p.st.per * 0.005)) { m *= 1.75; burst(v.dimension, mid(v), "ffe14a"); sound(v.dimension, "random.orb", v.location, 0.5, 0.6); }
+    extra(v, a, ev.damage * (m * markMult(v) - 1));
   }
-  if (isPlayer(v) && a) {
-    const p = getP(v);
-    if (Math.random() < Math.min(0.35, p.st.agi * 0.003)) { ev.cancel = true; system.run(() => { if (ok(v)) { v.onScreenDisplay.setActionBar("§a¡Esquivado!"); sound(v.dimension, "mob.phantom.swoop", v.location, 0.3, 1.8); } }); return; }
-    ev.damage = ev.damage * (1 - Math.min(0.4, p.st.vit * 0.004));
-  }
-});
+}
 const markMult = (e) => { const m = marks.get(e.id); return m && m.until > now() ? m.mult : 1; };
 
 world.afterEvents.entityHurt.subscribe((ev) => {
@@ -37,6 +41,7 @@ world.afterEvents.entityHurt.subscribe((ev) => {
   const pid = attempt(() => (isPlayer(a) ? a.id : infoOf(a)?.pid));
   if (pid) lastHit.set(ev.hurtEntity.id, { pid, rec: infoOf(a)?.rec, t: now() });
 });
+world.afterEvents.entityHurt.subscribe(onHurt);
 world.afterEvents.entityHitEntity.subscribe((ev) => { if (isShadow(ev.damagingEntity)) onShadowHit(ev.damagingEntity, ev.hitEntity); });
 
 world.afterEvents.entityDie.subscribe((ev) => {
@@ -73,21 +78,26 @@ world.afterEvents.itemUse.subscribe((ev) => {
 world.afterEvents.playerBreakBlock.subscribe((ev) => questAdd(ev.player, "m", 1));
 
 // ───────── Entrada y salida ─────────
-world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
-  const p = getP(player); applyStats(player);
-  if (!p.given) {
-    p.given = true; giveKit(player); save(player);
-    player.sendMessage("§5[Sistema]§r Has sido elegido como §dCazador§r. Mantén pulsada la pantalla con el §5Núcleo del Sistema§r en la mano para abrir tu ventana de estado.");
-  }
-  if (initialSpawn) p.mana = Math.min(p.mana, maxMana(p));
-});
-world.beforeEvents.playerLeave.subscribe(({ player }) => { attempt(() => save(player)); const id = player.id; system.run(() => { recallAll(id); forget(id); }); });
+const greeted = new Set();
+function welcome(player) {
+  greeted.add(player.id);
+  const p = getP(player), first = !p.given;
+  p.mana = Math.min(p.mana, maxMana(p));
+  giveKit(player); // solo entrega lo que falte
+  p.given = true; save(player); applyStats(player);
+  player.onScreenDisplay.setTitle("§5§lMONARCA UMBRAL", { subtitle: `§dv${VERSION} activo`, fadeInDuration: 10, stayDuration: 60, fadeOutDuration: 20 });
+  player.sendMessage(`§5[Sistema]§r Monarca Umbral §dv${VERSION}§r está funcionando.`);
+  if (first) player.sendMessage("§5[Sistema]§r Has sido elegido como §dCazador§r. Pon el §5Núcleo del Sistema§r en tu mano y mantén pulsada la pantalla para abrir tu ventana de estado.");
+}
+world.afterEvents.playerSpawn.subscribe(({ player }) => applyStats(player));
+world.beforeEvents.playerLeave.subscribe(({ player }) => { attempt(() => save(player)); const id = player.id; system.run(() => { recallAll(id); forget(id); greeted.delete(id); }); });
 
 // ───────── Ciclo por segundo ─────────
 const pos = new Map();
 system.runInterval(() => {
   for (const pl of world.getAllPlayers()) {
     const p = getP(pl); if (!alive(pl)) { pos.delete(pl.id); continue; }
+    if (!greeted.has(pl.id)) welcome(pl);
     questDay(pl); addMana(pl, 1 + maxMana(p) * 0.02);
     const l = pl.location, o = pos.get(pl.id); pos.set(pl.id, { ...l });
     if (o) { const m = Math.hypot(l.x - o.x, l.z - o.z); if (m > 0.5 && m < 15) questAdd(pl, "w", m); }
@@ -107,15 +117,12 @@ system.runInterval(() => {
   }
 }, 40);
 
-// ───────── Comandos ─────────
-system.beforeEvents.startup.subscribe(({ customCommandRegistry: reg }) => {
-  const add = (name, description, op, params, f) => reg.registerCommand({ name: `umbral:${name}`, description, cheatsRequired: op, permissionLevel: op ? CommandPermissionLevel.GameDirectors : CommandPermissionLevel.Any, mandatoryParameters: params }, (origin, ...args) => {
-    const pl = origin.sourceEntity; if (!pl || !isPlayer(pl)) return { status: CustomCommandStatus.Failure, message: "Solo para jugadores" };
-    system.run(() => f(pl, ...args)); return { status: CustomCommandStatus.Success };
-  });
-  add("menu", "Abre el Sistema", false, [], openMain);
-  add("nivel", "Sube a un nivel (trucos)", true, [{ name: "nivel", type: CustomCommandParamType.Integer }], setLevel);
-  add("despertar", "Despierta sin hacer la prueba (trucos)", true, [], awaken);
-});
+// ───────── Comandos (requieren trucos): /scriptevent umbral:nivel 40 ─────────
+system.afterEvents.scriptEventReceive.subscribe((ev) => {
+  const pl = ev.sourceEntity; if (!pl || !isPlayer(pl)) return;
+  if (ev.id === "umbral:menu") openMain(pl);
+  else if (ev.id === "umbral:nivel") { const n = parseInt(ev.message); n > 0 ? setLevel(pl, n) : pl.sendMessage("§5[Sistema]§c Ejemplo: /scriptevent umbral:nivel 40"); }
+  else if (ev.id === "umbral:despertar") awaken(pl);
+}, { namespaces: ["umbral"] });
 
 initFx(); initShadows(); initTrial();

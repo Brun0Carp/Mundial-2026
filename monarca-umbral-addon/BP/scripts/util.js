@@ -1,7 +1,10 @@
 import { world, system, MolangVariableMap } from "@minecraft/server";
 
-/** Estado compartido: `ability` está activo mientras el daño lo causa una habilidad del add-on. */
-export const G = { ability: false };
+// Daño causado por habilidades del add-on: se apunta para no multiplicarlo otra vez al recibir el evento.
+const own = new Map();
+export const markOwn = (id) => own.set(id, system.currentTick);
+export const unmarkOwn = (id) => own.delete(id);
+export function isOwnDamage(id) { const t = own.get(id); if (t === undefined) return false; own.delete(id); return system.currentTick - t <= 1; }
 export const DIMS = ["overworld", "nether", "the_end"];
 export const FAMILY = "umbral_sombra";
 export const now = () => system.currentTick;

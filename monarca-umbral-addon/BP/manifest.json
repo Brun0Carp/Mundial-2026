@@ -1,54 +1,54 @@
 {
  "format_version": 2,
  "header": {
-  "name": "Monarca Umbral [Comportamiento]",
+  "name": "Monarca Umbral v0.2 [Comportamiento]",
   "description": "Sube de nivel, despierta y haz surgir un ejército de sombras.",
-  "uuid": "4d0f6c52-8f0e-4e0b-9b1c-2a7f3c5d9e10",
+  "uuid": "336dc84e-9ba2-4e0f-9a8a-de5ac31cfca4",
   "version": [
-   1,
    0,
+   2,
    0
   ],
   "min_engine_version": [
    1,
-   26,
-   10
+   21,
+   90
   ]
  },
  "modules": [
   {
    "type": "data",
-   "uuid": "8a1b7c3e-52d4-4f6a-b0c9-6e1d2f3a4b51",
+   "uuid": "e0c1bb5f-6cdb-4e5e-896c-36fe530af23d",
    "version": [
-    1,
     0,
+    2,
     0
    ]
   },
   {
    "type": "script",
    "language": "javascript",
-   "uuid": "c27e9d14-3b6f-4a85-8d20-f1a2b3c4d5e6",
+   "uuid": "9939c638-8560-4f58-b990-47b5a8bd714c",
    "entry": "scripts/main.js",
    "version": [
-    1,
     0,
+    2,
     0
    ]
   }
  ],
  "dependencies": [
   {
-   "uuid": "e95a3f70-1c2d-4b7e-a6f8-0d9c8b7a6f52",
+   "uuid": "46707bb2-3e6c-456e-bfc4-bef58145073a",
    "version": [
-    1,
     0,
+    2,
     0
    ]
   },
   {
    "module_name": "@minecraft/server",
-   "version": "2.6.0"
+   "version": "2.0.0"
   },
   {
    "module_name": "@minecraft/server-ui",
@@ -58,7 +58,6 @@
  "metadata": {
   "authors": [
    "Monarca Umbral"
-  ],
-  "product_type": "addon"
+  ]
  }
 }

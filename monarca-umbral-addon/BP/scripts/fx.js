@@ -1,7 +1,7 @@
 // Motor de efectos. Cada habilidad es una lista de [efecto, ...parámetros] que se ejecuta con un contexto:
 // { s: sombra (o jugador), o: dueño, t: objetivo, p: potencia, c: color, delay: ticks antes de dañar, rec }
 import { world, system, ItemStack } from "@minecraft/server";
-import { G, now, ok, alive, attempt, dist, flat, mid, hpOf, heal, eff, knock, spark, burst, line, ring, sound, later, enemies, hostile, isPlayer, clamp } from "./util.js";
+import { markOwn, unmarkOwn, now, ok, alive, attempt, dist, flat, mid, hpOf, heal, eff, knock, spark, burst, line, ring, sound, later, enemies, hostile, isPlayer, clamp } from "./util.js";
 import { alliesOf } from "./shadows.js";
 import { getP, addGold, addMana } from "./player.js";
 
@@ -14,8 +14,8 @@ export function damage(ctx, t, amount) {
     const src = ok(ctx.s) ? ctx.s : ok(ctx.o) ? ctx.o : undefined;
     const m = marks.get(t.id);
     const v = amount * (m && m.until > now() ? m.mult : 1);
-    G.ability = true;
-    try { t.applyDamage(v, src ? { cause: "entityAttack", damagingEntity: src } : undefined); } catch { /* objetivo descargado */ } finally { G.ability = false; }
+    markOwn(t.id);
+    try { if (!t.applyDamage(v, src ? { cause: "entityAttack", damagingEntity: src } : undefined)) unmarkOwn(t.id); } catch { unmarkOwn(t.id); }
   };
   ctx.delay ? later(ctx.delay, run) : run();
 }

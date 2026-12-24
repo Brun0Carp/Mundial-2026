@@ -6,11 +6,12 @@ Es una obra propia inspirada en el género de "cazadores que suben de nivel": no
 
 ## Instalar en el celular
 
-1. Descarga `dist/MonarcaUmbral.mcaddon`.
+1. Descarga `dist/MonarcaUmbral_v0.2.mcaddon`.
 2. Ábrelo con Minecraft (Archivos → tocar el archivo → *Abrir con Minecraft*) y espera el aviso de importación completada.
-3. Crea o edita un mundo → **Paquetes de comportamiento** → activa *Monarca Umbral*. El paquete de recursos se activa solo; si no, actívalo también.
+3. Crea o edita un mundo → **Paquetes de comportamiento** → activa *Monarca Umbral v0.2*. Comprueba que en **Paquetes de recursos** también esté activo.
+4. Entra al mundo: debe salir el título «MONARCA UMBRAL v0.2 activo» y recibirás tres objetos.
 
-Requiere Minecraft **1.26.10 o superior**. No hacen falta funciones experimentales. Haz una copia del mundo antes de añadirlo a una partida importante.
+Requiere Minecraft **1.21.90 o superior**. No hacen falta funciones experimentales. Haz una copia del mundo antes de añadirlo a una partida importante.
 
 ## Cómo se juega
 
@@ -20,7 +21,7 @@ Requiere Minecraft **1.26.10 o superior**. No hacen falta funciones experimental
 | **Sello de Extracción** | «¡Surge!»: intenta alzar los ecos a 12 bloques | Invoca o guarda a todo el ejército |
 | **Sello de Artes** | Lanza el arte elegida | Cambia de arte |
 
-Los recibes al entrar. Si los pierdes: `/umbral:menu` → Tienda → *Recuperar Núcleo y Sellos* (gratis).
+Los recibes al entrar. Si pierdes alguno, sal y vuelve a entrar al mundo: se te devuelve solo.
 
 1. **Niveles 1–9.** Derrota mobs y completa el entrenamiento diario. Cada nivel da 3 puntos para Fuerza, Agilidad, Vitalidad, Inteligencia o Percepción.
 2. **Nivel 10.** Menú → *Prueba del Despertar*: tres oleadas. Al ganarla eres **Invocador Umbral**.
@@ -43,11 +44,11 @@ Rango del cazador: E → D (10) → C (20) → B (35) → A (50) → S (70) → 
 
 Suben de nivel luchando. También puedes hacer que una absorba a otra. Si caen, regresan a los 5 s gastando tu maná; sin maná, tardan 60 s. No rompen bloques ni dañan a jugadores con habilidades de área.
 
-### Comandos
+### Comandos (requieren trucos)
 
-- `/umbral:menu` — abre el Sistema (sin trucos)
-- `/umbral:nivel 40` — sube a ese nivel (requiere trucos)
-- `/umbral:despertar` — despierta sin la prueba (requiere trucos)
+- `/scriptevent umbral:menu` — abre el Sistema
+- `/scriptevent umbral:nivel 40` — sube a ese nivel
+- `/scriptevent umbral:despertar` — despierta sin la prueba
 
 ## Habilidades
 
