@@ -1,0 +1,29 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "umbral:bola_fuego",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/umbral/ataque_fuego"
+   },
+   "geometry": {
+    "default": "geometry.umbral.bola_fuego"
+   },
+   "animations": {
+    "mover": "animation.umbral.bola_vuelo"
+   },
+   "scripts": {
+    "scale": "1.35",
+    "animate": [
+     "mover"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.umbral"
+   ]
+  }
+ }
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bola de fuego umbral</title>
+<meta name="claude:search" content="Visor 3D interactivo de un ataque de Minecraft: una bola de fuego hecha con cubos que vuela, choca contra un muñeco y suelta chispas hacia todos lados. Se puede lanzar, girar la cámara, ver en cámara lenta y mirar el modelo de cerca. Escena nocturna violeta con fuego naranja, estilo vóxel.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Figtree:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#120a20;color:#f4eaff;font:500 16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header{position:fixed;left:16px;right:16px;top:14px;pointer-events:none}
+h1{margin:0;font:600 clamp(30px,6vw,46px)/1.05 "Pixelify Sans",system-ui,sans-serif;color:#fff}
+p{margin:4px 0 0;max-width:34em;color:#d9c8f2}
+nav{position:fixed;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button{min-height:52px;padding:0 20px;border:2px solid #8c5ad8;background:#24123f;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button[aria-pressed=true]{background:#6a34c4;border-color:#d8b4ff}
+#lanzar{background:#ff7a18;border-color:#ffd27a;color:#240a02;min-width:150px}
+button:hover{filter:brightness(1.12)}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:560px){nav{flex-wrap:nowrap;gap:8px}button,#lanzar{flex:1;min-width:0;padding:0 6px;line-height:1.15}}
+</style></head><body>
+<canvas id="c" aria-label="Escena 3D: arrastra para girar, pellizca o usa la rueda para acercar"></canvas>
+<header><h1>Bola de fuego</h1><p id="msg">Cargando el modelo 3D…</p></header>
+<nav><button id="lanzar">Lanzar</button><button id="lenta" aria-pressed="false">Cámara lenta</button><button id="cerca" aria-pressed="false">Ver el modelo</button></nav>
+<script type="module">
+const $ = (i) => document.getElementById(i), msg = $("msg");
+try {
+const [T, A] = await Promise.all([import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"), import("./ataques.js")]);
+const rad = Math.PI / 180, V = (a) => new T.Vector3(...a), quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const g3 = new T.WebGLRenderer({ canvas: $("c"), antialias: true }); g3.setPixelRatio(Math.min(devicePixelRatio, 2));
+const esc = new T.Scene(); esc.background = new T.Color("#1a0e2e"); esc.fog = new T.Fog("#1a0e2e", 16, 46);
+const cam = new T.PerspectiveCamera(50, 1, 0.05, 90);
+esc.add(new T.HemisphereLight("#8c74c8", "#2a1838", 1.5)); const luna = new T.DirectionalLight("#b9a4ff", 1.3); luna.position.set(-6, 10, 5); esc.add(luna);
+const luz = new T.PointLight("#ff8a30", 0, 16, 1.4); esc.add(luz);
+
+// ── Texturas pintadas con las mismas funciones que usa el add-on ──
+function lamina(w, h, f) { const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"), d = x.createImageData(w, h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) d.data.set(f(i, j) ?? [0, 0, 0, 0], (j * w + i) * 4); x.putImageData(d, 0, 0); const t = new T.CanvasTexture(c); t.magFilter = t.minFilter = T.NearestFilter; t.generateMipmaps = false; t.colorSpace = T.SRGBColorSpace; return t; }
+const base = lamina(64, 64, (x, y) => { const p = A.pixel(x, y); return p && [...p.c.map((v) => v * (p.luz ? 0 : 1)), 255]; }), brillo = lamina(64, 64, (x, y) => { const p = A.pixel(x, y); return p && [...p.c.map((v) => v * (p.luz ? 1 : 0)), 255]; });
+const mat = new T.MeshLambertMaterial({ map: base, emissiveMap: brillo, emissive: "#fff" });
+
+// ── Modelo: lee los huesos de Minecraft (el eje X va invertido) ──
+function armar(huesos) {
+  const todos = {}, fin = new T.Group(); fin.scale.setScalar(A.ESCALA / 16);
+  for (const b of huesos) {
+    const n = new T.Group(), p = V(b.pivot), q = b.parent ? todos[b.parent].p : V([0, 0, 0]); n.position.set(-(p.x - q.x), p.y - q.y, p.z - q.z); n.rotation.order = "ZYX";
+    for (const c of b.cubes) {
+      const geo = new T.BoxGeometry(...c.s), uv = geo.attributes.uv, [w, h, d] = c.s, [mx, my] = A.MAT[c.m];
+      [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]].forEach(([a, k], f) => { a = Math.max(1, Math.min(14, a)); k = Math.max(1, Math.min(14, k)); for (let i = f * 4; i < f * 4 + 4; i++) uv.setXY(i, (mx + 1 + uv.getX(i) * a) / 64, 1 - (my + 1 + (1 - uv.getY(i)) * k) / 64); });
+      const m = new T.Mesh(geo, mat); m.position.set(-(c.o[0] + w / 2 - p.x), c.o[1] + h / 2 - p.y, c.o[2] + d / 2 - p.z); if (c.r) { m.rotation.order = "ZYX"; m.rotation.set(-c.r[0] * rad, -c.r[1] * rad, c.r[2] * rad); } n.add(m);
+    }
+    todos[b.name] = { n, p, casa: n.position.clone() }; (b.parent ? todos[b.parent].n : fin).add(n);
+  }
+  return { g: fin, h: todos };
+}
+const giro = (n, r) => n.rotation.set(-r[0] * rad, -r[1] * rad, r[2] * rad);
+const bola = armar(A.BOLA), imp = armar(A.IMPACTO); esc.add(bola.g, imp.g); bola.g.visible = imp.g.visible = false;
+function volar(t) { for (const [k, m] of Object.entries(A.VUELO)) { const n = bola.h[k].n; giro(n, [0, 1, 2].map((i) => (m.giro?.[i] ?? 0) * t + (m.vaiven ? Math.sin((t * m.vaiven[i][1] + m.vaiven[i][2]) * rad) * m.vaiven[i][0] : 0))); if (m.pulso) n.scale.setScalar(1 + Math.sin(t * m.pulso[1] * rad) * m.pulso[0]); } }
+function clave(l, t) { let i = 0; while (i < l.length - 1 && l[i + 1][0] <= t) i++; const a = l[i], b = l[i + 1]; if (!b) return a[1]; const k = Math.max(0, (t - a[0]) / (b[0] - a[0])); return a[1].map((v, j) => v + (b[1][j] - v) * k); }
+function estallar(t) { for (const [k, m] of Object.entries(A.ESTALLA)) { const { n, casa } = imp.h[k]; if (m.scale) n.scale.set(...clave(m.scale, t).map((v) => Math.max(v, 1e-4))); if (m.rotation) giro(n, clave(m.rotation, t)); if (m.position) { const p = clave(m.position, t); n.position.set(casa.x - p[0], casa.y + p[1], casa.z + p[2]); } } }
+
+// ── Partículas ──
+const tejas = [0, 1, 2, 3].map((i) => { const t = lamina(16, 16, (x, y) => [255, 255, 255, A.pixelPart(i * 16 + x, y) * 255]); return t; }), libres = [], vivas = [];
+const azar = ([a, b]) => a + Math.random() * (b - a);
+function soltar(id, at) { const p = A.PART[id]; for (let i = 0; i < p.n; i++) {
+  const s = libres.pop() ?? new T.Sprite(new T.SpriteMaterial({ transparent: true, depthWrite: false, fog: false })); const y = Math.random() * 2 - 1, a = Math.random() * 6.283, r = Math.sqrt(1 - y * y), d = V([Math.cos(a) * r, y, Math.sin(a) * r]);
+  s.material.map = tejas[p.tile]; s.material.blending = p.suma ? T.AdditiveBlending : T.NormalBlending; s.material.rotation = p.tile === 1 ? (Math.random() - 0.5) * 0.87 : Math.random() * 6.283; s.material.needsUpdate = true;
+  s.position.copy(at).addScaledVector(d, p.radio * Math.cbrt(Math.random())); esc.add(s); vivas.push({ s, p, v: d.multiplyScalar(azar(p.v)), t: 0, l: azar(p.vida), c: p.grad.map((q) => new T.Color("#" + q[1])) }); } }
+function mover(dt) { for (let i = vivas.length - 1; i >= 0; i--) { const q = vivas[i], { p, s } = q; q.t += dt; const k = q.t / q.l; if (k >= 1) { esc.remove(s); libres.push(s); vivas.splice(i, 1); continue; }
+  q.v.multiplyScalar(Math.max(0, 1 - p.roce * dt)); q.v.y += p.g * dt; s.position.addScaledVector(q.v, dt); if (p.rebote && s.position.y < 0.06 && q.v.y < 0) { s.position.y = 0.06; q.v.y *= -p.rebote; q.v.x *= 0.7; q.v.z *= 0.7; }
+  s.scale.setScalar(2 * (p.crece ? p.tam + p.crece * k : p.tam * (1 - 0.75 * k))); let j = 0; while (j < p.grad.length - 2 && p.grad[j + 1][0] <= k) j++; const a = p.grad[j], b = p.grad[j + 1], u = Math.min(1, (k - a[0]) / (b[0] - a[0])); s.material.color.copy(q.c[j]).lerp(q.c[j + 1], u); s.material.opacity = a[2] + (b[2] - a[2]) * u; } }
+
+// ── Escenario ──
+const num = (x, z) => { const n = Math.sin(x * 12.9 + z * 78.2) * 43758.5; return n - Math.floor(n); };
+const cubos = (l) => { const m = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), new T.MeshLambertMaterial(), l.length), o = new T.Object3D(); l.forEach(([x, y, z, c, w = 1, h = 1, d = 1], i) => { o.position.set(x, y, z); o.scale.set(w, h, d); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, new T.Color(c)); }); esc.add(m); return m; };
+const suelo = []; for (let x = -17; x <= 17; x++) for (let z = -13; z <= 13; z++) { const lejos = Math.max(0, Math.hypot(x * 0.75, z) - 7.5), y = Math.floor(lejos * 0.55 * num(x >> 1, z >> 1) + lejos * 0.16); suelo.push([x, y - 0.5, z, ["#4a3568", "#533c74", "#5c4480", "#443060"][num(x, z) * 4 | 0]]); if (y > 0) suelo.push([x, y - 1.5, z, "#33234c"]); }
+for (const [x, z, h] of [[-9, -7, 5], [-3, -9, 7], [4, -8, 4], [10, -6, 6], [-11, 5, 4], [12, 5, 4]]) { for (let y = 0; y < h; y++) suelo.push([x, y + 1.2, z, y === h - 1 ? "#c79bff" : "#6b43a8", 0.9 - y / h * 0.45, 1, 0.9 - y / h * 0.45]); }
+cubos(suelo);
+const mun = new T.Group(), pieza = (x, y, z, w, h, d, c) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), new T.MeshLambertMaterial({ color: c })); m.position.set(x, y, z); mun.add(m); };
+pieza(0, 0.45, 0, 0.2, 0.9, 0.2, "#8a6a4a"); pieza(0, 1.15, 0, 0.45, 0.8, 0.6, "#d9b46a"); pieza(0, 1.2, 0, 0.22, 0.22, 1.7, "#c49a50"); pieza(0, 1.8, 0, 0.5, 0.5, 0.5, "#e8c987"); pieza(-0.26, 1.85, 0.12, 0.03, 0.1, 0.1, "#2a1430"); pieza(-0.26, 1.85, -0.12, 0.03, 0.1, 0.1, "#2a1430"); mun.position.set(5, 0, 0); esc.add(mun);
+
+// ── Lanzamiento ──
+const INI = V([-6, 1.4, 0]), FIN = V([4.65, 1.3, 0]), BLANCO = V([0, 1.5, 0]), MEDIO = V([1.4, 1.2, 0]); let modo = "listo", t = 0, reloj = 0, estela = 0, lento = 1, sacude = 0, cae = 0, cerca = false;
+const poner = (o, p) => o.g.position.set(p.x, p.y - 0.5 * A.ESCALA, p.z);
+function lanzar() { if (cerca) alternarCerca(); modo = "vuelo"; t = 0; imp.g.visible = false; }
+function alternarCerca() { cerca = !cerca; $("cerca").setAttribute("aria-pressed", cerca); modo = "listo"; imp.g.visible = false; Object.assign(orb, cerca ? { d: alto() ? 4.4 : 3.4, y: 0.75, x: 0.2 } : { d: lejos(), y: lado(), x: 0.24 }); msg.textContent = cerca ? "Arrastra para verla por todos lados." : "Arrastra para girar y toca Lanzar."; }
+bola.g.rotation.y = -Math.PI / 2; // el frente (-Z) mira al muñeco (+X)
+const alto = () => innerWidth < innerHeight, lejos = () => (alto() ? 14 : 12.5), lado = () => (alto() ? -1.15 : 0.12), orb = { x: 0.24, y: lado(), d: lejos() }, ver = { ...orb, c: BLANCO.clone() };
+function paso(dt) {
+  reloj += dt; let p = INI;
+  if (modo === "vuelo") { t += dt * A.VEL * 20 / FIN.distanceTo(INI); if (t >= 1) { modo = "impacto"; t = 0; imp.g.visible = true; poner(imp, FIN); for (const id of A.EXPLOSION) soltar(id, FIN); sacude = 1; cae = 1; } else { p = INI.clone().lerp(FIN, t); estela += dt * 20; while (estela >= 1) { estela--; soltar("fuego_estela", p.clone().add(V([-0.35, 0, 0]))); } } }
+  if (modo === "impacto") { t += dt; if (t < A.DURA) estallar(t); else imp.g.visible = false; if (t > 2.3) modo = "listo"; }
+  bola.g.visible = modo !== "impacto"; const flota = modo === "listo" ? Math.sin(reloj * 2) * 0.06 : 0; poner(bola, { x: p.x, y: p.y + flota, z: p.z }); volar(reloj); mover(dt);
+  if (modo === "impacto") { luz.position.copy(FIN); luz.intensity = 110 * Math.max(0, 1 - t / 0.7); } else { luz.position.copy(p); luz.intensity = 16 + Math.sin(reloj * 23) * 2; }
+  cae = Math.max(0, cae - dt * 1.1); mun.rotation.z = -Math.sin(cae * 9) * cae * 0.45; sacude = Math.max(0, sacude - dt * 3);
+}
+let antes = performance.now();
+function cuadro(ahora) {
+  const dt = Math.min(0.05, (ahora - antes) / 1000); antes = ahora; paso(dt * lento);
+  const k = 1 - Math.exp(-dt * 7), foco = cerca ? INI : alto() ? MEDIO : BLANCO; ver.x += (orb.x - ver.x) * k; ver.y += (orb.y - ver.y) * k; ver.d += (orb.d - ver.d) * k; ver.c.lerp(foco, k);
+  cam.position.set(ver.c.x + Math.sin(ver.y) * Math.cos(ver.x) * ver.d, Math.max(0.35, ver.c.y + Math.sin(ver.x) * ver.d), ver.c.z + Math.cos(ver.y) * Math.cos(ver.x) * ver.d); cam.lookAt(ver.c);
+  if (!quieto) { cam.position.x += (Math.random() - 0.5) * sacude * 0.12; cam.position.y += (Math.random() - 0.5) * sacude * 0.12; }
+  g3.render(esc, cam); requestAnimationFrame(cuadro);
+}
+const medir = () => { g3.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); if (!cerca) { orb.d = lejos(); orb.y = lado(); } }; addEventListener("resize", medir); medir(); Object.assign(ver, orb);
+const dedos = new Map(), lienzo = $("c"); let abre = 0; const acercar = (f) => { orb.d = Math.max(1.6, Math.min(20, orb.d * f)); };
+lienzo.onpointerdown = (e) => { dedos.set(e.pointerId, e); abre = 0; try { lienzo.setPointerCapture(e.pointerId); } catch {} };
+lienzo.onpointerup = lienzo.onpointercancel = (e) => { dedos.delete(e.pointerId); abre = 0; };
+lienzo.onpointermove = (e) => { const a = dedos.get(e.pointerId); if (!a) return; if (dedos.size === 1) { orb.y -= (e.clientX - a.clientX) * 0.008; orb.x = Math.max(-0.35, Math.min(1.4, orb.x + (e.clientY - a.clientY) * 0.006)); } dedos.set(e.pointerId, e); if (dedos.size === 2) { const [p, q] = [...dedos.values()], d = Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY); if (abre) acercar(abre / d); abre = d; } };
+lienzo.addEventListener("wheel", (e) => { e.preventDefault(); acercar(Math.exp(e.deltaY * 0.001)); }, { passive: false });
+$("lanzar").onclick = lanzar; $("cerca").onclick = alternarCerca; $("lenta").onclick = () => { lento = lento === 1 ? 0.2 : 1; $("lenta").setAttribute("aria-pressed", lento < 1); };
+addEventListener("keydown", (e) => { if (e.code === "Space" && e.target.tagName !== "BUTTON") lanzar(); });
+msg.textContent = "Arrastra para girar y toca Lanzar."; window.prueba = { paso, lanzar, estado: () => ({ modo, t, part: vivas.length }) };
+requestAnimationFrame(cuadro); if (!quieto) setTimeout(() => { if (modo === "listo" && !cerca) lanzar(); }, 900);
+} catch (e) { console.error(e); msg.textContent = "No se pudo abrir la escena 3D en este navegador. Prueba a actualizarlo o a usar otro."; }
+</script></body></html>

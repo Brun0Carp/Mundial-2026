@@ -3,6 +3,7 @@ import { now, ok, alive, attempt, burst, line, ring, sound, eff, knock, flat, mi
 import { getP, save } from "./player.js";
 import { damage, run, marks } from "./fx.js";
 import { alliesOf, activeOf } from "./shadows.js";
+import { lanzarBola } from "./bola.js";
 
 const atk = (p, base) => base * (1 + p.st.fue * 0.02);
 function looked(pl, r) {
@@ -11,11 +12,15 @@ function looked(pl, r) {
 }
 const ctx = (pl, t, c) => ({ s: pl, o: pl, t, p: 1, c, delay: 0 });
 
+export function tirarBola(pl, n) {
+  const v = pl.getViewDirection(), h = pl.getHeadLocation(); lanzarBola(pl, { x: h.x + v.x * 0.9, y: h.y - 0.15 + v.y * 0.9, z: h.z + v.z * 0.9 }, v, n);
+}
 /** lv nivel · cls requiere despertar · mp maná · cd segundos. use() devuelve false si no hay objetivo (no gasta maná). */
 export const SKILLS = {
   velo: { n: "Paso del Velo", d: "Impulso veloz hacia donde miras.", lv: 1, mp: 8, cd: 1.5, use(pl) {
     const v = pl.getViewDirection(), l = Math.hypot(v.x, v.z) || 1; burst(pl.dimension, mid(pl), "7a20ff");
     knock(pl, { x: v.x / l, z: v.z / l }, 3.2, 0.25 + Math.max(0, v.y) * 0.6); eff(pl, "resistance", 1, 1, false); sound(pl.dimension, "mob.phantom.swoop", pl.location, 0.6, 1.4); } },
+  bola: { n: "Bola de Fuego", d: "Lanza una bola que estalla y quema alrededor.", lv: 1, mp: 14, cd: 2, use(pl, p) { tirarBola(pl, atk(p, 12) * (1 + p.st.int * 0.01)); } },
   tajo: { n: "Tajo Creciente", d: "Corte en arco a todo lo que tienes delante.", lv: 5, mp: 18, cd: 4, use(pl, p) {
     const v = pl.getViewDirection(), a = pl.location;
     for (let i = -6; i <= 6; i++) { const t = Math.atan2(v.z, v.x) + i * 0.16; spark(pl.dimension, { x: a.x + Math.cos(t) * 3.2, y: a.y + 1.1, z: a.z + Math.sin(t) * 3.2 }, "c58bff"); }

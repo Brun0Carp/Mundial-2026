@@ -305,112 +305,112 @@
      "rotation": [
       0,
       "math.cos(query.modified_distance_moved * 50 + 0) * 20.0 * query.modified_move_speed",
-      "1 * math.abs(math.sin(query.modified_distance_moved * 50 + 0)) * 18.0 * query.modified_move_speed"
+      "-1 * math.abs(math.sin(query.modified_distance_moved * 50 + 0)) * 18.0 * query.modified_move_speed"
      ]
     },
     "sleg_b0l": {
      "rotation": [
       0,
       "math.cos(query.modified_distance_moved * 50 + 180) * 20.0 * query.modified_move_speed",
-      "1 * math.abs(math.sin(query.modified_distance_moved * 50 + 180)) * 18.0 * query.modified_move_speed"
+      "-1 * math.abs(math.sin(query.modified_distance_moved * 50 + 180)) * 18.0 * query.modified_move_speed"
      ]
     },
     "sleg_a0r": {
      "rotation": [
       0,
       "math.cos(query.modified_distance_moved * 50 + 0) * 20.0 * query.modified_move_speed",
-      "-1 * math.abs(math.sin(query.modified_distance_moved * 50 + 0)) * 18.0 * query.modified_move_speed"
+      "1 * math.abs(math.sin(query.modified_distance_moved * 50 + 0)) * 18.0 * query.modified_move_speed"
      ]
     },
     "sleg_b0r": {
      "rotation": [
       0,
       "math.cos(query.modified_distance_moved * 50 + 180) * 20.0 * query.modified_move_speed",
-      "-1 * math.abs(math.sin(query.modified_distance_moved * 50 + 180)) * 18.0 * query.modified_move_speed"
+      "1 * math.abs(math.sin(query.modified_distance_moved * 50 + 180)) * 18.0 * query.modified_move_speed"
      ]
     },
     "sleg_a1l": {
      "rotation": [
       0,
       "math.cos(query.modified_distance_moved * 50 + 0) * 20.0 * query.modified_move_speed",
-      "1 * math.abs(math.sin(query.modified_distance_moved * 50 + 0)) * 18.0 * query.modified_move_speed"
+      "-1 * math.abs(math.sin(query.modified_distance_moved * 50 + 0)) * 18.0 * query.modified_move_speed"
      ]
     },
     "sleg_b1l": {
      "rotation": [
       0,
       "math.cos(query.modified_distance_moved * 50 + 180) * 20.0 * query.modified_move_speed",
-      "1 * math.abs(math.sin(query.modified_distance_moved * 50 + 180)) * 18.0 * query.modified_move_speed"
+      "-1 * math.abs(math.sin(query.modified_distance_moved * 50 + 180)) * 18.0 * query.modified_move_speed"
      ]
     },
     "sleg_a1r": {
      "rotation": [
       0,
       "math.cos(query.modified_distance_moved * 50 + 0) * 20.0 * query.modified_move_speed",
-      "-1 * math.abs(math.sin(query.modified_distance_moved * 50 + 0)) * 18.0 * query.modified_move_speed"
+      "1 * math.abs(math.sin(query.modified_distance_moved * 50 + 0)) * 18.0 * query.modified_move_speed"
      ]
     },
     "sleg_b1r": {
      "rotation": [
       0,
       "math.cos(query.modified_distance_moved * 50 + 180) * 20.0 * query.modified_move_speed",
-      "-1 * math.abs(math.sin(query.modified_distance_moved * 50 + 180)) * 18.0 * query.modified_move_speed"
+      "1 * math.abs(math.sin(query.modified_distance_moved * 50 + 180)) * 18.0 * query.modified_move_speed"
      ]
     },
     "sleg_a2l": {
      "rotation": [
       0,
       "math.cos(query.modified_distance_moved * 50 + 0) * 20.0 * query.modified_move_speed",
-      "1 * math.abs(math.sin(query.modified_distance_moved * 50 + 0)) * 18.0 * query.modified_move_speed"
+      "-1 * math.abs(math.sin(query.modified_distance_moved * 50 + 0)) * 18.0 * query.modified_move_speed"
      ]
     },
     "sleg_b2l": {
      "rotation": [
       0,
       "math.cos(query.modified_distance_moved * 50 + 180) * 20.0 * query.modified_move_speed",
-      "1 * math.abs(math.sin(query.modified_distance_moved * 50 + 180)) * 18.0 * query.modified_move_speed"
+      "-1 * math.abs(math.sin(query.modified_distance_moved * 50 + 180)) * 18.0 * query.modified_move_speed"
      ]
     },
     "sleg_a2r": {
      "rotation": [
       0,
       "math.cos(query.modified_distance_moved * 50 + 0) * 20.0 * query.modified_move_speed",
-      "-1 * math.abs(math.sin(query.modified_distance_moved * 50 + 0)) * 18.0 * query.modified_move_speed"
+      "1 * math.abs(math.sin(query.modified_distance_moved * 50 + 0)) * 18.0 * query.modified_move_speed"
      ]
     },
     "sleg_b2r": {
      "rotation": [
       0,
       "math.cos(query.modified_distance_moved * 50 + 180) * 20.0 * query.modified_move_speed",
-      "-1 * math.abs(math.sin(query.modified_distance_moved * 50 + 180)) * 18.0 * query.modified_move_speed"
+      "1 * math.abs(math.sin(query.modified_distance_moved * 50 + 180)) * 18.0 * query.modified_move_speed"
      ]
     },
     "sleg_a3l": {
      "rotation": [
       0,
       "math.cos(query.modified_distance_moved * 50 + 0) * 20.0 * query.modified_move_speed",
-      "1 * math.abs(math.sin(query.modified_distance_moved * 50 + 0)) * 18.0 * query.modified_move_speed"
+      "-1 * math.abs(math.sin(query.modified_distance_moved * 50 + 0)) * 18.0 * query.modified_move_speed"
      ]
     },
     "sleg_b3l": {
      "rotation": [
       0,
       "math.cos(query.modified_distance_moved * 50 + 180) * 20.0 * query.modified_move_speed",
-      "1 * math.abs(math.sin(query.modified_distance_moved * 50 + 180)) * 18.0 * query.modified_move_speed"
+      "-1 * math.abs(math.sin(query.modified_distance_moved * 50 + 180)) * 18.0 * query.modified_move_speed"
      ]
     },
     "sleg_a3r": {
      "rotation": [
       0,
       "math.cos(query.modified_distance_moved * 50 + 0) * 20.0 * query.modified_move_speed",
-      "-1 * math.abs(math.sin(query.modified_distance_moved * 50 + 0)) * 18.0 * query.modified_move_speed"
+      "1 * math.abs(math.sin(query.modified_distance_moved * 50 + 0)) * 18.0 * query.modified_move_speed"
      ]
     },
     "sleg_b3r": {
      "rotation": [
       0,
       "math.cos(query.modified_distance_moved * 50 + 180) * 20.0 * query.modified_move_speed",
-      "-1 * math.abs(math.sin(query.modified_distance_moved * 50 + 180)) * 18.0 * query.modified_move_speed"
+      "1 * math.abs(math.sin(query.modified_distance_moved * 50 + 180)) * 18.0 * query.modified_move_speed"
      ]
     }
    }

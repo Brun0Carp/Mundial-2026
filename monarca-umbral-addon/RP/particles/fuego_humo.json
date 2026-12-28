@@ -1,0 +1,68 @@
+{
+ "format_version": "1.10.0",
+ "particle_effect": {
+  "description": {
+   "identifier": "umbral:fuego_humo",
+   "basic_render_parameters": {
+    "material": "particles_blend",
+    "texture": "textures/umbral/fuego"
+   }
+  },
+  "components": {
+   "minecraft:emitter_lifetime_once": {
+    "active_time": 0.1
+   },
+   "minecraft:emitter_rate_instant": {
+    "num_particles": 14
+   },
+   "minecraft:emitter_shape_sphere": {
+    "radius": 0.5,
+    "direction": "outwards"
+   },
+   "minecraft:particle_initial_speed": "math.random(0.8, 2.2)",
+   "minecraft:particle_lifetime_expression": {
+    "max_lifetime": "math.random(1, 1.9)"
+   },
+   "minecraft:particle_initial_spin": {
+    "rotation": "math.random(0, 360)"
+   },
+   "minecraft:particle_motion_dynamic": {
+    "linear_acceleration": [
+     0,
+     0.9,
+     0
+    ],
+    "linear_drag_coefficient": 2
+   },
+   "minecraft:particle_appearance_billboard": {
+    "size": [
+     "0.5 + 0.55 * variable.particle_age / variable.particle_lifetime",
+     "0.5 + 0.55 * variable.particle_age / variable.particle_lifetime"
+    ],
+    "facing_camera_mode": "lookat_xyz",
+    "uv": {
+     "texture_width": 64,
+     "texture_height": 16,
+     "uv": [
+      32,
+      0
+     ],
+     "uv_size": [
+      16,
+      16
+     ]
+    }
+   },
+   "minecraft:particle_appearance_tinting": {
+    "color": {
+     "interpolant": "variable.particle_age / variable.particle_lifetime",
+     "gradient": {
+      "0.00": "#002A1420",
+      "0.20": "#992A1626",
+      "1.00": "#00120A1E"
+     }
+    }
+   }
+  }
+ }
+}

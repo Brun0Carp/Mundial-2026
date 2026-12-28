@@ -6,14 +6,14 @@ Es una obra propia inspirada en el género de "cazadores que suben de nivel": no
 
 ## La forma más fácil: mundo listo
 
-Abre `dist/MonarcaUmbral_v0.4.mcworld` con Minecraft. Se añade a tu lista de mundos con el add-on ya incluido y activado.
+Abre `dist/MonarcaUmbral_v0.5.mcworld` con Minecraft. Se añade a tu lista de mundos con el add-on ya incluido y activado.
 
 ## Instalar en un mundo tuyo
 
-1. Descarga `dist/MonarcaUmbral_v0.4.mcaddon`.
+1. Descarga `dist/MonarcaUmbral_v0.5.mcaddon`.
 2. Ábrelo con Minecraft (Archivos → tocar el archivo → *Abrir con Minecraft*) y espera el aviso de importación completada.
-3. Crea o edita un mundo → **Paquetes de comportamiento** → activa *Monarca Umbral v0.4*. Comprueba que en **Paquetes de recursos** también esté activo.
-4. Entra al mundo: debe salir el título «MONARCA UMBRAL v0.4 activo» y recibirás tres objetos.
+3. Crea o edita un mundo → **Paquetes de comportamiento** → activa *Monarca Umbral v0.5*. Comprueba que en **Paquetes de recursos** también esté activo.
+4. Entra al mundo: debe salir el título «MONARCA UMBRAL v0.5 activo» y recibirás tres objetos.
 
 Requiere Minecraft **1.21.90 o superior**. No hacen falta funciones experimentales. Haz una copia del mundo antes de añadirlo a una partida importante.
 
@@ -165,7 +165,15 @@ Las imágenes `docs/interfaz.png` y `docs/placas.png` son simulaciones hechas co
 ### Actualizar un mundo que ya tienes
 
 1. Haz una copia del mundo (Editar mundo → Copiar mundo).
-2. Abre `MonarcaUmbral_v0.4.mcaddon`.
-3. En los ajustes del mundo, quita la v0.3 y activa la v0.4 en **Paquetes de comportamiento** y en **Paquetes de recursos**.
+2. Abre `MonarcaUmbral_v0.5.mcaddon`.
+3. En los ajustes del mundo, quita la versión anterior y activa la v0.5 en **Paquetes de comportamiento** y en **Paquetes de recursos**.
 
 El add-on conserva su identificador, así que el progreso guardado sigue siendo válido.
+
+## Novedades de la v0.5
+
+- **Bola de Fuego**: primer arte con modelo 3D propio. Disponible desde el nivel 1 (14 de maná). Al chocar estalla, daña y quema a los enemigos en unos 3 bloques. No rompe bloques ni daña animales.
+- Prueba libre, sin gastar maná: `/scriptevent umbral:bola` (requiere trucos).
+- Corregidas las patas de las arañas y los tentáculos de los calamares.
+
+`visor/ataques.js` contiene el modelo, la animación y las partículas. Lo usan tanto el add-on como la página de prueba (`visor/index.html`).

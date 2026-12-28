@@ -130,7 +130,7 @@ function absorb(pl, r) {
 }
 
 // ───────── Artes, misiones, tienda ─────────
-const SK = { velo: "agi", tajo: "dano", niebla: "sombra", abismo: "peligro", garra: "fue", trueque: "poder", filos: "modoA", eclipse: "rango6" };
+const SK = { velo: "agi", bola: "fuego", tajo: "dano", niebla: "sombra", abismo: "peligro", garra: "fue", trueque: "poder", filos: "modoA", eclipse: "rango6" };
 async function skills(pl) {
   const p = getP(pl);
   await page(pl, 2, "ARTES", Object.entries(SKILLS).map(([k, s]) => { const u = usable(p, k); return [`${u ? (p.skill === k ? "§a● " : "§d") : "§8"}${s.n}${u ? `  §f${g("mana")}§b${s.mp} §8${s.cd}s` : ""}\n${u ? "§7" + s.d : `§8Nivel ${s.lv}${s.cls ? " y haber despertado" : ""}`}`, () => { if (u) { p.skill = k; save(pl); } else deny(pl, "Aún no dominas esa arte."); return skills(pl); }, I(SK[k])]; }));

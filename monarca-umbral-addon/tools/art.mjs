@@ -2,7 +2,7 @@
 // Mapas simétricos: 8 columnas que se reflejan. k contorno · 1 oscuro · 2 medio · 3 claro · w brillo · . vacío
 const H = (s) => s.trim().split(/\s+/).map((r) => r + [...r].reverse().join(""));
 const F = (s) => s.trim().split(/\s+/);
-const PAL = { gris: ["15111d", "4a4658", "858096", "c4bfd4", "ffffff"], hueso: ["15111d", "6b6478", "b8b0c8", "ece6f7", "ffffff"], verde: ["0a1712", "1d5a44", "35a878", "8af0bf", "eafff5"], azul: ["0a1220", "1f4c86", "3b8de0", "9bd4ff", "f0faff"], oro: ["1c1006", "7a4a12", "d9942a", "ffd877", "fff8e0"], rojo: ["1d060c", "7d1228", "d9304a", "ff8d92", "fff0ee"], viola: ["12081f", "4a1f8c", "8f45f0", "cfa4ff", "fbf4ff"], rosa: ["1c0720", "7a1f7d", "d84fd6", "ffb0f5", "fff2fd"] };
+const PAL = { fuego: ["1d060c", "a02008", "f06a14", "ffb83a", "fff6c8"], gris: ["15111d", "4a4658", "858096", "c4bfd4", "ffffff"], hueso: ["15111d", "6b6478", "b8b0c8", "ece6f7", "ffffff"], verde: ["0a1712", "1d5a44", "35a878", "8af0bf", "eafff5"], azul: ["0a1220", "1f4c86", "3b8de0", "9bd4ff", "f0faff"], oro: ["1c1006", "7a4a12", "d9942a", "ffd877", "fff8e0"], rojo: ["1d060c", "7d1228", "d9304a", "ff8d92", "fff0ee"], viola: ["12081f", "4a1f8c", "8f45f0", "cfa4ff", "fbf4ff"], rosa: ["1c0720", "7a1f7d", "d84fd6", "ffb0f5", "fff2fd"] };
 const E = {
   rango0: ["gris", H(`........ ........ ........ .......k ......k3 .....k32 ....k322 ...k3221 ...k2211 ....k211 .....k11 ......k1 .......k ........ ........ ........`)],
   rango1: ["hueso", H(`........ ........ ..kkkkkk .k333333 .k322222 .k32kkkk ..k32k.. ..k32k.. ..k322k. ...k32k. ...k322k ....k32k ....k3k. .....kk. ........ ........`)],
@@ -32,6 +32,7 @@ const E = {
   volver: ["gris", F(`................ ......kk........ .....k3k........ ....k33k........ ...k33kkkkkkk... ..k3333333333k.. .k33222222222k.. .k32222222222k.. ..k3222222222k.. ...k322kkkkkk... ....k32k........ .....k2k........ ......kk........ ................ ................ ................`)],
   peligro: ["rojo", H(`........ ....kkkk ..kk3333 .k333222 .k322222 .k32kk22 .k3kkk22 .k32kk2k .k33222k ..kk3222 ...k3222 ...k3k3k ...k3k3k ....kkkk ........ ........`)],
   modoA: ["rojo", H(`kk...... k3k..... k33k.... .k33k... ..k33k.. ...k33k. ....k33k .....k33 ......k3 .....k33 .kk.k33k .k3k33k. ..k33k.. .k33kk.. k3k..... kk......`)],
+  fuego: ["fuego", H(`.......k ......k3 .....k32 .....k32 ....k322 .k..k322 k3kk3222 k323222w k322222w k32222ww k3222www k3222www k3222www .k3222ww ..kk2222 ....kkkk`)],
   modoD: ["azul", H(`........ .......k ..kkkkk3 .k333332 .k322222 .k322223 .k322223 .k323333 .k323333 ..k32223 ..k32223 ...k3222 ....k322 .....k32 ......k3 .......k`)],
 };
 export const GLYPHS = Object.keys(E);

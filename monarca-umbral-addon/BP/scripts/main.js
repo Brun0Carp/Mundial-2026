@@ -4,12 +4,13 @@ import { isOwnDamage, heal, now, ok, alive, attempt, isPlayer, isShadow, clamp, 
 import { getP, save, forget, applyStats, addXp, addMana, setLevel, maxMana, maxActive, xpNeed, questAdd, questDay } from "./player.js";
 import { initFx, marks, damage } from "./fx.js";
 import { initShadows, infoOf, ownerOf, onShadowDeath, onShadowHit, meleeDamage, addEcho, extract, recallAll, summonBest, activeOf, shadowXp } from "./shadows.js";
-import { cast, cycle } from "./skills.js";
+import { cast, cycle, tirarBola } from "./skills.js";
+import { initBola } from "./bola.js";
 import { initTrial, awaken } from "./trial.js";
 import { g, bar } from "./ui.js";
 import { openMain, openStart, giveKit } from "./menus.js";
 
-export const VERSION = "0.4";
+export const VERSION = "0.5";
 const lastHit = new Map(); // id del enemigo → { pid, rec, t }: para muertes por caída, fuego, etc.
 
 // ───────── Daño ─────────
@@ -124,7 +125,8 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
   const pl = ev.sourceEntity; if (!pl || !isPlayer(pl)) return;
   if (ev.id === "umbral:menu") openMain(pl, ev.message === "clasico");
   else if (ev.id === "umbral:nivel") { const n = parseInt(ev.message); n > 0 ? setLevel(pl, n) : pl.sendMessage("§5[Sistema]§c Ejemplo: /scriptevent umbral:nivel 40"); }
+  else if (ev.id === "umbral:bola") tirarBola(pl, 12); // prueba sin maná ni espera
   else if (ev.id === "umbral:despertar") awaken(pl);
 }, { namespaces: ["umbral"] });
 
-initFx(); initShadows(); initTrial();
+initFx(); initShadows(); initTrial(); initBola();

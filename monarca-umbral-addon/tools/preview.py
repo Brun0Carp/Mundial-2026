@@ -12,7 +12,7 @@ def tile(i, N=230, solo=False):
     M = {}; quads = []
     for b in g:
         p = np.array(b["pivot"], float); A = np.eye(4); r = b.get("rotation")
-        if r: Q = rot([-r[0], -r[1], r[2]]); A[:3,:3] = Q; A[:3,3] = p - Q @ p
+        if r: Q = rot([-r[0], r[1], -r[2]]); A[:3,:3] = Q; A[:3,3] = p - Q @ p
         M[b["name"]] = (M[b["parent"]] if "parent" in b else np.eye(4)) @ A
         for c in b["cubes"]:
             o, s = np.array(c["origin"], float), np.array(c["size"], float); v = lambda x, y, z: (M[b["name"]] @ np.append(o + s * [x, y, z], 1))[:3]
@@ -33,7 +33,9 @@ def tile(i, N=230, solo=False):
     im = Image.fromarray(img.astype("uint8")); ImageDraw.Draw(im).text((6, 4), i, fill=(235, 220, 255)); return im
 if sys.argv[1] == "--retratos":
     os.makedirs(f"{R}/textures/umbral/retratos", exist_ok=True)
-    for f in glob.glob(f"{R}/models/entity/*.json"): i = os.path.basename(f)[:-9]; tile(i, 128, True).save(f"{R}/textures/umbral/retratos/{i}.png")
+    for f in glob.glob(f"{R}/models/entity/*.json"):
+        if "bola_" in f: continue
+        i = os.path.basename(f)[:-9]; tile(i, 128, True).save(f"{R}/textures/umbral/retratos/{i}.png")
     sys.exit()
-ids = sys.argv[2:] or [os.path.basename(f)[:-9] for f in sorted(glob.glob(f"{R}/models/entity/*.json"))]
+ids = sys.argv[2:] or [os.path.basename(f)[:-9] for f in sorted(glob.glob(f"{R}/models/entity/*.json")) if "bola_" not in f]
 C = min(10, len(ids)); W = Image.new("RGB", (C*230, math.ceil(len(ids)/C)*230)); [W.paste(tile(i), (n % C * 230, n // C * 230)) for n, i in enumerate(ids)]; W.save(sys.argv[1])
