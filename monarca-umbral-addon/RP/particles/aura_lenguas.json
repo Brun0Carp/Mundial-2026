@@ -13,7 +13,7 @@
     "active_time": 1
    },
    "minecraft:emitter_rate_steady": {
-    "spawn_rate": "9 * variable.vol",
+    "spawn_rate": "10 * variable.vol * (1.0 + variable.rk * 0.15)",
     "max_particles": 40
    },
    "minecraft:emitter_shape_box": {
@@ -33,9 +33,9 @@
      0
     ]
    },
-   "minecraft:particle_initial_speed": "math.random(0.35, 0.8)",
+   "minecraft:particle_initial_speed": "math.random(0.35, 0.9)",
    "minecraft:particle_lifetime_expression": {
-    "max_lifetime": "math.random(0.5, 1)"
+    "max_lifetime": "math.random(0.5, 1.1)"
    },
    "minecraft:particle_initial_spin": {
     "rotation": "math.random(-12, 12)"
@@ -50,8 +50,8 @@
    },
    "minecraft:particle_appearance_billboard": {
     "size": [
-     "0.16 * (1.15 - variable.particle_age / variable.particle_lifetime)",
-     "0.3 * (1.15 - variable.particle_age / variable.particle_lifetime)"
+     "0.17 * (1.15 - variable.particle_age / variable.particle_lifetime)",
+     "0.33 * (1.15 - variable.particle_age / variable.particle_lifetime)"
     ],
     "facing_camera_mode": "lookat_xyz",
     "uv": {

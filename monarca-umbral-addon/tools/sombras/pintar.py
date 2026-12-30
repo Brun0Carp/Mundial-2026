@@ -3,13 +3,13 @@ from formas import *
 import numpy as np, random, zlib
 from PIL import Image
 OUT=ARTE; os.makedirs(OUT+'/tex',exist_ok=True)
-OCULTA=re.compile(r'^(rightarm_x|hat[234]?|jacket|.*sleeve|.*pants|helmet|brim|saddle|reins.*|bridle|bit[lr]|bag[lr]|chest[12]|muleear.*|waist_|held_item|rightitem|leftitem|eggbelly|body_rolled_up|croaking_body|tongue|look_at|head_sleeping|crown|arms_x|mushrooms|inventory|leash.*)$')
+OCULTA=re.compile(r'^(rightarm_x|hat[234]?|jacket|.*sleeve|.*pants|helmet|brim|saddle|reins.*|bridle|bit[lr]|bag[lr]|chest[12]|muleear.*|waist_|held_item|rightitem|leftitem|eggbelly|body_rolled_up|croaking_body|tongue|head_sleeping|crown|arms_x|mushrooms|inventory|leash.*)$')
 MOSTRAR={'witch':r'hat','mule':'muleear','donkey':'muleear','wandering_trader':r'^brim_','bogged':'mushrooms'}
 # Ojos: [x, y, ancho, alto] del ojo izquierdo en la cara frontal de la cabeza (el derecho se refleja)
 OJOS={'zombie_villager_v2':(1,6,2,1),'zombie_pigman':(1,3,2,1),'piglin':(1,3,2,1),'piglin_brute':(1,3,2,1),'phantom':(0,1,2,1),'spider':(1,3.5,2,1.3),'cave_spider':(1,3.5,2,1.3),'silverfish':(0,0,1,1),'endermite':(.4,1,1,1),'bee':(.4,1,1.8,2.4),'creeper':(1,2,2,2),'enderman':(0,4,3,1),'witch':(1,6,2,1),'shulker':(3,6.5,3,1.3),'sulfur_cube':(4,8,3.4,1.6),'creaking':(1.5,5,2,1),'warden':(3,6,3.4,1.4),'pillager':(1,6,2,1),'vindicator':(1,6,2,1),'evocation_illager':(1,6,2,1),'villager_v2':(1,6,2,1),'wandering_trader':(1,6,2,1),'vex':(.4,2.6,1.6,.9),'ravager':(3,12.6,3,1.4),'ghast':(2.6,5,4,1.6),'happy_ghast':(2.6,7,4,1.6),'strider':(1,10,3,1.4),'iron_golem':(1,5,2,1),'snow_golem':(1,2.4,2,1.4),'cow':(0,3,2,1),'mooshroom':(0,3,2,1),'pig':(0,3,2,1),'sheep':(.2,2.6,1.8,1),'chicken':(0,1,1.2,1),'rabbit':(.3,1.2,1.4,1),'horse':(.2,1,1.8,1),'mule':(.2,1,1.8,1),'donkey':(.2,1,1.8,1),'skeleton_horse':(.2,1,1.8,1),'zombie_horse':(.2,1,1.8,1),'goat':(.2,2,1.6,1),'llama':(1,1,2,1),'trader_llama':(1,1,2,1),'camel':(.4,1,2,1.2),'camel_husk':(.4,1,2,1.2),'sniffer':(.8,4,3,1.5),'wolf':(0,2,2,1),'cat':(0,1,1.5,1),'ocelot':(0,1,1.5,1),'fox':(0,3,2,1),'panda':(1.6,3.6,2.4,1.4),'polar_bear':(1,3,2,1),'parrot':(0,.6,.8,.8),'bat':(0,1,1.3,1),'armadillo':(0,1,1.1,1),'allay':(.4,2,1.5,1),'tadpole':(0,0,1,1),'pufferfish':(0,0,1,1),'cod':(0,1,.8,1),'salmon':(0,1,.8,1),'tropicalfish':(0,.5,.8,.9),'squid':(2,6,2.4,1.6),'glow_squid':(2,6,2.4,1.6),'dolphin':(.2,3.6,2,1),'turtle':(.2,2,1.7,1),'axolotl':(0,2,1.4,1),'zoglin':(1,1.6,3,1.2),'hoglin':(1,1.6,3,1.2),'frog':(0,0,1.6,1),'wither':(1,3.8,2,1)}
 SOLIDO={'guardian':r'^eye$','elder_guardian':r'^eye$','slime':r'^eye[01]$','breeze':r'^eyes$','sulfur_cube':r'^eyex$','frog':r'^(left|right)_eye$','x':'x'}
 CABEZA=re.compile(r'^(head[123]?|cube|body_front)$')
-CAB_ALT={'silverfish':'bodypart_0','endermite':'section_0','bee':'body','ghast':'body','happy_ghast':'body','strider':'body','tadpole':'body','cod':'head','tropicalfish':'body','pufferfish':'body','squid':'body','glow_squid':'body','guardian':'nada','elder_guardian':'nada','slime':'nada','breeze':'nada','shulker':'lid','sulfur_cube':'sulfur_cube'}
+CAB_ALT={'silverfish':'bodypart_0','endermite':'section_0','bee':'body','ghast':'body','happy_ghast':'body','strider':'body','tadpole':'body','allay':'look_at','cod':'head','tropicalfish':'body','pufferfish':'body','squid':'body','glow_squid':'body','guardian':'nada','elder_guardian':'nada','slime':'nada','breeze':'nada','shulker':'lid','sulfur_cube':'sulfur_cube'}
 rng=np.random.default_rng(7); N=512
 def fbm(sem,base=4,oc=6):
     r=np.random.default_rng(sem);o=np.zeros((N,N));a=1;tot=0
@@ -80,14 +80,18 @@ def pintar(i,m):
                 g=lambda q:base+(.93-base)*q
                 if f in('up','down'): e=g(a0 if f=='up' else a1); deshacer(im,r,E,sem,e,e,0,.55)
                 else: deshacer(im,r,E,sem,g(a0),g(a1),1,.55)
-    o=OJOS.get(i,(1,4,2,1)); alt=CAB_ALT.get(i)
+    o=OJOS.get(i,(1,4,2,1)); alt=CAB_ALT.get(i); m['ojos']=[]
+    for b in m['bones']:
+        for cu in b['cubes']:
+            if (cu.get('luz') or (SOLIDO.get(i) and re.search(SOLIDO[i],b['name'].lower()))) and cu['origin'][2]<0: m['ojos'].append([b['name'],[cu['origin'][0]+cu['size'][0]/2,cu['origin'][1]+cu['size'][1]/2,cu['origin'][2]],cu['size'][0]])
     for b in m['bones']:
         nn=b['name'].lower()
-        if i=='magma_cube' and nn in('bodycube_2','bodycube_3') and b['cubes']: ojos(im,rects(b['cubes'][0],b)['north'],E,(1,0,2.2,1)); continue
+        if i=='magma_cube' and nn in('bodycube_2','bodycube_3') and b['cubes']: ojos(im,rects(b['cubes'][0],b)['north'],E,(1,0,2.2,1)); c0=b['cubes'][0]['origin']; m['ojos']+=[] if nn=='bodycube_3' else [[b['name'],[sx*1.9,c0[1]+.5,c0[2]-.2],2.2] for sx in(-1,1)]; continue
         if m.get('manual') or (alt and nn!=alt) or (not alt and not CABEZA.match(nn)) or not b['cubes']: continue
         q=[cu for cu in b['cubes'] if cu['size'][0]>=2] or b['cubes']; cu=b['cubes'][0] if i=='creaking' else max(q,key=lambda z:z['size'][0]*z['size'][1]); R=rects(cu,b)
         if i in('ghast','happy_ghast'): o=tuple(v*R['north'][2]/16 for v in OJOS[i])
-        ojos(im,R['north'],E,(.6,2.4,1.8,1) if i=='wither' and nn!='head1' else o)
+        q=(.6,2.4,1.8,1) if i=='wither' and nn!='head1' else o; ojos(im,R['north'],E,q)
+        for sx in(1,-1): m['ojos'].append([b['name'],[cu['origin'][0]+cu['size'][0]/2-sx*(cu['size'][0]/2-q[0]-q[2]/2),cu['origin'][1]+cu['size'][1]-q[1]-q[3]/2,cu['origin'][2]-.2],q[2]])
         if i=='creeper':
             x,y,_,_=R['north']
             for (a,bq,w,hh) in ((3,4,2,1),(2,5,4,2),(2,7,1,1),(5,7,1,1)): X=[int(v*E) for v in (x+a,y+bq,x+a+w,y+bq+hh)]; im[X[1]:X[3],X[0]:X[2]]=[1,2,4,255]

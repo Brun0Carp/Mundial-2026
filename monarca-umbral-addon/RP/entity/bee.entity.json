@@ -9,17 +9,36 @@
    },
    "textures": {
     "default": "textures/entity/umbral/bee",
-    "velo": "textures/entity/umbral/velo"
+    "velo0": "textures/entity/umbral/velo_0",
+    "rango0": "textures/entity/umbral/rango_0",
+    "velo1": "textures/entity/umbral/velo_1",
+    "rango1": "textures/entity/umbral/rango_1",
+    "velo2": "textures/entity/umbral/velo_2",
+    "rango2": "textures/entity/umbral/rango_2",
+    "velo3": "textures/entity/umbral/velo_3",
+    "rango3": "textures/entity/umbral/rango_3",
+    "velo4": "textures/entity/umbral/velo_4",
+    "rango4": "textures/entity/umbral/rango_4",
+    "velo5": "textures/entity/umbral/velo_5",
+    "rango5": "textures/entity/umbral/rango_5",
+    "velo6": "textures/entity/umbral/velo_6",
+    "rango6": "textures/entity/umbral/rango_6"
    },
    "geometry": {
     "default": "geometry.umbral.bee",
-    "velo": "geometry.umbral.bee_velo"
+    "velo": "geometry.umbral.bee_velo",
+    "adorno": "geometry.umbral.bee_adorno"
    },
    "particle_effects": {
     "humo": "umbral:aura_humo",
+    "denso": "umbral:aura_denso",
     "lenguas": "umbral:aura_lenguas",
     "jirones": "umbral:aura_jirones",
-    "niebla": "umbral:aura_niebla"
+    "niebla": "umbral:aura_niebla",
+    "luz": "umbral:aura_luz",
+    "haces": "umbral:aura_haces",
+    "suelo": "umbral:aura_suelo",
+    "ojo": "umbral:aura_ojo"
    },
    "animations": {
     "base": "animation.umbral.base.bee",
@@ -28,7 +47,8 @@
     "hundir": "animation.umbral.hundir.bee",
     "reverencia": "animation.umbral.reverencia.bee",
     "pose": "controller.animation.umbral.pose",
-    "aura": "controller.animation.umbral.aura.bee"
+    "aura": "controller.animation.umbral.aura.bee",
+    "adornos": "animation.umbral.adornos"
    },
    "scripts": {
     "scale": "1",
@@ -38,11 +58,17 @@
       "ataque": "variable.attack_time > 0.0"
      },
      "pose",
-     "aura"
+     "aura",
+     {
+      "adornos": "query.property('umbral:rango') > 0"
+     }
     ]
    },
    "render_controllers": [
     "controller.render.umbral",
+    {
+     "controller.render.umbral_adorno": "query.property('umbral:rango') > 0"
+    },
     "controller.render.umbral_velo"
    ]
   }

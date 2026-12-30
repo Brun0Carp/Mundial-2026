@@ -13,6 +13,19 @@
    ]
   },
   "controller.render.umbral_velo": {
+   "arrays": {
+    "textures": {
+     "Array.velo": [
+      "Texture.velo0",
+      "Texture.velo1",
+      "Texture.velo2",
+      "Texture.velo3",
+      "Texture.velo4",
+      "Texture.velo5",
+      "Texture.velo6"
+     ]
+    }
+   },
    "geometry": "Geometry.velo",
    "materials": [
     {
@@ -20,7 +33,7 @@
     }
    ],
    "textures": [
-    "Texture.velo"
+    "Array.velo[query.property('umbral:rango')]"
    ],
    "uv_anim": {
     "offset": [
@@ -32,6 +45,146 @@
      1
     ]
    }
+  },
+  "controller.render.umbral_adorno": {
+   "arrays": {
+    "textures": {
+     "Array.rango": [
+      "Texture.rango0",
+      "Texture.rango1",
+      "Texture.rango2",
+      "Texture.rango3",
+      "Texture.rango4",
+      "Texture.rango5",
+      "Texture.rango6"
+     ]
+    }
+   },
+   "geometry": "Geometry.adorno",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.rango[query.property('umbral:rango')]"
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "cuerno_l0": "query.property('umbral:rango') >= 1 && query.property('umbral:rango') <= 3"
+    },
+    {
+     "cuerno_l1": "query.property('umbral:rango') >= 1 && query.property('umbral:rango') <= 3"
+    },
+    {
+     "gran_cuerno_l0": "query.property('umbral:rango') >= 4"
+    },
+    {
+     "gran_cuerno_l1": "query.property('umbral:rango') >= 4"
+    },
+    {
+     "gran_cuerno_l2": "query.property('umbral:rango') >= 4"
+    },
+    {
+     "hombrera_l": "query.property('umbral:rango') >= 2"
+    },
+    {
+     "ala_l0": "query.property('umbral:rango') >= 5"
+    },
+    {
+     "punta_l0": "query.property('umbral:rango') >= 5"
+    },
+    {
+     "ala_l1": "query.property('umbral:rango') >= 5"
+    },
+    {
+     "punta_l1": "query.property('umbral:rango') >= 5"
+    },
+    {
+     "ala_l2": "query.property('umbral:rango') >= 5"
+    },
+    {
+     "punta_l2": "query.property('umbral:rango') >= 5"
+    },
+    {
+     "ala_l3": "query.property('umbral:rango') >= 5"
+    },
+    {
+     "punta_l3": "query.property('umbral:rango') >= 5"
+    },
+    {
+     "cuchilla_l": "query.property('umbral:rango') >= 3"
+    },
+    {
+     "cuerno_r0": "query.property('umbral:rango') >= 1 && query.property('umbral:rango') <= 3"
+    },
+    {
+     "cuerno_r1": "query.property('umbral:rango') >= 1 && query.property('umbral:rango') <= 3"
+    },
+    {
+     "gran_cuerno_r0": "query.property('umbral:rango') >= 4"
+    },
+    {
+     "gran_cuerno_r1": "query.property('umbral:rango') >= 4"
+    },
+    {
+     "gran_cuerno_r2": "query.property('umbral:rango') >= 4"
+    },
+    {
+     "hombrera_r": "query.property('umbral:rango') >= 2"
+    },
+    {
+     "ala_r0": "query.property('umbral:rango') >= 5"
+    },
+    {
+     "punta_r0": "query.property('umbral:rango') >= 5"
+    },
+    {
+     "ala_r1": "query.property('umbral:rango') >= 5"
+    },
+    {
+     "punta_r1": "query.property('umbral:rango') >= 5"
+    },
+    {
+     "ala_r2": "query.property('umbral:rango') >= 5"
+    },
+    {
+     "punta_r2": "query.property('umbral:rango') >= 5"
+    },
+    {
+     "ala_r3": "query.property('umbral:rango') >= 5"
+    },
+    {
+     "punta_r3": "query.property('umbral:rango') >= 5"
+    },
+    {
+     "cuchilla_r": "query.property('umbral:rango') >= 3"
+    },
+    {
+     "pua_0": "query.property('umbral:rango') >= 3"
+    },
+    {
+     "pua_1": "query.property('umbral:rango') >= 3"
+    },
+    {
+     "pua_2": "query.property('umbral:rango') >= 3"
+    },
+    {
+     "pua_3": "query.property('umbral:rango') >= 3"
+    },
+    {
+     "corona": "query.property('umbral:rango') >= 4"
+    },
+    {
+     "eclipse": "query.property('umbral:rango') >= 6"
+    },
+    {
+     "orbita": "query.property('umbral:rango') >= 6"
+    }
+   ]
   }
  }
 }

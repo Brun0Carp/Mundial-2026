@@ -49,6 +49,7 @@ function color(hex) {
   return m;
 }
 export function spark(dim, loc, hex = "8a3dff") { attempt(() => dim.spawnParticle("umbral:chispa", loc, color(hex))); }
+export function luz(dim, id, loc, hex) { attempt(() => dim.spawnParticle(`umbral:${id}`, loc, color(hex))); }
 export function burst(dim, loc, hex) { attempt(() => dim.spawnParticle("umbral:estallido", loc, color(hex))); }
 export function smoke(dim, loc) { attempt(() => dim.spawnParticle("umbral:bruma", loc)); }
 export function line(dim, a, b, hex) {

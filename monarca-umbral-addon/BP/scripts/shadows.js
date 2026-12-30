@@ -1,7 +1,7 @@
 // Ejército: ecos de los caídos, extracción, invocación, nivelación e IA de habilidades.
 import { world, system } from "@minecraft/server";
 import { MOBS, RANKS, rankOf, TIER_LEVEL } from "./mobs.js";
-import { now, ok, alive, attempt, clamp, dist, hpOf, mid, burst, ring, sound, later, isShadow, FAMILY, DIMS, freeSpot } from "./util.js";
+import { now, ok, alive, attempt, clamp, dist, hpOf, mid, burst, luz, ring, sound, later, isShadow, FAMILY, DIMS, freeSpot } from "./util.js";
 import { getP, save, maxActive, maxStore } from "./player.js";
 import { run } from "./fx.js";
 import { plate } from "./ui.js";
@@ -27,8 +27,14 @@ export function refresh(a, p) {
   if (t !== a.tag) { a.e.nameTag = t; a.tag = t; }
 }
 /** Aura en el cliente: 2 completa · 1 ligera · 0 sin aura. */
-const MAX_COMPLETAS = 8; // con más sombras fuera, el resto usa el aura ligera para que el juego no se trabe
+const MAX_COMPLETAS = 6; // con más sombras fuera, el resto usa el aura ligera para que el juego no se trabe
 const aura = (e, p, n = 0) => attempt(() => e.setProperty("umbral:aura", Math.min(2 - (p.opt.aura ?? 0), n >= MAX_COMPLETAS ? 1 : 2)));
+const COLOR_RANGO = ["7fb4d8", "d6efff", "46f0a4", "3f92ff", "ffb02e", "ff3f58", "c85cff"]; // igual que tools/sombras/rangos.mjs
+/** Cambia el aspecto. Apaga y enciende el aura para que las partículas tomen el color nuevo. */
+function aspecto(e, r, pl) {
+  attempt(() => { e.setProperty("umbral:rango", r); e.setProperty("umbral:aura", 0); });
+  later(3, () => { const i = activeOf(pl.id).findIndex((a) => a.e.id === e.id); if (ok(e) && i >= 0) aura(e, getP(pl), i); });
+}
 export const auraAll = (player) => { activeOf(player.id).forEach((a, i) => { if (ok(a.e)) aura(a.e, getP(player), i); }); };
 export const refreshAll = (player) => { for (const a of activeOf(player.id)) refresh(a, getP(player)); };
 export const need = (l) => 15 + l * 10;
@@ -85,13 +91,13 @@ export function summon(player, rec, at, grupo = false) {
   if (!at) at = freeSpot(player.dimension, player.location);
   try { e = player.dimension.spawnEntity(`umbral:s_${rec.t}`, at); }
   catch (x) { return `no se pudo invocar aquí`; }
-  e.setDynamicProperty("k", key); aura(e, p, activeOf(player.id).length);
+  e.setDynamicProperty("k", key); 
   attempt(() => e.getComponent("minecraft:tameable")?.tame(player));
   active.set(key, { e, pid: player.id, rec, cd: now() + 45, miss: 0, nace: now() });
   e.triggerEvent(`umbral:rango_${rankOf(rec.l)}`); e.triggerEvent(`umbral:modo_${p.mode}`);
   later(2, () => { if (ok(e)) { hpOf(e)?.resetToMaxValue(); const a = active.get(key); if (a) refresh(a, p); } });
   if (!grupo) { const g = suelo(e.dimension, at, 1, 4); if (g) charco(e.dimension, g, ancho(rec.t) * 1.5, 1, 40); sound(e.dimension, "mob.warden.dig", at, 0.5, 1.2); }
-  surgir(e, player.location);
+  aspecto(e, rankOf(rec.l), player); surgir(e, player.location);
   return "";
 }
 export function recall(key) {
@@ -135,7 +141,7 @@ export function shadowXp(player, rec, n) {
   if (r > before) {
     player.sendMessage(`§5[Sistema]§r ${shadowName(rec)} asciende a ${RANKS[r].c}${RANKS[r].n}§r (Nv.${rec.l}).`);
     sound(player.dimension, "random.totem", player.location, 0.5, 1.3);
-    if (a && ok(a.e)) { a.e.triggerEvent(`umbral:rango_${r}`); later(2, () => { if (alive(a.e)) hpOf(a.e).resetToMaxValue(); }); }
+    if (a && ok(a.e)) { const l = a.e.location, d = a.e.dimension; aspecto(a.e, r, player); for (const f of ["ascenso_haces", "ascenso_onda", "ascenso_luces"]) luz(d, f, l, COLOR_RANGO[r]); efecto(d, "sombra_disperso", { ...l, y: l.y + 0.8 }); sound(d, "mob.warden.emerge", l, 0.5, 1.3); a.e.triggerEvent(`umbral:rango_${r}`); later(2, () => { if (alive(a.e)) hpOf(a.e).resetToMaxValue(); }); }
   }
 }
 

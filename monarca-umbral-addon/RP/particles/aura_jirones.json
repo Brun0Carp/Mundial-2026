@@ -13,7 +13,7 @@
     "active_time": 1
    },
    "minecraft:emitter_rate_steady": {
-    "spawn_rate": "9 * variable.vol",
+    "spawn_rate": "9 * variable.vol * (1.0 + variable.rk * 0.15)",
     "max_particles": 40
    },
    "minecraft:emitter_shape_box": {
@@ -68,15 +68,12 @@
     }
    },
    "minecraft:particle_appearance_tinting": {
-    "color": {
-     "interpolant": "variable.particle_age / variable.particle_lifetime",
-     "gradient": {
-      "0.00": "#FFFFFFFF",
-      "0.20": "#FFFFFFFF",
-      "0.65": "#F0FFFFFF",
-      "1.00": "#C8FFFFFF"
-     }
-    }
+    "color": [
+     "0.35 + variable.cr * 0.65",
+     "0.35 + variable.cg * 0.65",
+     "0.35 + variable.cb * 0.65",
+     "1.0"
+    ]
    }
   }
  }

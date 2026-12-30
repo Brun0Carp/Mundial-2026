@@ -10,7 +10,7 @@ import { initTrial, awaken } from "./trial.js";
 import { g, bar } from "./ui.js";
 import { openMain, openStart, giveKit } from "./menus.js";
 
-export const VERSION = "0.7";
+export const VERSION = "0.8";
 const lastHit = new Map(); // id del enemigo → { pid, rec, t }: para muertes por caída, fuego, etc.
 
 // ───────── Daño ─────────
