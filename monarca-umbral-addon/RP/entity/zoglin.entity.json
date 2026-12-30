@@ -13,16 +13,21 @@
     "default": "geometry.umbral.zoglin"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.zoglin",
+    "ataque": "animation.umbral.ataque.zoglin",
+    "surgir": "animation.umbral.surgir.zoglin",
+    "hundir": "animation.umbral.hundir.zoglin",
+    "reverencia": "animation.umbral.reverencia.zoglin",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.933",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

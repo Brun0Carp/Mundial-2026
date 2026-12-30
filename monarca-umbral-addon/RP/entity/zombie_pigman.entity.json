@@ -13,16 +13,21 @@
     "default": "geometry.umbral.zombie_pigman"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.zombie_pigman",
+    "ataque": "animation.umbral.ataque.zombie_pigman",
+    "surgir": "animation.umbral.surgir.zombie_pigman",
+    "hundir": "animation.umbral.hundir.zombie_pigman",
+    "reverencia": "animation.umbral.reverencia.zombie_pigman",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.95",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

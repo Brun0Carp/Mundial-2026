@@ -13,16 +13,21 @@
     "default": "geometry.umbral.chicken"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.chicken",
+    "ataque": "animation.umbral.ataque.chicken",
+    "surgir": "animation.umbral.surgir.chicken",
+    "hundir": "animation.umbral.hundir.chicken",
+    "reverencia": "animation.umbral.reverencia.chicken",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.853",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

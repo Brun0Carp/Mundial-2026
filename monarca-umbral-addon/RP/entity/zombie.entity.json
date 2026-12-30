@@ -13,16 +13,21 @@
     "default": "geometry.umbral.zombie"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.zombie",
+    "ataque": "animation.umbral.ataque.zombie",
+    "surgir": "animation.umbral.surgir.zombie",
+    "hundir": "animation.umbral.hundir.zombie",
+    "reverencia": "animation.umbral.reverencia.zombie",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.921",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

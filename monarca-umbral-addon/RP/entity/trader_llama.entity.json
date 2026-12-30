@@ -13,16 +13,21 @@
     "default": "geometry.umbral.trader_llama"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.trader_llama",
+    "ataque": "animation.umbral.ataque.trader_llama",
+    "surgir": "animation.umbral.surgir.trader_llama",
+    "hundir": "animation.umbral.hundir.trader_llama",
+    "reverencia": "animation.umbral.reverencia.trader_llama",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.802",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

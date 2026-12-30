@@ -13,16 +13,21 @@
     "default": "geometry.umbral.sheep"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.sheep",
+    "ataque": "animation.umbral.ataque.sheep",
+    "surgir": "animation.umbral.surgir.sheep",
+    "hundir": "animation.umbral.hundir.sheep",
+    "reverencia": "animation.umbral.reverencia.sheep",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.904",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

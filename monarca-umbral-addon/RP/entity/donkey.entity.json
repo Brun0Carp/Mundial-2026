@@ -13,16 +13,21 @@
     "default": "geometry.umbral.donkey"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.donkey",
+    "ataque": "animation.umbral.ataque.donkey",
+    "surgir": "animation.umbral.surgir.donkey",
+    "hundir": "animation.umbral.hundir.donkey",
+    "reverencia": "animation.umbral.reverencia.donkey",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.731",
+    "scale": "0.87",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

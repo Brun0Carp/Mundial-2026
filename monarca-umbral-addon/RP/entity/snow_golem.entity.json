@@ -13,16 +13,21 @@
     "default": "geometry.umbral.snow_golem"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.snow_golem",
+    "ataque": "animation.umbral.ataque.snow_golem",
+    "surgir": "animation.umbral.surgir.snow_golem",
+    "hundir": "animation.umbral.hundir.snow_golem",
+    "reverencia": "animation.umbral.reverencia.snow_golem",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.96",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

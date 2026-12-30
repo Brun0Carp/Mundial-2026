@@ -13,16 +13,21 @@
     "default": "geometry.umbral.sulfur_cube"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.sulfur_cube",
+    "ataque": "animation.umbral.ataque.sulfur_cube",
+    "surgir": "animation.umbral.surgir.sulfur_cube",
+    "hundir": "animation.umbral.hundir.sulfur_cube",
+    "reverencia": "animation.umbral.reverencia.sulfur_cube",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.8",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

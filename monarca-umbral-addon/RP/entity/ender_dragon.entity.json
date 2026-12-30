@@ -13,18 +13,21 @@
     "default": "geometry.umbral.ender_dragon"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack",
-    "float": "animation.umbral.float"
+    "base": "animation.umbral.base.ender_dragon",
+    "ataque": "animation.umbral.ataque.ender_dragon",
+    "surgir": "animation.umbral.surgir.ender_dragon",
+    "hundir": "animation.umbral.hundir.ender_dragon",
+    "reverencia": "animation.umbral.reverencia.ender_dragon",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.95",
+    "scale": "1.4",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
+      "ataque": "variable.attack_time > 0.0"
      },
-     "float"
+     "pose"
     ]
    },
    "render_controllers": [

@@ -13,16 +13,21 @@
     "default": "geometry.umbral.bogged"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.bogged",
+    "ataque": "animation.umbral.ataque.bogged",
+    "surgir": "animation.umbral.surgir.bogged",
+    "hundir": "animation.umbral.hundir.bogged",
+    "reverencia": "animation.umbral.reverencia.bogged",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.859",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

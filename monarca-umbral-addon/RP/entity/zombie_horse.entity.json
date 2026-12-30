@@ -13,16 +13,21 @@
     "default": "geometry.umbral.zombie_horse"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.zombie_horse",
+    "ataque": "animation.umbral.ataque.zombie_horse",
+    "surgir": "animation.umbral.surgir.zombie_horse",
+    "hundir": "animation.umbral.hundir.zombie_horse",
+    "reverencia": "animation.umbral.reverencia.zombie_horse",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.711",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

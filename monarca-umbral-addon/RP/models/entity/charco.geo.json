@@ -1,0 +1,169 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.umbral.charco",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 24,
+    "visible_bounds_height": 3,
+    "visible_bounds_offset": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "raiz",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "mancha",
+     "parent": "raiz",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -16,
+        0.3,
+        -16
+       ],
+       "size": [
+        32,
+        0,
+        32
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          0
+         ],
+         "uv_size": [
+          32,
+          32
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "espiral",
+     "parent": "raiz",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -16,
+        0.55,
+        -16
+       ],
+       "size": [
+        32,
+        0,
+        32
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          32,
+          0
+         ],
+         "uv_size": [
+          32,
+          32
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "vetas",
+     "parent": "raiz",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -16,
+        0.8,
+        -16
+       ],
+       "size": [
+        32,
+        0,
+        32
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          32,
+          32
+         ],
+         "uv_size": [
+          32,
+          32
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "anillo",
+     "parent": "raiz",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -16,
+        1.05,
+        -16
+       ],
+       "size": [
+        32,
+        0,
+        32
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0,
+          32
+         ],
+         "uv_size": [
+          32,
+          32
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

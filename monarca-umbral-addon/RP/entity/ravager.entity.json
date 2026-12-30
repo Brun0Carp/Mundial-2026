@@ -13,16 +13,21 @@
     "default": "geometry.umbral.ravager"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.ravager",
+    "ataque": "animation.umbral.ataque.ravager",
+    "surgir": "animation.umbral.surgir.ravager",
+    "hundir": "animation.umbral.hundir.ravager",
+    "reverencia": "animation.umbral.reverencia.ravager",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
     "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

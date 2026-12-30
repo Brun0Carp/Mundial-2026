@@ -13,16 +13,21 @@
     "default": "geometry.umbral.goat"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.goat",
+    "ataque": "animation.umbral.ataque.goat",
+    "surgir": "animation.umbral.surgir.goat",
+    "hundir": "animation.umbral.hundir.goat",
+    "reverencia": "animation.umbral.reverencia.goat",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.621",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

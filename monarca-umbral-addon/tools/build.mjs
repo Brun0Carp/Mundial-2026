@@ -1,8 +1,8 @@
 // Genera BP/ y RP/ a partir del catálogo (BP/scripts/mobs.js) y de los modelos (models.mjs).
 // Uso: node tools/build.mjs   → también crea dist/MonarcaUmbral.mcaddon
 import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url"; import { execFileSync } from "node:child_process";
-import { MOBS, RANKS } from "../BP/scripts/mobs.js"; import { MODELS, FIT } from "./models.mjs"; import { ORDER, CODE, GLYPHS, FRAMES, sheet, glyphPixel, frame } from "./art.mjs"; import * as AT from "../visor/ataques.js";
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), VER = [0, 5, 0], ENGINE = [1, 21, 90];
+import { MOBS, RANKS } from "../BP/scripts/mobs.js"; import { ORDER, CODE, GLYPHS, FRAMES, sheet, glyphPixel, frame } from "./art.mjs"; import * as AT from "../visor/ataques.js"; import * as SO from "./sombras/efectos.mjs";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), VER = [0, 6, 0], ENGINE = [1, 21, 90];
 const J = (p, o) => { const f = path.join(ROOT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof o === "string" ? o : JSON.stringify(o, null, 1) + "\n"); };
 for (const d of ["RP", "BP/entities", "BP/items", "BP/recipes", "BP/texts"]) fs.rmSync(path.join(ROOT, d), { recursive: true, force: true });
 
@@ -21,8 +21,8 @@ const noise = (x, y, s) => { const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7
 // ───────── Manifiestos ─────────
 const U = { bp: "336dc84e-9ba2-4e0f-9a8a-de5ac31cfca4", bd: "e0c1bb5f-6cdb-4e5e-896c-36fe530af23d", bs: "9939c638-8560-4f58-b990-47b5a8bd714c", rp: "46707bb2-3e6c-456e-bfc4-bef58145073a", rr: "79edba60-0715-4545-8ca8-a978619a64bd" };
 const meta = { authors: ["Monarca Umbral"] };
-J("BP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.5 [Comportamiento]", description: "Sube de nivel, despierta y haz surgir un ejército de sombras.", uuid: U.bp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "data", uuid: U.bd, version: VER }, { type: "script", language: "javascript", uuid: U.bs, entry: "scripts/main.js", version: VER }], dependencies: [{ uuid: U.rp, version: VER }, { module_name: "@minecraft/server", version: "2.0.0" }, { module_name: "@minecraft/server-ui", version: "2.0.0" }], metadata: meta });
-J("RP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.5 [Recursos]", description: "Modelos, iconos y partículas originales.", uuid: U.rp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "resources", uuid: U.rr, version: VER }], metadata: meta });
+J("BP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.6 [Comportamiento]", description: "Sube de nivel, despierta y haz surgir un ejército de sombras.", uuid: U.bp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "data", uuid: U.bd, version: VER }, { type: "script", language: "javascript", uuid: U.bs, entry: "scripts/main.js", version: VER }], dependencies: [{ uuid: U.rp, version: VER }, { module_name: "@minecraft/server", version: "2.0.0" }, { module_name: "@minecraft/server-ui", version: "2.0.0" }], metadata: meta });
+J("RP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.6 [Recursos]", description: "Modelos, iconos y partículas originales.", uuid: U.rp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "resources", uuid: U.rr, version: VER }], metadata: meta });
 
 // ───────── Entidades ─────────
 const other = (v, op) => ({ test: "is_family", subject: "other", operator: op, value: v });
@@ -36,7 +36,7 @@ function server(id, m) {
   const rg = Object.fromEntries(RANKS.map((r, i) => { const hp = Math.round(m.hp * r.hp); return [`umbral:rango_${i}`, { "minecraft:health": { value: hp, max: hp }, "minecraft:scale": { value: +(1 + i * 0.04).toFixed(2) } }]; }));
   const modes = { agresivo: { ...enemyTarget, ...follow(fly) }, defensivo: follow(fly), quieto: enemyTarget };
   const swap = (pre, all, k) => ({ remove: { component_groups: all.filter((x) => x !== k).map((x) => pre + x) }, add: { component_groups: [pre + k] } }), ri = RANKS.map((_, i) => String(i)), mk = Object.keys(modes);
-  J(`BP/entities/${id}.json`, { format_version: "1.21.90", "minecraft:entity": { description: { identifier: `umbral:s_${id}`, is_spawnable: false, is_summonable: true },
+  J(`BP/entities/${id}.json`, { format_version: "1.21.90", "minecraft:entity": { description: { identifier: `umbral:s_${id}`, is_spawnable: false, is_summonable: true, properties: { "umbral:pose": { type: "int", range: [0, 3], default: 1, client_sync: true } } },
     component_groups: { ...rg, ...Object.fromEntries(mk.map((k) => [`umbral:modo_${k}`, modes[k]])) },
     components: {
       "minecraft:type_family": { family: ["umbral_sombra", "mob"] }, "minecraft:collision_box": { width: Math.min(m.w, 1.4), height: Math.min(m.h, 2.9) }, "minecraft:health": { value: m.hp, max: m.hp },
@@ -54,40 +54,24 @@ function server(id, m) {
 }
 J("BP/loot_tables/empty.json", { pools: [] });
 
-const REG = { d: [0, 0], m: [32, 0], t: [0, 32], e: [32, 32] };
-const face = (r, a, b) => ({ uv: [r[0] + 1, r[1] + 1], uv_size: [Math.max(1, Math.min(30, +a.toFixed(2))), Math.max(1, Math.min(30, +b.toFixed(2)))] });
-const R2 = (a) => a.map((v) => +v.toFixed(3));
-function client(id, m) {
-  const M = MODELS[id]; let lo = Infinity, hi = -Infinity;
-  const bones = M.map((b) => ({ name: b.name, ...(b.parent ? { parent: b.parent } : {}), pivot: R2(b.pivot), ...(b.rotation ? { rotation: [b.rotation[0], -b.rotation[1], -b.rotation[2]] } : {}) /* el juego gira Y y Z al revés que models.mjs */, cubes: b.cubes.map((c) => { lo = Math.min(lo, c.o[1]); hi = Math.max(hi, c.o[1] + c.s[1]); const [w, h, d] = c.s, r = REG[c.m]; return { origin: R2(c.o), size: R2(c.s), uv: { north: face(r, w, h), south: face(r, w, h), east: face(r, d, h), west: face(r, d, h), up: face(r, w, d), down: face(r, w, d) } }; }) }));
-  J(`RP/models/entity/${id}.geo.json`, { format_version: "1.12.0", "minecraft:geometry": [{ description: { identifier: `geometry.umbral.${id}`, texture_width: 64, texture_height: 64, visible_bounds_width: 7, visible_bounds_height: 5, visible_bounds_offset: [0, 1.5, 0] }, bones }] });
-  const sc = +(FIT[id] ?? (m.h * 16) / (hi - Math.min(0, lo))).toFixed(3), float = m.m === "f";
+const R2 = (a) => a.map((v) => +v.toFixed(3)), arte = (n) => JSON.parse(fs.readFileSync(path.join(ROOT, "arte", n), "utf8")), FORMAS = arte("modelos.json"), ANIM = arte("anim.json");
+const copiar = (a, p) => { const f = path.join(ROOT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.copyFileSync(path.join(ROOT, "arte", a), f); };
+// Pose de la sombra: 0 normal · 1 surgir · 2 reverencia · 3 hundirse. La elige el script con la propiedad umbral:pose.
+const POSES = ["normal", "surgir", "reverencia", "hundir"], vaA = (yo) => POSES.map((n, i) => ({ [n]: `query.property('umbral:pose') == ${i}` })).filter((_, i) => i !== yo);
+J("RP/animation_controllers/umbral.controller.json", { format_version: "1.10.0", animation_controllers: { "controller.animation.umbral.pose": { initial_state: "surgir", states: Object.fromEntries(POSES.map((n, i) => [n, { ...(i ? { animations: [n] } : {}), transitions: vaA(i), ...(i === 2 ? { blend_transition: 0.35 } : i === 0 ? { blend_transition: 0.1 } : {}) }])) } } });
+function client(id) {
+  const F = FORMAS[id], ancho = 8;
+  const bones = F.bones.map((b) => ({ name: b.name, ...(b.parent ? { parent: b.parent } : {}), pivot: R2(b.pivot), ...(b.rot.some(Boolean) ? { rotation: R2(b.rot) } : {}), cubes: b.cubes.map((c) => ({ origin: R2(c.origin), size: R2(c.size), ...(c.inflate ? { inflate: c.inflate } : {}), ...(c.rotation ? { pivot: R2(c.pivot), rotation: R2(c.rotation) } : {}), uv: c.uv })) }));
+  J(`RP/models/entity/${id}.geo.json`, { format_version: "1.12.0", "minecraft:geometry": [{ description: { identifier: `geometry.umbral.${id}`, texture_width: F.tw, texture_height: F.th, visible_bounds_width: ancho, visible_bounds_height: 7, visible_bounds_offset: [0, 1.5, 0] }, bones }] });
+  copiar(`tex/${id}.png`, `RP/textures/entity/umbral/${id}.png`); copiar(`retratos/${id}.png`, `RP/textures/umbral/retratos/${id}.png`);
+  const a = (n) => `animation.umbral.${n}.${id}`;
   J(`RP/entity/${id}.entity.json`, { format_version: "1.10.0", "minecraft:client_entity": { description: { identifier: `umbral:s_${id}`, materials: { default: "entity_emissive_alpha" }, textures: { default: `textures/entity/umbral/${id}` }, geometry: { default: `geometry.umbral.${id}` },
-    animations: { base: "animation.umbral.base", attack: "animation.umbral.attack", ...(float ? { float: "animation.umbral.float" } : {}) }, scripts: { scale: String(sc), animate: ["base", { attack: "variable.attack_time > 0.0" }, ...(float ? ["float"] : [])] }, render_controllers: ["controller.render.umbral"] } } });
-  const c = hex(m.a.c), night = [16, 10, 26], S = id.length * 7 + id.charCodeAt(0);
-  png(`RP/textures/entity/umbral/${id}.png`, 64, 64, (x, y) => {
-    const n = noise(x, y, S), g = noise(Math.floor(x / 4), Math.floor(y / 4), S + 3), v = 0.8 + n * 0.3 + g * 0.25;
-    if (x < 32 && y < 32) return mix(night, [70, 30, 130], n > 0.93 ? 0.6 : 0.05).map((k) => k * v);
-    if (y < 32) return mix([48, 26, 84], c, 0.12).map((k) => k * v);
-    if (x < 32) return mix([30, 16, 50], c, 0.5).map((k) => k * v);
-    return [...mix(c, [225, 190, 255], 0.35 + n * 0.25), 12]; // alfa baja = píxel que brilla
-  });
+    animations: { base: a("base"), ataque: a("ataque"), surgir: a("surgir"), hundir: a("hundir"), reverencia: a("reverencia"), pose: "controller.animation.umbral.pose" },
+    scripts: { scale: String(SO.ESCALA[id] ?? 1), animate: ["base", { ataque: "variable.attack_time > 0.0" }, "pose"] }, render_controllers: ["controller.render.umbral"] } } });
 }
-for (const [id, m] of Object.entries(MOBS)) { if (!MODELS[id]) throw new Error("falta modelo " + id); server(id, m); client(id, m); }
+for (const [id, m] of Object.entries(MOBS)) { if (!FORMAS[id]) throw new Error("falta forma " + id); server(id, m); client(id); }
 
-const legs = (p) => ({ rotation: [`math.cos(query.modified_distance_moved * 38.17 + ${p}) * 45.0 * query.modified_move_speed`, 0, 0] });
-const B = { head: { rotation: ["math.clamp(query.target_x_rotation, -40, 40)", "math.clamp(query.target_y_rotation, -60, 60)", 0] }, body: { rotation: [0, 0, "math.sin(query.life_time * 90) * 0.6"] }, blob: { scale: ["1.0 - math.sin(query.life_time * 200) * 0.04", "1.0 + math.sin(query.life_time * 200) * 0.07", "1.0 - math.sin(query.life_time * 200) * 0.04"] },
-  arm_r: { rotation: ["math.cos(query.modified_distance_moved * 38.17 + 180) * 35.0 * query.modified_move_speed", 0, "2.0 + math.cos(query.life_time * 100) * 2.0"] }, arm_l: { rotation: ["math.cos(query.modified_distance_moved * 38.17) * 35.0 * query.modified_move_speed", 0, "-2.0 - math.cos(query.life_time * 100) * 2.0"] },
-  tail: { rotation: ["math.cos(query.life_time * 120) * 4.0", "math.sin(query.life_time * 260) * 14.0", 0] }, tail2: { rotation: [0, "math.sin(query.life_time * 260 - 50) * 16.0", 0] }, lid: { position: [0, "0.8 + math.sin(query.life_time * 80) * 1.2", 0] } };
-for (const n of ["leg_a", "leg_a2", "leg_a3"]) B[n] = legs(0); for (const n of ["leg_b", "leg_b2", "leg_b3"]) B[n] = legs(180);
-for (const [n, s] of [["wing_l", 1], ["wing_r", -1]]) { B[n] = { rotation: [0, 0, `${s} * (math.sin(query.life_time * 540) * 24.0)`] }; B[n + "2"] = { rotation: [0, 0, `${s} * (math.sin(query.life_time * 540 - 60) * 20.0)`] }; }
-for (let i = 0; i < 9; i++) B[`tent${i}`] = { rotation: [`math.sin(query.life_time * 140 + ${i * 40}) * 11.0`, 0, `math.cos(query.life_time * 110 + ${i * 55}) * 7.0`] };
-for (let i = 0; i < 3; i++) B[`spin${i}`] = { rotation: [0, `query.life_time * ${[140, -180, 220][i]}`, 0], position: [0, `math.sin(query.life_time * 120 + ${i * 60}) * 1.2`, 0] };
-for (let i = 1; i < 7; i++) B[`seg${i}`] = { rotation: [0, `math.sin(query.life_time * 400 + ${i * 50}) * 7.0`, 0], position: [`math.sin(query.life_time * 400 + ${i * 50}) * 0.7`, 0, 0] };
-for (let i = 0; i < 4; i++) for (const s of ["l", "r"]) for (const p of ["a", "b"]) B[`sleg_${p}${i}${s}`] = { rotation: [0, `math.cos(query.modified_distance_moved * 50 + ${p === "a" ? 0 : 180}) * 20.0 * query.modified_move_speed`, `${s === "l" ? -1 : 1} * math.abs(math.sin(query.modified_distance_moved * 50 + ${p === "a" ? 0 : 180})) * 18.0 * query.modified_move_speed`] };
-const hit = "math.sin(variable.attack_time * 180.0)";
-J("RP/animations/umbral.animation.json", { format_version: "1.8.0", animations: { "animation.umbral.base": { loop: true, bones: B }, "animation.umbral.float": { loop: true, bones: { root: { position: [0, "math.sin(query.life_time * 130) * 1.2", 0] } } },
-  "animation.umbral.attack": { loop: true, bones: { arm_r: { rotation: [`${hit} * -75.0`, 0, 0] }, head: { rotation: [`${hit} * 22.0`, 0, 0], position: [0, 0, `${hit} * -2.5`] }, root: { position: [0, 0, `${hit} * -3.0`] } } } } });
+J("RP/animations/umbral.animation.json", JSON.stringify({ format_version: "1.8.0", animations: ANIM }));
 J("RP/render_controllers/umbral.render.json", { format_version: "1.8.0", render_controllers: { "controller.render.umbral": { geometry: "Geometry.default", materials: [{ "*": "Material.default" }], textures: ["Texture.default"] } } });
 
 // ───────── Partículas ─────────
@@ -95,7 +79,7 @@ const part = (id, comps, mat = "particles_blend") => J(`RP/particles/${id}.json`
 const uv = (i) => ({ texture_width: 32, texture_height: 16, uv: [i * 16, 0], uv_size: [16, 16] }), once = { "minecraft:emitter_lifetime_once": { active_time: 0.1 } }, fade = (rgb) => ({ "minecraft:particle_appearance_tinting": { color: [...rgb, "1.0 - variable.particle_age / variable.particle_lifetime"] } }), V = ["variable.color.r", "variable.color.g", "variable.color.b"];
 part("chispa", { ...once, "minecraft:emitter_rate_instant": { num_particles: 1 }, "minecraft:emitter_shape_point": { direction: [0, 1, 0] }, "minecraft:particle_initial_speed": 0.3, "minecraft:particle_lifetime_expression": { max_lifetime: "math.random(0.4, 0.8)" }, "minecraft:particle_motion_dynamic": {}, "minecraft:particle_appearance_billboard": { size: ["0.13 * (1 - variable.particle_age / variable.particle_lifetime)", "0.13 * (1 - variable.particle_age / variable.particle_lifetime)"], facing_camera_mode: "lookat_xyz", uv: uv(0) }, ...fade(V) });
 part("estallido", { ...once, "minecraft:emitter_rate_instant": { num_particles: 12 }, "minecraft:emitter_shape_sphere": { radius: 0.3, direction: "outwards" }, "minecraft:particle_initial_speed": "math.random(1.5, 3.5)", "minecraft:particle_lifetime_expression": { max_lifetime: "math.random(0.3, 0.7)" }, "minecraft:particle_motion_dynamic": { linear_drag_coefficient: 3 }, "minecraft:particle_appearance_billboard": { size: ["0.14 * (1 - variable.particle_age / variable.particle_lifetime)", "0.14 * (1 - variable.particle_age / variable.particle_lifetime)"], facing_camera_mode: "lookat_xyz", uv: uv(0) }, ...fade(V) });
-part("bruma", { ...once, "minecraft:emitter_rate_instant": { num_particles: 4 }, "minecraft:emitter_shape_disc": { radius: 0.5, direction: [0, 1, 0] }, "minecraft:particle_initial_speed": "math.random(0.3, 0.9)", "minecraft:particle_lifetime_expression": { max_lifetime: "math.random(0.8, 1.5)" }, "minecraft:particle_motion_dynamic": {}, "minecraft:particle_appearance_billboard": { size: ["0.12 + variable.particle_age * 0.12", "0.12 + variable.particle_age * 0.12"], facing_camera_mode: "lookat_xyz", uv: uv(1) }, ...fade([0.22, 0.08, 0.4]) });
+part("bruma", { ...once, "minecraft:emitter_rate_instant": { num_particles: 4 }, "minecraft:emitter_shape_disc": { radius: 0.5, direction: [0, 1, 0] }, "minecraft:particle_initial_speed": "math.random(0.3, 0.9)", "minecraft:particle_lifetime_expression": { max_lifetime: "math.random(0.8, 1.5)" }, "minecraft:particle_motion_dynamic": {}, "minecraft:particle_appearance_billboard": { size: ["0.12 + variable.particle_age * 0.12", "0.12 + variable.particle_age * 0.12"], facing_camera_mode: "lookat_xyz", uv: uv(1) }, ...fade([0.02, 0.03, 0.06]) });
 png("RP/textures/umbral/particulas.png", 32, 16, (x, y) => { const dx = (x % 16) - 7.5, dy = y - 7.5; if (x < 16) { const d = Math.abs(dx) * Math.abs(dy) * 0.5 + Math.hypot(dx, dy) * 0.6; return [255, 255, 255, 255 - d * 52]; } return [255, 255, 255, (1 - Math.hypot(dx, dy) / 7.5) * 230 * (0.6 + 0.4 * noise(x >> 1, y >> 1, 5))]; });
 
 // ───────── Ataques con modelo ─────────
@@ -121,7 +105,7 @@ png("RP/textures/umbral/particulas.png", 32, 16, (x, y) => { const dx = (x % 16)
       events: { "umbral:fin": { add: { component_groups: ["umbral:fin"] } } } } });
   }
   const edad = "variable.particle_age / variable.particle_lifetime", azar = ([a, b]) => `math.random(${a}, ${b})`, a2 = (v) => Math.round(v * 255).toString(16).padStart(2, "0");
-  for (const [id, p] of Object.entries(AT.PART)) {
+  for (const [id, p] of Object.entries({ ...AT.PART, ...SO.PART })) {
     const t = p.crece ? `${p.tam} + ${p.crece} * ${edad}` : `${p.tam} * (1.0 - 0.75 * ${edad})`;
     J(`RP/particles/${id}.json`, { format_version: "1.10.0", particle_effect: { description: { identifier: `umbral:${id}`, basic_render_parameters: { material: p.suma ? "particles_add" : "particles_blend", texture: "textures/umbral/fuego" } }, components: {
       ...once, "minecraft:emitter_rate_instant": { num_particles: p.n }, "minecraft:emitter_shape_sphere": { radius: p.radio, direction: "outwards" }, "minecraft:particle_initial_speed": azar(p.v), "minecraft:particle_lifetime_expression": { max_lifetime: azar(p.vida) }, "minecraft:particle_initial_spin": { rotation: p.tile === 1 ? "math.random(-25, 25)" : "math.random(0, 360)" },
@@ -129,6 +113,24 @@ png("RP/textures/umbral/particulas.png", 32, 16, (x, y) => { const dx = (x % 16)
       "minecraft:particle_appearance_billboard": { size: [t, t], facing_camera_mode: "lookat_xyz", uv: { texture_width: 64, texture_height: 16, uv: [p.tile * 16, 0], uv_size: [16, 16] } },
       "minecraft:particle_appearance_tinting": { color: { interpolant: edad, gradient: Object.fromEntries(p.grad.map(([k, c, a]) => [k.toFixed(2), `#${a2(a)}${c}`.toUpperCase()])) } } } } });
   }
+}
+
+// ───────── Charco de sombra ─────────
+// umbral:radio en bloques · umbral:fase 0 eco pequeño, 1 invocación (con vetas), 2 cerrándose
+{
+  const plano = (name, q, y) => ({ name, parent: "raiz", pivot: [0, 0, 0], cubes: [{ origin: [-16, y, -16], size: [32, 0, 32], uv: { up: { uv: [(q % 2) * 32, (q >> 1) * 32], uv_size: [32, 32] } } }] }), P = (n) => `query.property('umbral:${n}')`, L = "query.life_time";
+  J("RP/models/entity/charco.geo.json", { format_version: "1.12.0", "minecraft:geometry": [{ description: { identifier: "geometry.umbral.charco", texture_width: 64, texture_height: 64, visible_bounds_width: 24, visible_bounds_height: 3, visible_bounds_offset: [0, 0.5, 0] }, bones: [{ name: "raiz", pivot: [0, 0, 0] }, plano("mancha", 0, 0.3), plano("espiral", 1, 0.55), plano("vetas", 3, 0.8), plano("anillo", 2, 1.05)] }] });
+  const abre = (v) => `${P("radio")} * math.pow(math.min(1.0, ${L} * ${v}), 0.45)`;
+  J("RP/animations/umbral_charco.animation.json", { format_version: "1.8.0", animations: {
+    "animation.umbral.charco": { loop: true, bones: { raiz: { scale: [abre(1.7), 1, abre(1.7)] }, mancha: { rotation: [0, `${L} * -14`, 0] }, espiral: { rotation: [0, `${L} * -75`, 0] }, anillo: { rotation: [0, `${L} * 38`, 0], scale: [`1.04 + math.sin(${L} * 170) * 0.05`, 1, `1.04 + math.sin(${L} * 170) * 0.05`] }, vetas: { scale: `${P("fase")} == 1 ? math.min(1.0, ${L} * 1.3) : 0.0` } } },
+    "animation.umbral.charco_cierra": { loop: "hold_on_last_frame", animation_length: 0.5, bones: { raiz: { scale: { "0.0": [1, 1, 1], "0.1": [1.06, 1, 1.06], "0.5": [0, 1, 0] } } } } } });
+  J("RP/animation_controllers/umbral_charco.controller.json", { format_version: "1.10.0", animation_controllers: { "controller.animation.umbral.charco": { initial_state: "abierto", states: { abierto: { transitions: [{ cierra: `${P("fase")} == 2` }] }, cierra: { animations: ["cierra"] } } } } });
+  copiar("charco.png", "RP/textures/entity/umbral/charco.png");
+  J("RP/entity/charco.entity.json", { format_version: "1.10.0", "minecraft:client_entity": { description: { identifier: "umbral:charco", materials: { default: "entity_emissive_alpha" }, textures: { default: "textures/entity/umbral/charco" }, geometry: { default: "geometry.umbral.charco" }, animations: { mover: "animation.umbral.charco", cierra: "animation.umbral.charco_cierra", ctl: "controller.animation.umbral.charco" }, scripts: { animate: ["mover", "ctl"] }, render_controllers: ["controller.render.umbral"] } } });
+  J("BP/entities/charco.json", { format_version: "1.21.90", "minecraft:entity": { description: { identifier: "umbral:charco", is_spawnable: false, is_summonable: true, properties: { "umbral:radio": { type: "float", range: [0.1, 12.5], default: 1.01, client_sync: true }, "umbral:fase": { type: "int", range: [0, 2], default: 0, client_sync: true } } },
+    component_groups: { "umbral:fin": { "minecraft:instant_despawn": {} } },
+    components: { "minecraft:type_family": { family: ["umbral_efecto", "inanimate"] }, "minecraft:collision_box": { width: 0.2, height: 0.1 }, "minecraft:health": { value: 1, max: 1 }, "minecraft:physics": { has_gravity: false, has_collision: false }, "minecraft:pushable": { is_pushable: false, is_pushable_by_piston: false }, "minecraft:fire_immune": {}, "minecraft:nameable": { always_show: true, allow_name_tag_renaming: false }, "minecraft:damage_sensor": { triggers: [{ cause: "all", deals_damage: "no" }] }, "minecraft:timer": { looping: false, time: 70, time_down_event: { event: "umbral:fin" } } },
+    events: { "umbral:fin": { add: { component_groups: ["umbral:fin"] } } } } });
 }
 
 // ───────── Iconos ─────────
@@ -193,7 +195,6 @@ for (const [n, [S, cut, o]] of Object.entries(FRAMES)) { png(`RP/textures/umbral
     umbral_card: item(76, has(T, F.card), [{ default: img("ficha") }, { hover: img("ficha") }, { pressed: img("ficha") }, { icono: icon(52, 8) }, { texto: label({ offset: [66, 0], size: ["100% - 72px", "default"] }) }]),
   });
 }
-execFileSync("python3", [path.join(ROOT, "tools/preview.py"), "--retratos"]);
 
 // ───────── Diagnóstico sin scripts ─────────
 // Si el paquete carga pero los scripts no arrancan, el jugador nunca recibe la etiqueta y ve este aviso.
@@ -207,7 +208,7 @@ scoreboard players set @a[tag=!umbral_ok,scores={umbral_t=300..}] umbral_t 0
 
 // ───────── Empaquetado ─────────
 fs.mkdirSync(path.join(ROOT, "dist"), { recursive: true }); for (const f of fs.readdirSync(path.join(ROOT, "dist"))) if (f.endsWith(".mcaddon")) fs.rmSync(path.join(ROOT, "dist", f));
-const out = path.join(ROOT, "dist/MonarcaUmbral_v0.5.mcaddon"), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "umbral-"));
+const out = path.join(ROOT, "dist/MonarcaUmbral_v0.6.mcaddon"), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "umbral-"));
 for (const [d, n] of [["BP", "MonarcaUmbral_BP"], ["RP", "MonarcaUmbral_RP"]]) fs.cpSync(path.join(ROOT, d), path.join(tmp, n), { recursive: true });
 execFileSync("zip", ["-q", "-r", "-X", "-D", out, "."], { cwd: tmp }); fs.rmSync(tmp, { recursive: true });
 console.log(Object.keys(MOBS).length, "sombras ·", (fs.statSync(out).size / 1024).toFixed(0), "KB");

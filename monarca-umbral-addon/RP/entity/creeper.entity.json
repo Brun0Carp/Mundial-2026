@@ -13,16 +13,21 @@
     "default": "geometry.umbral.creeper"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.creeper",
+    "ataque": "animation.umbral.ataque.creeper",
+    "surgir": "animation.umbral.surgir.creeper",
+    "hundir": "animation.umbral.hundir.creeper",
+    "reverencia": "animation.umbral.reverencia.creeper",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "1.152",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

@@ -13,16 +13,21 @@
     "default": "geometry.umbral.warden"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.warden",
+    "ataque": "animation.umbral.ataque.warden",
+    "surgir": "animation.umbral.surgir.warden",
+    "hundir": "animation.umbral.hundir.warden",
+    "reverencia": "animation.umbral.reverencia.warden",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.987",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

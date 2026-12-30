@@ -13,16 +13,21 @@
     "default": "geometry.umbral.zombie_villager_v2"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.zombie_villager_v2",
+    "ataque": "animation.umbral.ataque.zombie_villager_v2",
+    "surgir": "animation.umbral.surgir.zombie_villager_v2",
+    "hundir": "animation.umbral.hundir.zombie_villager_v2",
+    "reverencia": "animation.umbral.reverencia.zombie_villager_v2",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.894",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

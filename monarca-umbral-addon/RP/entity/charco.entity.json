@@ -1,0 +1,31 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "umbral:charco",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/umbral/charco"
+   },
+   "geometry": {
+    "default": "geometry.umbral.charco"
+   },
+   "animations": {
+    "mover": "animation.umbral.charco",
+    "cierra": "animation.umbral.charco_cierra",
+    "ctl": "controller.animation.umbral.charco"
+   },
+   "scripts": {
+    "animate": [
+     "mover",
+     "ctl"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.umbral"
+   ]
+  }
+ }
+}

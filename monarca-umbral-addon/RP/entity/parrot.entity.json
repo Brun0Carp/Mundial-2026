@@ -13,18 +13,21 @@
     "default": "geometry.umbral.parrot"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack",
-    "float": "animation.umbral.float"
+    "base": "animation.umbral.base.parrot",
+    "ataque": "animation.umbral.ataque.parrot",
+    "surgir": "animation.umbral.surgir.parrot",
+    "hundir": "animation.umbral.hundir.parrot",
+    "reverencia": "animation.umbral.reverencia.parrot",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
     "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
+      "ataque": "variable.attack_time > 0.0"
      },
-     "float"
+     "pose"
     ]
    },
    "render_controllers": [

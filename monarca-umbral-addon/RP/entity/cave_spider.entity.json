@@ -13,16 +13,21 @@
     "default": "geometry.umbral.cave_spider"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.cave_spider",
+    "ataque": "animation.umbral.ataque.cave_spider",
+    "surgir": "animation.umbral.surgir.cave_spider",
+    "hundir": "animation.umbral.hundir.cave_spider",
+    "reverencia": "animation.umbral.reverencia.cave_spider",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.65",
+    "scale": "0.7",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

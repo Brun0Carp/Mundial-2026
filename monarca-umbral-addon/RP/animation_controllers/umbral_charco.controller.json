@@ -1,0 +1,22 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.umbral.charco": {
+   "initial_state": "abierto",
+   "states": {
+    "abierto": {
+     "transitions": [
+      {
+       "cierra": "query.property('umbral:fase') == 2"
+      }
+     ]
+    },
+    "cierra": {
+     "animations": [
+      "cierra"
+     ]
+    }
+   }
+  }
+ }
+}

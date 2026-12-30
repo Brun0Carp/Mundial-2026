@@ -1,0 +1,88 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "umbral:charco",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "properties": {
+    "umbral:radio": {
+     "type": "float",
+     "range": [
+      0.1,
+      12.5
+     ],
+     "default": 1.01,
+     "client_sync": true
+    },
+    "umbral:fase": {
+     "type": "int",
+     "range": [
+      0,
+      2
+     ],
+     "default": 0,
+     "client_sync": true
+    }
+   }
+  },
+  "component_groups": {
+   "umbral:fin": {
+    "minecraft:instant_despawn": {}
+   }
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "umbral_efecto",
+     "inanimate"
+    ]
+   },
+   "minecraft:collision_box": {
+    "width": 0.2,
+    "height": 0.1
+   },
+   "minecraft:health": {
+    "value": 1,
+    "max": 1
+   },
+   "minecraft:physics": {
+    "has_gravity": false,
+    "has_collision": false
+   },
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:fire_immune": {},
+   "minecraft:nameable": {
+    "always_show": true,
+    "allow_name_tag_renaming": false
+   },
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "all",
+      "deals_damage": "no"
+     }
+    ]
+   },
+   "minecraft:timer": {
+    "looping": false,
+    "time": 70,
+    "time_down_event": {
+     "event": "umbral:fin"
+    }
+   }
+  },
+  "events": {
+   "umbral:fin": {
+    "add": {
+     "component_groups": [
+      "umbral:fin"
+     ]
+    }
+   }
+  }
+ }
+}

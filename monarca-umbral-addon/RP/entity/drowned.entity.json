@@ -13,16 +13,21 @@
     "default": "geometry.umbral.drowned"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.drowned",
+    "ataque": "animation.umbral.ataque.drowned",
+    "surgir": "animation.umbral.surgir.drowned",
+    "hundir": "animation.umbral.hundir.drowned",
+    "reverencia": "animation.umbral.reverencia.drowned",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.869",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

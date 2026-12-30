@@ -13,18 +13,21 @@
     "default": "geometry.umbral.axolotl"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack",
-    "float": "animation.umbral.float"
+    "base": "animation.umbral.base.axolotl",
+    "ataque": "animation.umbral.ataque.axolotl",
+    "surgir": "animation.umbral.surgir.axolotl",
+    "hundir": "animation.umbral.hundir.axolotl",
+    "reverencia": "animation.umbral.reverencia.axolotl",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
     "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
+      "ataque": "variable.attack_time > 0.0"
      },
-     "float"
+     "pose"
     ]
    },
    "render_controllers": [

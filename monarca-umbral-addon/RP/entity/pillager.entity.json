@@ -13,16 +13,21 @@
     "default": "geometry.umbral.pillager"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.pillager",
+    "ataque": "animation.umbral.ataque.pillager",
+    "surgir": "animation.umbral.surgir.pillager",
+    "hundir": "animation.umbral.hundir.pillager",
+    "reverencia": "animation.umbral.reverencia.pillager",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.894",
+    "scale": "0.9375",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

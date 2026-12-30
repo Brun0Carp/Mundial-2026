@@ -13,16 +13,21 @@
     "default": "geometry.umbral.turtle"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.turtle",
+    "ataque": "animation.umbral.ataque.turtle",
+    "surgir": "animation.umbral.surgir.turtle",
+    "hundir": "animation.umbral.hundir.turtle",
+    "reverencia": "animation.umbral.reverencia.turtle",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "1",
+    "scale": "1.2",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

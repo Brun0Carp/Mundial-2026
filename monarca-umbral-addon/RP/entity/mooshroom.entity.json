@@ -13,16 +13,21 @@
     "default": "geometry.umbral.mooshroom"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.mooshroom",
+    "ataque": "animation.umbral.ataque.mooshroom",
+    "surgir": "animation.umbral.surgir.mooshroom",
+    "hundir": "animation.umbral.hundir.mooshroom",
+    "reverencia": "animation.umbral.reverencia.mooshroom",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.66",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

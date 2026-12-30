@@ -13,18 +13,21 @@
     "default": "geometry.umbral.glow_squid"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack",
-    "float": "animation.umbral.float"
+    "base": "animation.umbral.base.glow_squid",
+    "ataque": "animation.umbral.ataque.glow_squid",
+    "surgir": "animation.umbral.surgir.glow_squid",
+    "hundir": "animation.umbral.hundir.glow_squid",
+    "reverencia": "animation.umbral.reverencia.glow_squid",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.7",
+    "scale": "1.3",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
+      "ataque": "variable.attack_time > 0.0"
      },
-     "float"
+     "pose"
     ]
    },
    "render_controllers": [

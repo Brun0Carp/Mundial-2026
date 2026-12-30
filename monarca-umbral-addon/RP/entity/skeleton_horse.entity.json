@@ -13,16 +13,21 @@
     "default": "geometry.umbral.skeleton_horse"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.skeleton_horse",
+    "ataque": "animation.umbral.ataque.skeleton_horse",
+    "surgir": "animation.umbral.surgir.skeleton_horse",
+    "hundir": "animation.umbral.hundir.skeleton_horse",
+    "reverencia": "animation.umbral.reverencia.skeleton_horse",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.753",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

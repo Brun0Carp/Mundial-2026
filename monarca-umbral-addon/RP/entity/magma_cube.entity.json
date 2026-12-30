@@ -13,16 +13,21 @@
     "default": "geometry.umbral.magma_cube"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.magma_cube",
+    "ataque": "animation.umbral.ataque.magma_cube",
+    "surgir": "animation.umbral.surgir.magma_cube",
+    "hundir": "animation.umbral.hundir.magma_cube",
+    "reverencia": "animation.umbral.reverencia.magma_cube",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "1.143",
+    "scale": "2",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

@@ -4,7 +4,18 @@
   "description": {
    "identifier": "umbral:s_cow",
    "is_spawnable": false,
-   "is_summonable": true
+   "is_summonable": true,
+   "properties": {
+    "umbral:pose": {
+     "type": "int",
+     "range": [
+      0,
+      3
+     ],
+     "default": 1,
+     "client_sync": true
+    }
+   }
   },
   "component_groups": {
    "umbral:rango_0": {

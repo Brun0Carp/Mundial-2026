@@ -13,16 +13,21 @@
     "default": "geometry.umbral.frostbite"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.frostbite",
+    "ataque": "animation.umbral.ataque.frostbite",
+    "surgir": "animation.umbral.surgir.frostbite",
+    "hundir": "animation.umbral.hundir.frostbite",
+    "reverencia": "animation.umbral.reverencia.frostbite",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.779",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

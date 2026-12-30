@@ -13,16 +13,21 @@
     "default": "geometry.umbral.armadillo"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.armadillo",
+    "ataque": "animation.umbral.ataque.armadillo",
+    "surgir": "animation.umbral.surgir.armadillo",
+    "hundir": "animation.umbral.hundir.armadillo",
+    "reverencia": "animation.umbral.reverencia.armadillo",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.846",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

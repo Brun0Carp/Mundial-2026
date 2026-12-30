@@ -13,16 +13,21 @@
     "default": "geometry.umbral.stray"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.stray",
+    "ataque": "animation.umbral.ataque.stray",
+    "surgir": "animation.umbral.surgir.stray",
+    "hundir": "animation.umbral.hundir.stray",
+    "reverencia": "animation.umbral.reverencia.stray",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.907",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

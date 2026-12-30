@@ -13,18 +13,21 @@
     "default": "geometry.umbral.phantom"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack",
-    "float": "animation.umbral.float"
+    "base": "animation.umbral.base.phantom",
+    "ataque": "animation.umbral.ataque.phantom",
+    "surgir": "animation.umbral.surgir.phantom",
+    "hundir": "animation.umbral.hundir.phantom",
+    "reverencia": "animation.umbral.reverencia.phantom",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "1",
+    "scale": "0.9",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
+      "ataque": "variable.attack_time > 0.0"
      },
-     "float"
+     "pose"
     ]
    },
    "render_controllers": [

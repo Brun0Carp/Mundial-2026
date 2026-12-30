@@ -13,16 +13,21 @@
     "default": "geometry.umbral.parched"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.parched",
+    "ataque": "animation.umbral.ataque.parched",
+    "surgir": "animation.umbral.surgir.parched",
+    "hundir": "animation.umbral.hundir.parched",
+    "reverencia": "animation.umbral.reverencia.parched",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.938",
+    "scale": "1",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [

@@ -1,0 +1,73 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.umbral.pose": {
+   "initial_state": "surgir",
+   "states": {
+    "normal": {
+     "transitions": [
+      {
+       "surgir": "query.property('umbral:pose') == 1"
+      },
+      {
+       "reverencia": "query.property('umbral:pose') == 2"
+      },
+      {
+       "hundir": "query.property('umbral:pose') == 3"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "surgir": {
+     "animations": [
+      "surgir"
+     ],
+     "transitions": [
+      {
+       "normal": "query.property('umbral:pose') == 0"
+      },
+      {
+       "reverencia": "query.property('umbral:pose') == 2"
+      },
+      {
+       "hundir": "query.property('umbral:pose') == 3"
+      }
+     ]
+    },
+    "reverencia": {
+     "animations": [
+      "reverencia"
+     ],
+     "transitions": [
+      {
+       "normal": "query.property('umbral:pose') == 0"
+      },
+      {
+       "surgir": "query.property('umbral:pose') == 1"
+      },
+      {
+       "hundir": "query.property('umbral:pose') == 3"
+      }
+     ],
+     "blend_transition": 0.35
+    },
+    "hundir": {
+     "animations": [
+      "hundir"
+     ],
+     "transitions": [
+      {
+       "normal": "query.property('umbral:pose') == 0"
+      },
+      {
+       "surgir": "query.property('umbral:pose') == 1"
+      },
+      {
+       "reverencia": "query.property('umbral:pose') == 2"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

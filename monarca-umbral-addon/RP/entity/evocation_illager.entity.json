@@ -13,16 +13,21 @@
     "default": "geometry.umbral.evocation_illager"
    },
    "animations": {
-    "base": "animation.umbral.base",
-    "attack": "animation.umbral.attack"
+    "base": "animation.umbral.base.evocation_illager",
+    "ataque": "animation.umbral.ataque.evocation_illager",
+    "surgir": "animation.umbral.surgir.evocation_illager",
+    "hundir": "animation.umbral.hundir.evocation_illager",
+    "reverencia": "animation.umbral.reverencia.evocation_illager",
+    "pose": "controller.animation.umbral.pose"
    },
    "scripts": {
-    "scale": "0.844",
+    "scale": "0.9375",
     "animate": [
      "base",
      {
-      "attack": "variable.attack_time > 0.0"
-     }
+      "ataque": "variable.attack_time > 0.0"
+     },
+     "pose"
     ]
    },
    "render_controllers": [
