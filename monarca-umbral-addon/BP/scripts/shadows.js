@@ -26,6 +26,10 @@ export function refresh(a, p) {
   const t = plate(a.rec, shadowName(a.rec), h.currentValue, h.effectiveMax, meleeDamage(a.rec, p), p.opt.plate);
   if (t !== a.tag) { a.e.nameTag = t; a.tag = t; }
 }
+/** Aura en el cliente: 2 completa · 1 ligera · 0 sin aura. */
+const MAX_COMPLETAS = 8; // con más sombras fuera, el resto usa el aura ligera para que el juego no se trabe
+const aura = (e, p, n = 0) => attempt(() => e.setProperty("umbral:aura", Math.min(2 - (p.opt.aura ?? 0), n >= MAX_COMPLETAS ? 1 : 2)));
+export const auraAll = (player) => { activeOf(player.id).forEach((a, i) => { if (ok(a.e)) aura(a.e, getP(player), i); }); };
 export const refreshAll = (player) => { for (const a of activeOf(player.id)) refresh(a, getP(player)); };
 export const need = (l) => 15 + l * 10;
 /** Potencia de habilidades: nivel de la sombra + Inteligencia del dueño. */
@@ -81,7 +85,7 @@ export function summon(player, rec, at, grupo = false) {
   if (!at) at = freeSpot(player.dimension, player.location);
   try { e = player.dimension.spawnEntity(`umbral:s_${rec.t}`, at); }
   catch (x) { return `no se pudo invocar aquí`; }
-  e.setDynamicProperty("k", key);
+  e.setDynamicProperty("k", key); aura(e, p, activeOf(player.id).length);
   attempt(() => e.getComponent("minecraft:tameable")?.tame(player));
   active.set(key, { e, pid: player.id, rec, cd: now() + 45, miss: 0, nace: now() });
   e.triggerEvent(`umbral:rango_${rankOf(rec.l)}`); e.triggerEvent(`umbral:modo_${p.mode}`);
@@ -199,7 +203,6 @@ export function initShadows() {
           continue;
         }
         if (t - a.nace < T_SURGIR) continue;
-        if (Math.random() < 0.3) { const l = a.e.location; efecto(a.e.dimension, Math.random() < 0.7 ? "sombra_humo" : "sombra_motas", { x: l.x, y: l.y + 0.5, z: l.z }); }
         const ab = MOBS[a.rec.t].a;
         if (a.cd > t || ab.k === "hit") continue;
         if (ab.k === "aura") { useAbility(a, pl, a.e, false); continue; }

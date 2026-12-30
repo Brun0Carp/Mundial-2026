@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_parched",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/parched"
+    "default": "textures/entity/umbral/parched",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.parched"
+    "default": "geometry.umbral.parched",
+    "velo": "geometry.umbral.parched_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.parched",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.parched",
     "hundir": "animation.umbral.hundir.parched",
     "reverencia": "animation.umbral.reverencia.parched",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.parched"
    },
    "scripts": {
     "scale": "1",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

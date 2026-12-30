@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_cat",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/cat"
+    "default": "textures/entity/umbral/cat",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.cat"
+    "default": "geometry.umbral.cat",
+    "velo": "geometry.umbral.cat_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.cat",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.cat",
     "hundir": "animation.umbral.hundir.cat",
     "reverencia": "animation.umbral.reverencia.cat",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.cat"
    },
    "scripts": {
     "scale": "1",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

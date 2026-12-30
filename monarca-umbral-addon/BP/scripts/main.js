@@ -10,7 +10,7 @@ import { initTrial, awaken } from "./trial.js";
 import { g, bar } from "./ui.js";
 import { openMain, openStart, giveKit } from "./menus.js";
 
-export const VERSION = "0.6";
+export const VERSION = "0.7";
 const lastHit = new Map(); // id del enemigo → { pid, rec, t }: para muertes por caída, fuego, etc.
 
 // ───────── Daño ─────────
@@ -44,6 +44,8 @@ world.afterEvents.entityHurt.subscribe((ev) => {
   if (pid) lastHit.set(ev.hurtEntity.id, { pid, rec: infoOf(a)?.rec, t: now() });
 });
 world.afterEvents.entityHurt.subscribe(onHurt);
+// Al recibir un golpe, la sombra se dispersa en humo un instante.
+world.afterEvents.entityHurt.subscribe((ev) => { const e = ev.hurtEntity; if (isShadow(e) && ok(e) && ev.damage > 0) attempt(() => e.dimension.spawnParticle("umbral:sombra_disperso", mid(e))); });
 world.afterEvents.entityHitEntity.subscribe((ev) => { if (isShadow(ev.damagingEntity)) onShadowHit(ev.damagingEntity, ev.hitEntity); });
 
 world.afterEvents.entityDie.subscribe((ev) => {

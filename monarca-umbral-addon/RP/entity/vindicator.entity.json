@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_vindicator",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/vindicator"
+    "default": "textures/entity/umbral/vindicator",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.vindicator"
+    "default": "geometry.umbral.vindicator",
+    "velo": "geometry.umbral.vindicator_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.vindicator",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.vindicator",
     "hundir": "animation.umbral.hundir.vindicator",
     "reverencia": "animation.umbral.reverencia.vindicator",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.vindicator"
    },
    "scripts": {
     "scale": "0.9375",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_ghast",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/ghast"
+    "default": "textures/entity/umbral/ghast",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.ghast"
+    "default": "geometry.umbral.ghast",
+    "velo": "geometry.umbral.ghast_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.ghast",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.ghast",
     "hundir": "animation.umbral.hundir.ghast",
     "reverencia": "animation.umbral.reverencia.ghast",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.ghast"
    },
    "scripts": {
     "scale": "0.6",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

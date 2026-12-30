@@ -6,14 +6,14 @@ Es una obra propia inspirada en el género de "cazadores que suben de nivel": no
 
 ## La forma más fácil: mundo listo
 
-Abre `dist/MonarcaUmbral_v0.6.mcworld` con Minecraft. Se añade a tu lista de mundos con el add-on ya incluido y activado.
+Abre `dist/MonarcaUmbral_v0.7.mcworld` con Minecraft. Se añade a tu lista de mundos con el add-on ya incluido y activado.
 
 ## Instalar en un mundo tuyo
 
-1. Descarga `dist/MonarcaUmbral_v0.6.mcaddon`.
+1. Descarga `dist/MonarcaUmbral_v0.7.mcaddon`.
 2. Ábrelo con Minecraft (Archivos → tocar el archivo → *Abrir con Minecraft*) y espera el aviso de importación completada.
-3. Crea o edita un mundo → **Paquetes de comportamiento** → activa *Monarca Umbral v0.6*. Comprueba que en **Paquetes de recursos** también esté activo.
-4. Entra al mundo: debe salir el título «MONARCA UMBRAL v0.6 activo» y recibirás tres objetos.
+3. Crea o edita un mundo → **Paquetes de comportamiento** → activa *Monarca Umbral v0.7*. Comprueba que en **Paquetes de recursos** también esté activo.
+4. Entra al mundo: debe salir el título «MONARCA UMBRAL v0.7 activo» y recibirás tres objetos.
 
 Requiere Minecraft **1.21.90 o superior**. No hacen falta funciones experimentales. Haz una copia del mundo antes de añadirlo a una partida importante.
 
@@ -165,8 +165,8 @@ Las imágenes `docs/interfaz.png` y `docs/placas.png` son simulaciones hechas co
 ### Actualizar un mundo que ya tienes
 
 1. Haz una copia del mundo (Editar mundo → Copiar mundo).
-2. Abre `MonarcaUmbral_v0.6.mcaddon`.
-3. En los ajustes del mundo, quita la versión anterior y activa la v0.6 en **Paquetes de comportamiento** y en **Paquetes de recursos**.
+2. Abre `MonarcaUmbral_v0.7.mcaddon`.
+3. En los ajustes del mundo, quita la versión anterior y activa la v0.7 en **Paquetes de comportamiento** y en **Paquetes de recursos**.
 
 El add-on conserva su identificador, así que el progreso guardado sigue siendo válido.
 
@@ -190,4 +190,13 @@ El add-on conserva su identificador, así que el progreso guardado sigue siendo 
 
 ### Origen de las formas
 
-Las medidas de los mobs parten de [bedrock-samples](https://github.com/Mojang/bedrock-samples), las muestras que Mojang publica para creadores de add-ons. Las texturas, animaciones y efectos son propios. Para regenerarlas (requiere las muestras): `python3 tools/sombras/pintar.py`, `animar.py` y `charco.py`, y luego `node tools/build.mjs`. Las imágenes de `arte/retratos` ya están incluidas.
+Las medidas de los mobs parten de [bedrock-samples](https://github.com/Mojang/bedrock-samples), las muestras que Mojang publica para creadores de add-ons. Las texturas, animaciones y efectos son propios. Para regenerarlas (requiere las muestras): `python3 tools/sombras/pintar.py`, `animar.py`, `charco.py` y `velo.py`, y luego `node tools/build.mjs`. Las imágenes de `arte/retratos` ya están incluidas.
+
+## Novedades de la v0.7
+
+- **Sombras intangibles**: el cuerpo es translúcido, con humo que se mueve por dentro, y las extremidades se deshacen.
+- **Aura de partículas** pegada a cada sombra: humo, lenguas, trozos que se desprenden y niebla en los pies. Al caminar dejan estela.
+- **Al recibir un golpe** se dispersan en humo un instante.
+- **Ajustes → Aura de sombra**: completa, ligera o sin aura. Con más de 8 sombras fuera, las demás usan la ligera.
+
+`docs/intangibles.mp4` es una simulación, no una captura del juego.

@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_copper_golem",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/copper_golem"
+    "default": "textures/entity/umbral/copper_golem",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.copper_golem"
+    "default": "geometry.umbral.copper_golem",
+    "velo": "geometry.umbral.copper_golem_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.copper_golem",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.copper_golem",
     "hundir": "animation.umbral.hundir.copper_golem",
     "reverencia": "animation.umbral.reverencia.copper_golem",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.copper_golem"
    },
    "scripts": {
     "scale": "1",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

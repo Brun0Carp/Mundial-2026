@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_camel_husk",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/camel_husk"
+    "default": "textures/entity/umbral/camel_husk",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.camel_husk"
+    "default": "geometry.umbral.camel_husk",
+    "velo": "geometry.umbral.camel_husk_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.camel_husk",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.camel_husk",
     "hundir": "animation.umbral.hundir.camel_husk",
     "reverencia": "animation.umbral.reverencia.camel_husk",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.camel_husk"
    },
    "scripts": {
     "scale": "1",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

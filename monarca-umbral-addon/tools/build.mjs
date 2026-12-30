@@ -2,7 +2,7 @@
 // Uso: node tools/build.mjs   → también crea dist/MonarcaUmbral.mcaddon
 import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url"; import { execFileSync } from "node:child_process";
 import { MOBS, RANKS } from "../BP/scripts/mobs.js"; import { ORDER, CODE, GLYPHS, FRAMES, sheet, glyphPixel, frame } from "./art.mjs"; import * as AT from "../visor/ataques.js"; import * as SO from "./sombras/efectos.mjs";
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), VER = [0, 6, 0], ENGINE = [1, 21, 90];
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), VER = [0, 7, 0], ENGINE = [1, 21, 90];
 const J = (p, o) => { const f = path.join(ROOT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof o === "string" ? o : JSON.stringify(o, null, 1) + "\n"); };
 for (const d of ["RP", "BP/entities", "BP/items", "BP/recipes", "BP/texts"]) fs.rmSync(path.join(ROOT, d), { recursive: true, force: true });
 
@@ -21,8 +21,8 @@ const noise = (x, y, s) => { const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7
 // ───────── Manifiestos ─────────
 const U = { bp: "336dc84e-9ba2-4e0f-9a8a-de5ac31cfca4", bd: "e0c1bb5f-6cdb-4e5e-896c-36fe530af23d", bs: "9939c638-8560-4f58-b990-47b5a8bd714c", rp: "46707bb2-3e6c-456e-bfc4-bef58145073a", rr: "79edba60-0715-4545-8ca8-a978619a64bd" };
 const meta = { authors: ["Monarca Umbral"] };
-J("BP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.6 [Comportamiento]", description: "Sube de nivel, despierta y haz surgir un ejército de sombras.", uuid: U.bp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "data", uuid: U.bd, version: VER }, { type: "script", language: "javascript", uuid: U.bs, entry: "scripts/main.js", version: VER }], dependencies: [{ uuid: U.rp, version: VER }, { module_name: "@minecraft/server", version: "2.0.0" }, { module_name: "@minecraft/server-ui", version: "2.0.0" }], metadata: meta });
-J("RP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.6 [Recursos]", description: "Modelos, iconos y partículas originales.", uuid: U.rp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "resources", uuid: U.rr, version: VER }], metadata: meta });
+J("BP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.7 [Comportamiento]", description: "Sube de nivel, despierta y haz surgir un ejército de sombras.", uuid: U.bp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "data", uuid: U.bd, version: VER }, { type: "script", language: "javascript", uuid: U.bs, entry: "scripts/main.js", version: VER }], dependencies: [{ uuid: U.rp, version: VER }, { module_name: "@minecraft/server", version: "2.0.0" }, { module_name: "@minecraft/server-ui", version: "2.0.0" }], metadata: meta });
+J("RP/manifest.json", { format_version: 2, header: { name: "Monarca Umbral v0.7 [Recursos]", description: "Modelos, iconos y partículas originales.", uuid: U.rp, version: VER, min_engine_version: ENGINE }, modules: [{ type: "resources", uuid: U.rr, version: VER }], metadata: meta });
 
 // ───────── Entidades ─────────
 const other = (v, op) => ({ test: "is_family", subject: "other", operator: op, value: v });
@@ -36,7 +36,7 @@ function server(id, m) {
   const rg = Object.fromEntries(RANKS.map((r, i) => { const hp = Math.round(m.hp * r.hp); return [`umbral:rango_${i}`, { "minecraft:health": { value: hp, max: hp }, "minecraft:scale": { value: +(1 + i * 0.04).toFixed(2) } }]; }));
   const modes = { agresivo: { ...enemyTarget, ...follow(fly) }, defensivo: follow(fly), quieto: enemyTarget };
   const swap = (pre, all, k) => ({ remove: { component_groups: all.filter((x) => x !== k).map((x) => pre + x) }, add: { component_groups: [pre + k] } }), ri = RANKS.map((_, i) => String(i)), mk = Object.keys(modes);
-  J(`BP/entities/${id}.json`, { format_version: "1.21.90", "minecraft:entity": { description: { identifier: `umbral:s_${id}`, is_spawnable: false, is_summonable: true, properties: { "umbral:pose": { type: "int", range: [0, 3], default: 1, client_sync: true } } },
+  J(`BP/entities/${id}.json`, { format_version: "1.21.90", "minecraft:entity": { description: { identifier: `umbral:s_${id}`, is_spawnable: false, is_summonable: true, properties: { "umbral:pose": { type: "int", range: [0, 3], default: 1, client_sync: true }, "umbral:aura": { type: "int", range: [0, 2], default: 2, client_sync: true } } },
     component_groups: { ...rg, ...Object.fromEntries(mk.map((k) => [`umbral:modo_${k}`, modes[k]])) },
     components: {
       "minecraft:type_family": { family: ["umbral_sombra", "mob"] }, "minecraft:collision_box": { width: Math.min(m.w, 1.4), height: Math.min(m.h, 2.9) }, "minecraft:health": { value: m.hp, max: m.hp },
@@ -63,16 +63,28 @@ function client(id) {
   const F = FORMAS[id], ancho = 8;
   const bones = F.bones.map((b) => ({ name: b.name, ...(b.parent ? { parent: b.parent } : {}), pivot: R2(b.pivot), ...(b.rot.some(Boolean) ? { rotation: R2(b.rot) } : {}), cubes: b.cubes.map((c) => ({ origin: R2(c.origin), size: R2(c.size), ...(c.inflate ? { inflate: c.inflate } : {}), ...(c.rotation ? { pivot: R2(c.pivot), rotation: R2(c.rotation) } : {}), uv: c.uv })) }));
   J(`RP/models/entity/${id}.geo.json`, { format_version: "1.12.0", "minecraft:geometry": [{ description: { identifier: `geometry.umbral.${id}`, texture_width: F.tw, texture_height: F.th, visible_bounds_width: ancho, visible_bounds_height: 7, visible_bounds_offset: [0, 1.5, 0] }, bones }] });
+  // Velo: el interior translúcido, con humo que sube (material de viento del juego). Se ve por los huecos de la textura.
+  let sem = 7; const az = () => (sem = (sem * 16807) % 2147483647) % 32, velo = F.bones.map((b, i) => ({ name: b.name, ...(b.parent ? { parent: b.parent } : {}), pivot: R2(b.pivot), ...(b.rot.some(Boolean) ? { rotation: R2(b.rot) } : {}), cubes: b.cubes.filter((c) => [...c.size].sort((x, y) => y - x)[1] >= 1 && Math.min(...c.size) > 0.2 && !c.luz).map((c) => { const [w, h, d] = c.size, u = (a, z) => ({ uv: [az(), az()], uv_size: [Math.max(1, a), Math.max(1, z)] }); return { origin: R2(c.origin), size: R2(c.size), inflate: +((c.inflate || 0) - 0.06).toFixed(3), ...(c.rotation ? { pivot: R2(c.pivot), rotation: R2(c.rotation) } : {}), uv: { north: u(w, h), south: u(w, h), east: u(d, h), west: u(d, h), up: u(w, d), down: u(w, d) } }; }) }));
+  J(`RP/models/entity/${id}.velo.geo.json`, JSON.stringify({ format_version: "1.12.0", "minecraft:geometry": [{ description: { identifier: `geometry.umbral.${id}_velo`, texture_width: 32, texture_height: 32, visible_bounds_width: ancho, visible_bounds_height: 7, visible_bounds_offset: [0, 1.5, 0] }, bones: velo }] }));
+  // Caja de la que salen las partículas, en bloques.
+  const sc = SO.ESCALA[id] ?? 1, lim = [0, 1, 2].map((k) => { const v = F.bones.flatMap((b) => b.cubes.filter((c) => !/wing|spin|pua|tail|tentac/.test(b.name)).flatMap((c) => { const g = c.rotation && Math.abs(c.rotation[0]) > 45 && k; if (!g) return [c.origin[k], c.origin[k] + c.size[k]]; const o = k === 1 ? 2 : 1, p = c.pivot; return [p[k] + (c.origin[o] - p[o]), p[k] + (c.origin[o] + c.size[o] - p[o])]; })); return [Math.min(...v), Math.max(...v)].map((x) => x / 16 * sc); });
+  const [bx, by, bz] = lim.map(([a, z]) => +Math.min(1.6, (z - a) / 2).toFixed(2)), cy = +((lim[1][0] + lim[1][1]) / 2).toFixed(2), vol = +Math.min(2, Math.max(0.45, Math.sqrt(bx * by) * 1.7)).toFixed(2), pie = +Math.max(0.05, lim[1][0]).toFixed(2);
+  const pre = (k) => `variable.bx = ${bx}; variable.by = ${by}; variable.bz = ${bz}; variable.cy = ${cy}; variable.pie = ${pie}; variable.vol = ${+(vol * k).toFixed(2)};`;
+  const estado = (k, l) => ({ particle_effects: l.map((effect) => ({ effect, pre_effect_script: pre(k) })) }), aura = (n) => `query.property('umbral:aura') == ${n}`;
+  J(`RP/animation_controllers/aura/${id}.json`, { format_version: "1.10.0", animation_controllers: { [`controller.animation.umbral.aura.${id}`]: { initial_state: "apagada", states: {
+    apagada: { transitions: [{ completa: aura(2) }, { ligera: aura(1) }] }, ligera: { ...estado(0.45, ["humo", "jirones"]), transitions: [{ completa: aura(2) }, { apagada: aura(0) }] }, completa: { ...estado(1, ["humo", "lenguas", "jirones", "niebla"]), transitions: [{ ligera: aura(1) }, { apagada: aura(0) }] } } } } });
   copiar(`tex/${id}.png`, `RP/textures/entity/umbral/${id}.png`); copiar(`retratos/${id}.png`, `RP/textures/umbral/retratos/${id}.png`);
   const a = (n) => `animation.umbral.${n}.${id}`;
-  J(`RP/entity/${id}.entity.json`, { format_version: "1.10.0", "minecraft:client_entity": { description: { identifier: `umbral:s_${id}`, materials: { default: "entity_emissive_alpha" }, textures: { default: `textures/entity/umbral/${id}` }, geometry: { default: `geometry.umbral.${id}` },
-    animations: { base: a("base"), ataque: a("ataque"), surgir: a("surgir"), hundir: a("hundir"), reverencia: a("reverencia"), pose: "controller.animation.umbral.pose" },
-    scripts: { scale: String(SO.ESCALA[id] ?? 1), animate: ["base", { ataque: "variable.attack_time > 0.0" }, "pose"] }, render_controllers: ["controller.render.umbral"] } } });
+  J(`RP/entity/${id}.entity.json`, { format_version: "1.10.0", "minecraft:client_entity": { description: { identifier: `umbral:s_${id}`, materials: { default: "entity_emissive_alpha", velo: "breeze_wind" }, textures: { default: `textures/entity/umbral/${id}`, velo: "textures/entity/umbral/velo" }, geometry: { default: `geometry.umbral.${id}`, velo: `geometry.umbral.${id}_velo` },
+    particle_effects: { humo: "umbral:aura_humo", lenguas: "umbral:aura_lenguas", jirones: "umbral:aura_jirones", niebla: "umbral:aura_niebla" },
+    animations: { base: a("base"), ataque: a("ataque"), surgir: a("surgir"), hundir: a("hundir"), reverencia: a("reverencia"), pose: "controller.animation.umbral.pose", aura: `controller.animation.umbral.aura.${id}` },
+    scripts: { scale: String(SO.ESCALA[id] ?? 1), animate: ["base", { ataque: "variable.attack_time > 0.0" }, "pose", "aura"] }, render_controllers: ["controller.render.umbral", "controller.render.umbral_velo"] } } });
 }
 for (const [id, m] of Object.entries(MOBS)) { if (!FORMAS[id]) throw new Error("falta forma " + id); server(id, m); client(id); }
 
 J("RP/animations/umbral.animation.json", JSON.stringify({ format_version: "1.8.0", animations: ANIM }));
-J("RP/render_controllers/umbral.render.json", { format_version: "1.8.0", render_controllers: { "controller.render.umbral": { geometry: "Geometry.default", materials: [{ "*": "Material.default" }], textures: ["Texture.default"] } } });
+J("RP/render_controllers/umbral.render.json", { format_version: "1.8.0", render_controllers: { "controller.render.umbral": { geometry: "Geometry.default", materials: [{ "*": "Material.default" }], textures: ["Texture.default"] }, "controller.render.umbral_velo": { geometry: "Geometry.velo", materials: [{ "*": "Material.velo" }], textures: ["Texture.velo"], uv_anim: { offset: ["math.sin(query.life_time * 40.0) * 0.05", "math.mod(query.life_time * 0.22, 1.0)"], scale: [1.0, 1.0] } } } });
+copiar("velo.png", "RP/textures/entity/umbral/velo.png"); copiar("sombra_part.png", "RP/textures/umbral/sombra.png");
 
 // ───────── Partículas ─────────
 const part = (id, comps, mat = "particles_blend") => J(`RP/particles/${id}.json`, { format_version: "1.10.0", particle_effect: { description: { identifier: `umbral:${id}`, basic_render_parameters: { material: mat, texture: "textures/umbral/particulas" } }, components: comps } });
@@ -113,6 +125,20 @@ png("RP/textures/umbral/particulas.png", 32, 16, (x, y) => { const dx = (x % 16)
       "minecraft:particle_appearance_billboard": { size: [t, t], facing_camera_mode: "lookat_xyz", uv: { texture_width: 64, texture_height: 16, uv: [p.tile * 16, 0], uv_size: [16, 16] } },
       "minecraft:particle_appearance_tinting": { color: { interpolant: edad, gradient: Object.fromEntries(p.grad.map(([k, c, a]) => [k.toFixed(2), `#${a2(a)}${c}`.toUpperCase()])) } } } } });
   }
+}
+
+// ───────── Aura: partículas pegadas a cada sombra ─────────
+{
+  // El emisor sigue a la sombra, pero cada partícula se queda donde nació: al caminar deja estela.
+  const E = "variable.particle_age / variable.particle_lifetime", az = (a, b) => `math.random(${a}, ${b})`, capas = {
+    aura_humo: { rate: 17, off: "variable.cy", box: ["variable.bx", "variable.by * 0.95", "variable.bz"], dir: ["math.random(-0.4, 0.4)", 1, "math.random(-0.4, 0.4)"], v: az(0.1, 0.45), vida: az(0.8, 1.6), tam: [`0.17 + 0.17 * ${E}`], sube: 0.35, roce: 0.8, u: "64", gira: "math.random(0, 360)", col: ["#00FFFFFF", "#BEFFFFFF", "#78FFFFFF", "#00FFFFFF"] },
+    aura_lenguas: { rate: 9, off: "variable.cy + variable.by * 0.25", box: ["variable.bx * 1.05", "variable.by * 0.8", "variable.bz * 1.05"], dir: [0, 1, 0], v: az(0.35, 0.8), vida: az(0.5, 1), tam: [`0.16 * (1.15 - ${E})`, `0.3 * (1.15 - ${E})`], sube: 0.6, roce: 0.6, u: "32", gira: "math.random(-12, 12)", col: ["#00FFFFFF", "#DCFFFFFF", "#A0FFFFFF", "#00FFFFFF"] },
+    aura_jirones: { rate: 9, off: "variable.cy", box: ["variable.bx * 1.05", "variable.by", "variable.bz * 1.05"], dir: ["math.random(-0.7, 0.7)", 1, "math.random(-0.7, 0.7)"], v: az(0.3, 0.9), vida: az(0.6, 1.3), tam: [`(0.03 + variable.particle_random_2 * 0.035) * (1.0 - ${E})`], sube: 0.5, roce: 1, u: "0", gira: "0", col: ["#FFFFFFFF", "#FFFFFFFF", "#F0FFFFFF", "#C8FFFFFF"] },
+    aura_niebla: { rate: 4, off: "variable.pie", box: ["variable.bx * 1.2", "0.03", "variable.bz * 1.2"], dir: ["math.random(-1, 1)", 0.06, "math.random(-1, 1)"], v: az(0.15, 0.45), vida: az(1, 1.9), tam: [`0.2 + 0.26 * ${E}`], sube: 0, roce: 1.2, u: "96", gira: "math.random(0, 360)", col: ["#00FFFFFF", "#8CFFFFFF", "#64FFFFFF", "#00FFFFFF"] } };
+  for (const [id, p] of Object.entries(capas)) J(`RP/particles/${id}.json`, { format_version: "1.10.0", particle_effect: { description: { identifier: `umbral:${id}`, basic_render_parameters: { material: "particles_blend", texture: "textures/umbral/sombra" } }, components: {
+    "minecraft:emitter_lifetime_looping": { active_time: 1 }, "minecraft:emitter_rate_steady": { spawn_rate: `${p.rate} * variable.vol`, max_particles: 40 }, "minecraft:emitter_shape_box": { offset: [0, p.off, 0], half_dimensions: p.box, direction: p.dir }, "minecraft:particle_initial_speed": p.v, "minecraft:particle_lifetime_expression": { max_lifetime: p.vida }, "minecraft:particle_initial_spin": { rotation: p.gira },
+    "minecraft:particle_motion_dynamic": { linear_acceleration: [0, p.sube, 0], linear_drag_coefficient: p.roce }, "minecraft:particle_appearance_billboard": { size: [p.tam[0], p.tam[1] ?? p.tam[0]], facing_camera_mode: "lookat_xyz", uv: { texture_width: 128, texture_height: 32, uv: [p.u, 0], uv_size: [32, 32] } },
+    "minecraft:particle_appearance_tinting": { color: { interpolant: E, gradient: Object.fromEntries(p.col.map((c, i) => [["0.00", "0.20", "0.65", "1.00"][i], c])) } } } } });
 }
 
 // ───────── Charco de sombra ─────────
@@ -208,7 +234,7 @@ scoreboard players set @a[tag=!umbral_ok,scores={umbral_t=300..}] umbral_t 0
 
 // ───────── Empaquetado ─────────
 fs.mkdirSync(path.join(ROOT, "dist"), { recursive: true }); for (const f of fs.readdirSync(path.join(ROOT, "dist"))) if (f.endsWith(".mcaddon")) fs.rmSync(path.join(ROOT, "dist", f));
-const out = path.join(ROOT, "dist/MonarcaUmbral_v0.6.mcaddon"), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "umbral-"));
+const out = path.join(ROOT, "dist/MonarcaUmbral_v0.7.mcaddon"), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "umbral-"));
 for (const [d, n] of [["BP", "MonarcaUmbral_BP"], ["RP", "MonarcaUmbral_RP"]]) fs.cpSync(path.join(ROOT, d), path.join(tmp, n), { recursive: true });
 execFileSync("zip", ["-q", "-r", "-X", "-D", out, "."], { cwd: tmp }); fs.rmSync(tmp, { recursive: true });
 console.log(Object.keys(MOBS).length, "sombras ·", (fs.statSync(out).size / 1024).toFixed(0), "KB");

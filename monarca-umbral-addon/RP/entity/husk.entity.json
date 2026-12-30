@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_husk",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/husk"
+    "default": "textures/entity/umbral/husk",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.husk"
+    "default": "geometry.umbral.husk",
+    "velo": "geometry.umbral.husk_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.husk",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.husk",
     "hundir": "animation.umbral.hundir.husk",
     "reverencia": "animation.umbral.reverencia.husk",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.husk"
    },
    "scripts": {
     "scale": "1.06",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

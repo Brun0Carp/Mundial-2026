@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_turtle",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/turtle"
+    "default": "textures/entity/umbral/turtle",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.turtle"
+    "default": "geometry.umbral.turtle",
+    "velo": "geometry.umbral.turtle_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.turtle",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.turtle",
     "hundir": "animation.umbral.hundir.turtle",
     "reverencia": "animation.umbral.reverencia.turtle",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.turtle"
    },
    "scripts": {
     "scale": "1.2",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

@@ -11,6 +11,27 @@
    "textures": [
     "Texture.default"
    ]
+  },
+  "controller.render.umbral_velo": {
+   "geometry": "Geometry.velo",
+   "materials": [
+    {
+     "*": "Material.velo"
+    }
+   ],
+   "textures": [
+    "Texture.velo"
+   ],
+   "uv_anim": {
+    "offset": [
+     "math.sin(query.life_time * 40.0) * 0.05",
+     "math.mod(query.life_time * 0.22, 1.0)"
+    ],
+    "scale": [
+     1,
+     1
+    ]
+   }
   }
  }
 }

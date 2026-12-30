@@ -1,0 +1,68 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.umbral.aura.sniffer": {
+   "initial_state": "apagada",
+   "states": {
+    "apagada": {
+     "transitions": [
+      {
+       "completa": "query.property('umbral:aura') == 2"
+      },
+      {
+       "ligera": "query.property('umbral:aura') == 1"
+      }
+     ]
+    },
+    "ligera": {
+     "particle_effects": [
+      {
+       "effect": "humo",
+       "pre_effect_script": "variable.bx = 0.78; variable.by = 1.03; variable.bz = 1.6; variable.cy = 1.03; variable.pie = 0.05; variable.vol = 0.68;"
+      },
+      {
+       "effect": "jirones",
+       "pre_effect_script": "variable.bx = 0.78; variable.by = 1.03; variable.bz = 1.6; variable.cy = 1.03; variable.pie = 0.05; variable.vol = 0.68;"
+      }
+     ],
+     "transitions": [
+      {
+       "completa": "query.property('umbral:aura') == 2"
+      },
+      {
+       "apagada": "query.property('umbral:aura') == 0"
+      }
+     ]
+    },
+    "completa": {
+     "particle_effects": [
+      {
+       "effect": "humo",
+       "pre_effect_script": "variable.bx = 0.78; variable.by = 1.03; variable.bz = 1.6; variable.cy = 1.03; variable.pie = 0.05; variable.vol = 1.52;"
+      },
+      {
+       "effect": "lenguas",
+       "pre_effect_script": "variable.bx = 0.78; variable.by = 1.03; variable.bz = 1.6; variable.cy = 1.03; variable.pie = 0.05; variable.vol = 1.52;"
+      },
+      {
+       "effect": "jirones",
+       "pre_effect_script": "variable.bx = 0.78; variable.by = 1.03; variable.bz = 1.6; variable.cy = 1.03; variable.pie = 0.05; variable.vol = 1.52;"
+      },
+      {
+       "effect": "niebla",
+       "pre_effect_script": "variable.bx = 0.78; variable.by = 1.03; variable.bz = 1.6; variable.cy = 1.03; variable.pie = 0.05; variable.vol = 1.52;"
+      }
+     ],
+     "transitions": [
+      {
+       "ligera": "query.property('umbral:aura') == 1"
+      },
+      {
+       "apagada": "query.property('umbral:aura') == 0"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

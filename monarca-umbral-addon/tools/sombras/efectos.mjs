@@ -1,5 +1,6 @@
 // Partículas y tamaños de las sombras. El formato de las partículas es el de visor/ataques.js.
 export const PART = {
+  sombra_disperso: { n: 16, radio: 0.45, v: [0.8, 2.6], vida: [0.4, 1], tam: 0.2, crece: 0.18, g: 0.6, roce: 3, tile: 2, grad: [[0, "05070c", 0.9], [0.5, "05070c", 0.6], [1, "101a28", 0]] },
   sombra_humo: { n: 3, radio: 0.45, v: [0.15, 0.6], vida: [0.9, 1.8], tam: 0.16, crece: 0.3, g: 0.45, roce: 1.4, tile: 2, grad: [[0, "05070c", 0], [0.2, "05070c", 0.75], [0.7, "0a1018", 0.4], [1, "101a28", 0]] },
   sombra_motas: { n: 2, radio: 0.7, v: [0.1, 0.4], vida: [0.8, 1.7], tam: 0.06, g: 0.9, roce: 1, tile: 0, suma: true, grad: [[0, "ffffff", 0], [0.15, "cfeaff", 1], [0.7, "5ab0ff", 0.8], [1, "1f5fae", 0]] },
   sombra_brote: { n: 26, radio: 0.35, v: [3, 7], vida: [0.35, 0.9], tam: 0.17, g: -9, roce: 1.5, rebote: 0.2, tile: 0, grad: [[0, "0a1420", 1], [0.6, "05070c", 0.9], [1, "05070c", 0]] },

@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_zoglin",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/zoglin"
+    "default": "textures/entity/umbral/zoglin",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.zoglin"
+    "default": "geometry.umbral.zoglin",
+    "velo": "geometry.umbral.zoglin_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.zoglin",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.zoglin",
     "hundir": "animation.umbral.hundir.zoglin",
     "reverencia": "animation.umbral.reverencia.zoglin",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.zoglin"
    },
    "scripts": {
     "scale": "1",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

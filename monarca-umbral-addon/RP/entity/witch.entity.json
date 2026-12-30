@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_witch",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/witch"
+    "default": "textures/entity/umbral/witch",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.witch"
+    "default": "geometry.umbral.witch",
+    "velo": "geometry.umbral.witch_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.witch",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.witch",
     "hundir": "animation.umbral.hundir.witch",
     "reverencia": "animation.umbral.reverencia.witch",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.witch"
    },
    "scripts": {
     "scale": "0.9375",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

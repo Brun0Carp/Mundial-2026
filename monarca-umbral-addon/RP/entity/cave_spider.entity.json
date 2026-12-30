@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_cave_spider",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/cave_spider"
+    "default": "textures/entity/umbral/cave_spider",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.cave_spider"
+    "default": "geometry.umbral.cave_spider",
+    "velo": "geometry.umbral.cave_spider_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.cave_spider",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.cave_spider",
     "hundir": "animation.umbral.hundir.cave_spider",
     "reverencia": "animation.umbral.reverencia.cave_spider",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.cave_spider"
    },
    "scripts": {
     "scale": "0.7",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

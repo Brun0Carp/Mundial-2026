@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_zombie_pigman",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/zombie_pigman"
+    "default": "textures/entity/umbral/zombie_pigman",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.zombie_pigman"
+    "default": "geometry.umbral.zombie_pigman",
+    "velo": "geometry.umbral.zombie_pigman_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.zombie_pigman",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.zombie_pigman",
     "hundir": "animation.umbral.hundir.zombie_pigman",
     "reverencia": "animation.umbral.reverencia.zombie_pigman",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.zombie_pigman"
    },
    "scripts": {
     "scale": "1",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_glow_squid",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/glow_squid"
+    "default": "textures/entity/umbral/glow_squid",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.glow_squid"
+    "default": "geometry.umbral.glow_squid",
+    "velo": "geometry.umbral.glow_squid_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.glow_squid",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.glow_squid",
     "hundir": "animation.umbral.hundir.glow_squid",
     "reverencia": "animation.umbral.reverencia.glow_squid",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.glow_squid"
    },
    "scripts": {
     "scale": "1.3",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_polar_bear",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/polar_bear"
+    "default": "textures/entity/umbral/polar_bear",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.polar_bear"
+    "default": "geometry.umbral.polar_bear",
+    "velo": "geometry.umbral.polar_bear_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.polar_bear",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.polar_bear",
     "hundir": "animation.umbral.hundir.polar_bear",
     "reverencia": "animation.umbral.reverencia.polar_bear",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.polar_bear"
    },
    "scripts": {
     "scale": "1.2",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_ocelot",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/ocelot"
+    "default": "textures/entity/umbral/ocelot",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.ocelot"
+    "default": "geometry.umbral.ocelot",
+    "velo": "geometry.umbral.ocelot_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.ocelot",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.ocelot",
     "hundir": "animation.umbral.hundir.ocelot",
     "reverencia": "animation.umbral.reverencia.ocelot",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.ocelot"
    },
    "scripts": {
     "scale": "1",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

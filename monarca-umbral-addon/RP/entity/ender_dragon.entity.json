@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_ender_dragon",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/ender_dragon"
+    "default": "textures/entity/umbral/ender_dragon",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.ender_dragon"
+    "default": "geometry.umbral.ender_dragon",
+    "velo": "geometry.umbral.ender_dragon_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.ender_dragon",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.ender_dragon",
     "hundir": "animation.umbral.hundir.ender_dragon",
     "reverencia": "animation.umbral.reverencia.ender_dragon",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.ender_dragon"
    },
    "scripts": {
     "scale": "1.4",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

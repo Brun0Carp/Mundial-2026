@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_elder_guardian",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/elder_guardian"
+    "default": "textures/entity/umbral/elder_guardian",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.elder_guardian"
+    "default": "geometry.umbral.elder_guardian",
+    "velo": "geometry.umbral.elder_guardian_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.elder_guardian",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.elder_guardian",
     "hundir": "animation.umbral.hundir.elder_guardian",
     "reverencia": "animation.umbral.reverencia.elder_guardian",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.elder_guardian"
    },
    "scripts": {
     "scale": "1.8",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

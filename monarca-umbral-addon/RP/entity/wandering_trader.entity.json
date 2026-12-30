@@ -4,13 +4,22 @@
   "description": {
    "identifier": "umbral:s_wandering_trader",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "velo": "breeze_wind"
    },
    "textures": {
-    "default": "textures/entity/umbral/wandering_trader"
+    "default": "textures/entity/umbral/wandering_trader",
+    "velo": "textures/entity/umbral/velo"
    },
    "geometry": {
-    "default": "geometry.umbral.wandering_trader"
+    "default": "geometry.umbral.wandering_trader",
+    "velo": "geometry.umbral.wandering_trader_velo"
+   },
+   "particle_effects": {
+    "humo": "umbral:aura_humo",
+    "lenguas": "umbral:aura_lenguas",
+    "jirones": "umbral:aura_jirones",
+    "niebla": "umbral:aura_niebla"
    },
    "animations": {
     "base": "animation.umbral.base.wandering_trader",
@@ -18,7 +27,8 @@
     "surgir": "animation.umbral.surgir.wandering_trader",
     "hundir": "animation.umbral.hundir.wandering_trader",
     "reverencia": "animation.umbral.reverencia.wandering_trader",
-    "pose": "controller.animation.umbral.pose"
+    "pose": "controller.animation.umbral.pose",
+    "aura": "controller.animation.umbral.aura.wandering_trader"
    },
    "scripts": {
     "scale": "0.9375",
@@ -27,11 +37,13 @@
      {
       "ataque": "variable.attack_time > 0.0"
      },
-     "pose"
+     "pose",
+     "aura"
     ]
    },
    "render_controllers": [
-    "controller.render.umbral"
+    "controller.render.umbral",
+    "controller.render.umbral_velo"
    ]
   }
  }

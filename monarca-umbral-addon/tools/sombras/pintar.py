@@ -44,6 +44,18 @@ def cara(im,r,E,sem,tipo):
         if not chico: col[q]=lerp(col[q],c('3d6f9f'),.55*t);al[q]=170
         if not med: q=d==2; col[q]=lerp(col[q],c('2c4f74'),.35)
     im[Y:Y2,X:X2,:3]=col; im[Y:Y2,X:X2,3]=al
+DESHACE=re.compile(r'leg|foot|haunch|^(right|left)_?arm|^arm[01]|sleeve|tail|tentac|wing|fin$|spin|pua|tornado|rods|ribcage|tendril|gills|bristle|bodypart3|spike')
+RUIDO=fbm(21,20,4); RUIDO=(RUIDO-RUIDO.min())/(RUIDO.max()-RUIDO.min()); RUIDO=np.argsort(np.argsort(RUIDO.ravel())).reshape(N,N)/(N*N) # repartido: umbral = proporción de huecos
+def deshacer(im,r,E,sem,f0,f1,lado,marco):
+    """Abre huecos por los que se ve el humo interior. f0/f1: proporción de huecos arriba y abajo. marco: conserva el contorno."""
+    x,y,w,h=r;X,Y,X2,Y2=[int(round(v*E)) for v in(x,y,x+w,y+h)]
+    if X2-X<2 or Y2-Y<2: return
+    r2=random.Random(sem+5);ox,oy=r2.randrange(N),r2.randrange(N);k=4/E*2
+    ya,xa=np.arange(Y2-Y),np.arange(X2-X); n=RUIDO[((ya//2*2*k+oy).astype(int)%N)[:,None],((xa//2*2*k+ox).astype(int)%N)[None,:]]
+    v=np.linspace(0,1,Y2-Y)[:,None] if lado else .5; s0=np.broadcast_to(f0+(f1-f0)*v**1.4,n.shape).copy(); t=im[Y:Y2,X:X2]
+    d=np.minimum(np.minimum(ya[:,None],ya[::-1][:,None]),np.minimum(xa[None,:],xa[::-1][None,:])); borde=d<(2 if min(w,h)>3 else 1)
+    s0[borde]=np.maximum(0,(s0[borde]-marco)*1.5)
+    q=(n<s0+.03)&~borde; t[q,:3]=[26,54,84]; t[n<s0]=0
 def ojos(im,r,E,o):
     x,y,w,h=r; ex,ey,ew,eh=o
     X,Y,X2,Y2=[int(round(v*E)) for v in (x,y,x+w,y+h)]
@@ -54,11 +66,20 @@ def ojos(im,r,E,o):
         q=d<=1e-6; borde=(np.abs(gx-cx)>ew/2-.26)|(np.abs(gy-(ey+eh/2))>eh/2-.26); t[q&borde,:3]=c('9fdcff');t[q&~borde,:3]=c('ffffff');t[q,3]=8
 def rects2(cu,b): return {k:v for k,v in rects(cu,b).items()}
 def pintar(i,m):
-    E=max(1,min(4,512//max(m['tw'],m['th']))); im=np.zeros((m['th']*E,m['tw']*E,4))
+    E=max(1,min(4,512//max(m['tw'],m['th']))); im=np.zeros((m['th']*E,m['tw']*E,4)); ys=[v for b in m['bones'] for cu in b['cubes'] for v in(cu['origin'][1],cu['origin'][1]+cu['size'][1])]; LO,HI=min(ys),max(ys)
     for b in m['bones']:
         for cu in b['cubes']:
             t='luz' if (SOLIDO.get(i) and re.search(SOLIDO[i],b['name'].lower())) or cu.get('luz') else 's'
-            for f,r in rects(cu,b).items(): cara(im,r,E,zlib.crc32(f"{i}{b['name']}{f}{r}".encode()),t)
+            y0,y1=cu['origin'][1],cu['origin'][1]+cu['size'][1]; recto=not cu.get('rotation'); mi=DESHACE.search(b['name'].lower())
+            alt=lambda q:float(np.clip(1-(q-LO)/((HI-LO)*.34),0,1)) if recto else 0 # cerca del suelo
+            for f,r in rects(cu,b).items():
+                sem=zlib.crc32(f"{i}{b['name']}{f}{r}".encode()); cara(im,r,E,sem,t)
+                if t=='luz' or min(cu['size'])<=1.2 and not mi: continue
+                a0,a1=alt(y1),alt(y0); base=.4
+                if mi: a0,a1=max(a0,.45),1
+                g=lambda q:base+(.93-base)*q
+                if f in('up','down'): e=g(a0 if f=='up' else a1); deshacer(im,r,E,sem,e,e,0,.55)
+                else: deshacer(im,r,E,sem,g(a0),g(a1),1,.55)
     o=OJOS.get(i,(1,4,2,1)); alt=CAB_ALT.get(i)
     for b in m['bones']:
         nn=b['name'].lower()

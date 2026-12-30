@@ -6,13 +6,14 @@ import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import { MOBS, RANKS, rankOf } from "./mobs.js";
 import { getP, save, STATS, GRADES, gradeOf, className, xpNeed, maxMana, maxActive, maxStore, applyStats, quests, setLevel } from "./player.js";
 import { SKILLS, usable } from "./skills.js";
-import { activeOf, isOut, need, power, meleeDamage, recallAll, recallRec, refreshAll, release, setMode, shadowName, shadowXp, summon, summonBest } from "./shadows.js";
+import { activeOf, isOut, need, power, meleeDamage, recallAll, recallRec, refreshAll, auraAll, release, setMode, shadowName, shadowXp, summon, summonBest } from "./shadows.js";
 import { startTrial, inTrial, awaken } from "./trial.js";
 import { attempt, heal, hpOf, ok, sound } from "./util.js";
 import { g, I, bar, portrait } from "./ui.js";
 
 export const FLAG = "§u§m§b§r", TAB = "§1§2§r", ACTIVE = "§1§3§r", CARD = "§1§4§r", SOLO = "§1§5§r";
 const MODES = { agresivo: ["Agresivo", "Atacan a todo monstruo cercano", "modoA"], defensivo: ["Defensivo", "Solo te protegen", "modoD"], quieto: ["Guardia", "Vigilan su posición", "per"] };
+const AURAS = ["Completa", "Ligera", "Sin aura"];
 const PLATES = ["Completa", "Compacta", "Oculta"];
 const TABS = [["estado", "Estado", status], ["sombra", "Ejército", army], ["poder", "Artes", skills], ["mision", "Misiones", daily], ["tienda", "Tienda", shop], ["libro", "Bestiario", codex], ["ajustes", "Ajustes", options]];
 const guard = (pr) => pr.catch((e) => console.warn(`[Umbral] menú: ${e}\n${e?.stack}`));
@@ -178,6 +179,7 @@ async function options(pl) {
   const p = getP(pl), o = p.opt, sw = (k, n, d, ic, f = () => {}) => [`§f${n}: ${o[k] ? "§aSí" : "§cNo"}\n§7${d}`, () => { o[k] = !o[k]; f(); save(pl); return options(pl); }, I(ic)];
   await page(pl, 6, "AJUSTES", [
     [`§fPlacas de sombras: §d${PLATES[o.plate]}\n§7Información sobre sus cabezas`, () => { o.plate = (o.plate + 1) % 3; save(pl); refreshAll(pl); return options(pl); }, I("sombra")],
+    [`§fAura de sombra: §d${AURAS[o.aura]}\n§7Bájala si el juego va lento`, () => { o.aura = (o.aura + 1) % 3; save(pl); auraAll(pl); return options(pl); }, I("poder")],
     sw("hud", "Barra de estado", "Nivel, vida y maná en pantalla", "vida"), sw("speed", "Velocidad por Agilidad", "Efecto de rapidez permanente", "agi", () => { if (!o.speed) attempt(() => pl.removeEffect("speed")); }),
     sw("penal", "Penalización diaria", "Castigo si no entrenas", "peligro"), sw("classic", "Interfaz clásica", "Menú con el aspecto normal del juego", "ajustes")]);
 }

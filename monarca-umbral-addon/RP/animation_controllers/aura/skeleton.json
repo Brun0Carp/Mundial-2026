@@ -1,0 +1,68 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.umbral.aura.skeleton": {
+   "initial_state": "apagada",
+   "states": {
+    "apagada": {
+     "transitions": [
+      {
+       "completa": "query.property('umbral:aura') == 2"
+      },
+      {
+       "ligera": "query.property('umbral:aura') == 1"
+      }
+     ]
+    },
+    "ligera": {
+     "particle_effects": [
+      {
+       "effect": "humo",
+       "pre_effect_script": "variable.bx = 0.38; variable.by = 1; variable.bz = 0.25; variable.cy = 1; variable.pie = 0.05; variable.vol = 0.47;"
+      },
+      {
+       "effect": "jirones",
+       "pre_effect_script": "variable.bx = 0.38; variable.by = 1; variable.bz = 0.25; variable.cy = 1; variable.pie = 0.05; variable.vol = 0.47;"
+      }
+     ],
+     "transitions": [
+      {
+       "completa": "query.property('umbral:aura') == 2"
+      },
+      {
+       "apagada": "query.property('umbral:aura') == 0"
+      }
+     ]
+    },
+    "completa": {
+     "particle_effects": [
+      {
+       "effect": "humo",
+       "pre_effect_script": "variable.bx = 0.38; variable.by = 1; variable.bz = 0.25; variable.cy = 1; variable.pie = 0.05; variable.vol = 1.05;"
+      },
+      {
+       "effect": "lenguas",
+       "pre_effect_script": "variable.bx = 0.38; variable.by = 1; variable.bz = 0.25; variable.cy = 1; variable.pie = 0.05; variable.vol = 1.05;"
+      },
+      {
+       "effect": "jirones",
+       "pre_effect_script": "variable.bx = 0.38; variable.by = 1; variable.bz = 0.25; variable.cy = 1; variable.pie = 0.05; variable.vol = 1.05;"
+      },
+      {
+       "effect": "niebla",
+       "pre_effect_script": "variable.bx = 0.38; variable.by = 1; variable.bz = 0.25; variable.cy = 1; variable.pie = 0.05; variable.vol = 1.05;"
+      }
+     ],
+     "transitions": [
+      {
+       "ligera": "query.property('umbral:aura') == 1"
+      },
+      {
+       "apagada": "query.property('umbral:aura') == 0"
+      }
+     ]
+    }
+   }
+  }
+ }
+}
