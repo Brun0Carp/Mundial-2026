@@ -152,7 +152,7 @@ Suben de nivel luchando. También puedes hacer que una absorba a otra. Si caen, 
 
 ## Desarrollo
 
-`BP/scripts/mobs.js` contiene el catálogo (vida, daño, habilidad) y `tools/models.mjs` los modelos. Tras editar, ejecuta `node tools/build.mjs` para regenerar los paquetes y el `.mcaddon`. `python3 tools/preview.py salida.png` dibuja los modelos sin abrir el juego.
+`BP/scripts/mobs.js` contiene el catálogo (vida, daño, habilidad) y `arte/` las formas, texturas y animaciones de las sombras. Tras editar, ejecuta `node tools/build.mjs` para regenerar los paquetes y el `.mcaddon`.
 
 ## Novedades de la v0.4
 
