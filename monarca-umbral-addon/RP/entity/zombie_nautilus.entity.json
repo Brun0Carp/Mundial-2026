@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.zombie_nautilus",
     "surgir": "animation.umbral.surgir.zombie_nautilus",
     "hundir": "animation.umbral.hundir.zombie_nautilus",
+    "surgir_jefe": "animation.umbral.surgir.zombie_nautilus",
     "reverencia": "animation.umbral.reverencia.zombie_nautilus",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.zombie_nautilus",

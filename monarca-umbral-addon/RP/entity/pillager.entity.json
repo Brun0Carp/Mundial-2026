@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.pillager",
     "surgir": "animation.umbral.surgir.pillager",
     "hundir": "animation.umbral.hundir.pillager",
+    "surgir_jefe": "animation.umbral.surgir.pillager",
     "reverencia": "animation.umbral.reverencia.pillager",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.pillager",

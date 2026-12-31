@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.trader_llama",
     "surgir": "animation.umbral.surgir.trader_llama",
     "hundir": "animation.umbral.hundir.trader_llama",
+    "surgir_jefe": "animation.umbral.surgir.trader_llama",
     "reverencia": "animation.umbral.reverencia.trader_llama",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.trader_llama",

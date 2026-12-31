@@ -38,13 +38,16 @@
     "luz": "umbral:aura_luz",
     "haces": "umbral:aura_haces",
     "suelo": "umbral:aura_suelo",
-    "ojo": "umbral:aura_ojo"
+    "ojo": "umbral:aura_ojo",
+    "nucleo": "umbral:aura_nucleo"
    },
    "animations": {
     "base": "animation.umbral.base.ender_dragon",
     "ataque": "animation.umbral.ataque.ender_dragon",
     "surgir": "animation.umbral.surgir.ender_dragon",
     "hundir": "animation.umbral.hundir.ender_dragon",
+    "surgir_jefe": "animation.umbral.surgir_jefe.ender_dragon",
+    "soberano": "animation.umbral.soberano",
     "reverencia": "animation.umbral.reverencia.ender_dragon",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.ender_dragon",
@@ -59,6 +62,7 @@
      },
      "pose",
      "aura",
+     "soberano",
      {
       "adornos": "query.property('umbral:rango') > 0"
      }
@@ -66,9 +70,7 @@
    },
    "render_controllers": [
     "controller.render.umbral",
-    {
-     "controller.render.umbral_adorno": "query.property('umbral:rango') > 0"
-    },
+    "controller.render.umbral_adorno",
     "controller.render.umbral_velo"
    ]
   }

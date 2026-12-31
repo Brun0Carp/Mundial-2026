@@ -1,0 +1,64 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.umbral.prision": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.75,
+   "bones": {
+    "raiz": {
+     "scale": {
+      "0.00": [
+       "query.property('umbral:ancho') * 1.3",
+       0,
+       "query.property('umbral:ancho') * 1.3"
+      ],
+      "0.14": [
+       "query.property('umbral:ancho')",
+       "query.property('umbral:alto') * 1.12",
+       "query.property('umbral:ancho')"
+      ],
+      "0.22": [
+       "query.property('umbral:ancho')",
+       "query.property('umbral:alto')",
+       "query.property('umbral:ancho')"
+      ],
+      "0.60": [
+       "query.property('umbral:ancho')",
+       "query.property('umbral:alto')",
+       "query.property('umbral:ancho')"
+      ],
+      "0.75": [
+       "query.property('umbral:ancho') * 0.8",
+       "query.property('umbral:alto') * 0.9",
+       "query.property('umbral:ancho') * 0.8"
+      ]
+     },
+     "rotation": [
+      0,
+      0,
+      "math.sin(query.life_time * 3000) * 2.2"
+     ]
+    },
+    "puas": {
+     "scale": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "0.20": [
+       0,
+       0,
+       0
+      ],
+      "0.32": [
+       1,
+       1,
+       1
+      ]
+     }
+    }
+   }
+  }
+ }
+}

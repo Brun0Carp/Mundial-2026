@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.snow_golem",
     "surgir": "animation.umbral.surgir.snow_golem",
     "hundir": "animation.umbral.hundir.snow_golem",
+    "surgir_jefe": "animation.umbral.surgir.snow_golem",
     "reverencia": "animation.umbral.reverencia.snow_golem",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.snow_golem",

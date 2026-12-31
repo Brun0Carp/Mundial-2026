@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.wither_skeleton",
     "surgir": "animation.umbral.surgir.wither_skeleton",
     "hundir": "animation.umbral.hundir.wither_skeleton",
+    "surgir_jefe": "animation.umbral.surgir.wither_skeleton",
     "reverencia": "animation.umbral.reverencia.wither_skeleton",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.wither_skeleton",

@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.cat",
     "surgir": "animation.umbral.surgir.cat",
     "hundir": "animation.umbral.hundir.cat",
+    "surgir_jefe": "animation.umbral.surgir.cat",
     "reverencia": "animation.umbral.reverencia.cat",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.cat",

@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.frostbite",
     "surgir": "animation.umbral.surgir.frostbite",
     "hundir": "animation.umbral.hundir.frostbite",
+    "surgir_jefe": "animation.umbral.surgir.frostbite",
     "reverencia": "animation.umbral.reverencia.frostbite",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.frostbite",

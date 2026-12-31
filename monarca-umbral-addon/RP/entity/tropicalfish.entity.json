@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.tropicalfish",
     "surgir": "animation.umbral.surgir.tropicalfish",
     "hundir": "animation.umbral.hundir.tropicalfish",
+    "surgir_jefe": "animation.umbral.surgir.tropicalfish",
     "reverencia": "animation.umbral.reverencia.tropicalfish",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.tropicalfish",

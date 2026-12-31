@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.breeze",
     "surgir": "animation.umbral.surgir.breeze",
     "hundir": "animation.umbral.hundir.breeze",
+    "surgir_jefe": "animation.umbral.surgir.breeze",
     "reverencia": "animation.umbral.reverencia.breeze",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.breeze",

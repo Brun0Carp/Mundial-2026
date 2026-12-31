@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.polar_bear",
     "surgir": "animation.umbral.surgir.polar_bear",
     "hundir": "animation.umbral.hundir.polar_bear",
+    "surgir_jefe": "animation.umbral.surgir.polar_bear",
     "reverencia": "animation.umbral.reverencia.polar_bear",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.polar_bear",

@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.rabbit",
     "surgir": "animation.umbral.surgir.rabbit",
     "hundir": "animation.umbral.hundir.rabbit",
+    "surgir_jefe": "animation.umbral.surgir.rabbit",
     "reverencia": "animation.umbral.reverencia.rabbit",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.rabbit",

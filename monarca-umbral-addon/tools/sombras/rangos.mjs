@@ -1,3 +1,4 @@
+import { soberano } from "./jefes.mjs";
 // Aspecto de cada rango: color y adornos. Los adornos se miden según la cabeza y el cuerpo de cada mob.
 export const COLOR = ["7fb4d8", "d6efff", "46f0a4", "3f92ff", "ffb02e", "ff3f58", "c85cff"]; // Eco … Astro Oscuro
 /** Desde qué rango (y hasta cuál) se ve cada hueso de adorno. */
@@ -12,7 +13,7 @@ const vol = (c) => c.size[0] * c.size[1] * c.size[2];
 export const marco = (w, h, roto) => { const t = (v) => (v <= 3 ? 0 : v <= 6 ? 1 : v <= 12 ? 2 : 3); return { uv: [t(w) * 32 + (roto ? 128 : 0), t(h) * 32], uv_size: [32, 32] }; };
 const MAT = { hueso: 0, filo: 1, luz: 2 };
 const cubo = (m, x, y, z, w, h, d, extra = {}) => { const u = { uv: [MAT[m] * 32, 128], uv_size: [32, 32] }; return { origin: R2([x, y, z]), size: R2([w, h, d]), uv: { north: u, south: u, east: u, west: u, up: u, down: u }, ...extra }; };
-export function adornos(F) {
+export function adornos(F, id) {
   const H = F.bones.find((b) => b.name === F.ojos[0]?.[0] && b.cubes.length) ?? F.bones.find((b) => b.cubes.length), hc = [...H.cubes].filter((c) => !c.luz).sort((a, b) => vol(b) - vol(a))[0] ?? H.cubes[0];
   const C = F.bones.find((b) => /^(body|upperbody|upperbodypart1|body0|body1|sulfur_cube|cube)$/i.test(b.name) && b.cubes.length) ?? H, cc = [...C.cubes].sort((a, b) => vol(b) - vol(a))[0];
   const giradas = (c) => { let b = caja([c]); if (c.rotation && Math.abs(c.rotation[0]) > 45) { const p = c.pivot, [y, z] = [b[1], b[2]]; b = [b[0], [p[1] + z[0] - p[2], p[1] + z[1] - p[2]], [p[2] - (y[1] - p[1]), p[2] - (y[0] - p[1])]]; } return b; };
@@ -50,5 +51,7 @@ export function adornos(F) {
   // Contorno: marcos de color sobre cada cara del cuerpo.
   const DESH = /leg|foot|haunch|^(right|left)_?arm|^arm[01]|tail|tentac|wing|fin$|spin|tornado|rods/i;
   const cuerpo = F.bones.map((b) => ({ name: b.name, ...(b.parent ? { parent: b.parent } : {}), pivot: R2(b.pivot), ...(b.rot.some(Boolean) ? { rotation: R2(b.rot) } : {}), cubes: b.cubes.filter((q) => !q.luz && Math.min(...q.size) > 0.2 && [...q.size].sort((x, y) => y - x)[1] >= 1.5).map((q) => { const [w, y, d] = q.size, r = DESH.test(b.name); return { origin: R2(q.origin), size: R2(q.size), inflate: +((q.inflate || 0) + 0.05).toFixed(3), ...(q.rotation ? { pivot: R2(q.pivot), rotation: R2(q.rotation) } : {}), uv: { north: marco(w, y, r), south: marco(w, y, r), east: marco(d, y, r), west: marco(d, y, r), up: marco(w, d, r), down: marco(w, d, r) } }; }) }));
-  return [...cuerpo, ...B];
+  // Los jefes cambian los cuernos y hombreras comunes por su forma de Soberano.
+  const propia = soberano(id), quita = propia.length ? (id === "warden" ? /cuerno|hombrera|pua_/ : id === "wither" ? /cuerno|hombrera|pua_|^ala_|punta_/ : /cuerno|hombrera|pua_|^ala_|punta_|corona/) : /^$/;
+  return [...cuerpo, ...B.filter((b) => !quita.test(b.name)), ...propia];
 }

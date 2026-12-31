@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.wolf",
     "surgir": "animation.umbral.surgir.wolf",
     "hundir": "animation.umbral.hundir.wolf",
+    "surgir_jefe": "animation.umbral.surgir.wolf",
     "reverencia": "animation.umbral.reverencia.wolf",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.wolf",

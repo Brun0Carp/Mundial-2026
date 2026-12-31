@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.evocation_illager",
     "surgir": "animation.umbral.surgir.evocation_illager",
     "hundir": "animation.umbral.hundir.evocation_illager",
+    "surgir_jefe": "animation.umbral.surgir.evocation_illager",
     "reverencia": "animation.umbral.reverencia.evocation_illager",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.evocation_illager",

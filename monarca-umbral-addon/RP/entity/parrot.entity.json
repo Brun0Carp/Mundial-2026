@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.parrot",
     "surgir": "animation.umbral.surgir.parrot",
     "hundir": "animation.umbral.hundir.parrot",
+    "surgir_jefe": "animation.umbral.surgir.parrot",
     "reverencia": "animation.umbral.reverencia.parrot",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.parrot",

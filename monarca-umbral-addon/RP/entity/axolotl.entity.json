@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.axolotl",
     "surgir": "animation.umbral.surgir.axolotl",
     "hundir": "animation.umbral.hundir.axolotl",
+    "surgir_jefe": "animation.umbral.surgir.axolotl",
     "reverencia": "animation.umbral.reverencia.axolotl",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.axolotl",

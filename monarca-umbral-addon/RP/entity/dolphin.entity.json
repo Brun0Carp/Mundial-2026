@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.dolphin",
     "surgir": "animation.umbral.surgir.dolphin",
     "hundir": "animation.umbral.hundir.dolphin",
+    "surgir_jefe": "animation.umbral.surgir.dolphin",
     "reverencia": "animation.umbral.reverencia.dolphin",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.dolphin",

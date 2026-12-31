@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.bogged",
     "surgir": "animation.umbral.surgir.bogged",
     "hundir": "animation.umbral.hundir.bogged",
+    "surgir_jefe": "animation.umbral.surgir.bogged",
     "reverencia": "animation.umbral.reverencia.bogged",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.bogged",

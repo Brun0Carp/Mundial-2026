@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.goat",
     "surgir": "animation.umbral.surgir.goat",
     "hundir": "animation.umbral.hundir.goat",
+    "surgir_jefe": "animation.umbral.surgir.goat",
     "reverencia": "animation.umbral.reverencia.goat",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.goat",

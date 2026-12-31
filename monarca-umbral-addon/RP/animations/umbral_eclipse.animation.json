@@ -1,0 +1,85 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.umbral.eclipse": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 4.4,
+   "bones": {
+    "raiz": {
+     "scale": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "0.15": [
+       "query.property('umbral:tam') * 0.25",
+       "query.property('umbral:tam') * 0.25",
+       "query.property('umbral:tam') * 0.25"
+      ],
+      "0.90": [
+       "query.property('umbral:tam') * 1.04",
+       "query.property('umbral:tam') * 1.04",
+       "query.property('umbral:tam') * 1.04"
+      ],
+      "1.20": [
+       "query.property('umbral:tam')",
+       "query.property('umbral:tam')",
+       "query.property('umbral:tam')"
+      ],
+      "3.50": [
+       "query.property('umbral:tam')",
+       "query.property('umbral:tam')",
+       "query.property('umbral:tam')"
+      ],
+      "3.65": [
+       "query.property('umbral:tam') * 1.12",
+       "query.property('umbral:tam') * 1.12",
+       "query.property('umbral:tam') * 1.12"
+      ],
+      "4.05": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "grietas": {
+     "scale": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "2.60": [
+       0,
+       0,
+       0
+      ],
+      "2.62": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "corona": {
+     "rotation": [
+      0,
+      0,
+      "query.life_time * 9"
+     ],
+     "scale": "1.0 + math.sin(query.life_time * 190) * 0.03"
+    },
+    "rayos": {
+     "rotation": [
+      0,
+      0,
+      "query.life_time * -6"
+     ],
+     "scale": "1.0 + math.sin(query.life_time * 120) * 0.06"
+    }
+   }
+  }
+ }
+}

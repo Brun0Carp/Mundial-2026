@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.mooshroom",
     "surgir": "animation.umbral.surgir.mooshroom",
     "hundir": "animation.umbral.hundir.mooshroom",
+    "surgir_jefe": "animation.umbral.surgir.mooshroom",
     "reverencia": "animation.umbral.reverencia.mooshroom",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.mooshroom",

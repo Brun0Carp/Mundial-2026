@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.zombie_horse",
     "surgir": "animation.umbral.surgir.zombie_horse",
     "hundir": "animation.umbral.hundir.zombie_horse",
+    "surgir_jefe": "animation.umbral.surgir.zombie_horse",
     "reverencia": "animation.umbral.reverencia.zombie_horse",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.zombie_horse",

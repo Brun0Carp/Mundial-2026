@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.skeleton",
     "surgir": "animation.umbral.surgir.skeleton",
     "hundir": "animation.umbral.hundir.skeleton",
+    "surgir_jefe": "animation.umbral.surgir.skeleton",
     "reverencia": "animation.umbral.reverencia.skeleton",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.skeleton",

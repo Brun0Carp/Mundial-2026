@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.panda",
     "surgir": "animation.umbral.surgir.panda",
     "hundir": "animation.umbral.hundir.panda",
+    "surgir_jefe": "animation.umbral.surgir.panda",
     "reverencia": "animation.umbral.reverencia.panda",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.panda",

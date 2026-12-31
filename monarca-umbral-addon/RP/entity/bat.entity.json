@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.bat",
     "surgir": "animation.umbral.surgir.bat",
     "hundir": "animation.umbral.hundir.bat",
+    "surgir_jefe": "animation.umbral.surgir.bat",
     "reverencia": "animation.umbral.reverencia.bat",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.bat",

@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.magma_cube",
     "surgir": "animation.umbral.surgir.magma_cube",
     "hundir": "animation.umbral.hundir.magma_cube",
+    "surgir_jefe": "animation.umbral.surgir.magma_cube",
     "reverencia": "animation.umbral.reverencia.magma_cube",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.magma_cube",

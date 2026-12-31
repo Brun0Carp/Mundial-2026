@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.fox",
     "surgir": "animation.umbral.surgir.fox",
     "hundir": "animation.umbral.hundir.fox",
+    "surgir_jefe": "animation.umbral.surgir.fox",
     "reverencia": "animation.umbral.reverencia.fox",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.fox",

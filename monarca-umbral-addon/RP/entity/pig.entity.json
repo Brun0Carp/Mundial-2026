@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.pig",
     "surgir": "animation.umbral.surgir.pig",
     "hundir": "animation.umbral.hundir.pig",
+    "surgir_jefe": "animation.umbral.surgir.pig",
     "reverencia": "animation.umbral.reverencia.pig",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.pig",

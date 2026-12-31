@@ -106,6 +106,7 @@ def ojo1(im,r,E,o):
     d=np.hypot(np.maximum(0,np.abs(gx-ex-ew/2)-ew/2),np.maximum(0,np.abs(gy-ey-eh/2)-eh/2)); t=im[Y:Y2,X:X2]; ha=np.exp(-(d/min(.6,w*.09))**2)*.8; t[...,:3]=lerp(t[...,:3],c('2f86d6'),ha[...,None]);t[...,3]=np.minimum(t[...,3],255-230*ha); q=d<=1e-6; t[q]=[225,245,255,8]
 def OCU(i,n):
     n=n.lower()
+    if i=='warden' and 'tendril' in n: return True # sus cuernos los reemplazan
     if i in('villager_v2','wandering_trader') and n in('leftarm','rightarm'): return True
     if i in MOSTRAR and re.search(MOSTRAR[i],n): return False
     return bool(OCULTA.match(n))

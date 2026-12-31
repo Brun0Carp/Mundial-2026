@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.horse",
     "surgir": "animation.umbral.surgir.horse",
     "hundir": "animation.umbral.hundir.horse",
+    "surgir_jefe": "animation.umbral.surgir.horse",
     "reverencia": "animation.umbral.reverencia.horse",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.horse",

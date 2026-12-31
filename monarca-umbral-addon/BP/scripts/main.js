@@ -3,14 +3,15 @@ import { MOBS, mobKey, TIER_XP } from "./mobs.js";
 import { isOwnDamage, heal, now, ok, alive, attempt, isPlayer, isShadow, clamp, burst, mid, hpOf, dist, sound } from "./util.js";
 import { getP, save, forget, applyStats, addXp, addMana, setLevel, maxMana, maxActive, xpNeed, questAdd, questDay } from "./player.js";
 import { initFx, marks, damage } from "./fx.js";
-import { initShadows, infoOf, ownerOf, onShadowDeath, onShadowHit, meleeDamage, addEcho, extract, recallAll, summonBest, activeOf, shadowXp } from "./shadows.js";
+import { initShadows, infoOf, ownerOf, onShadowDeath, onShadowHit, meleeDamage, addEcho, extract, recallAll, summonBest, activeOf, shadowXp, summon } from "./shadows.js";
+import { suelo } from "./ritual.js";
 import { cast, cycle, tirarBola } from "./skills.js";
 import { initBola } from "./bola.js";
 import { initTrial, awaken } from "./trial.js";
 import { g, bar } from "./ui.js";
 import { openMain, openStart, giveKit } from "./menus.js";
 
-export const VERSION = "0.8";
+export const VERSION = "0.9";
 const lastHit = new Map(); // id del enemigo → { pid, rec, t }: para muertes por caída, fuego, etc.
 
 // ───────── Daño ─────────
@@ -127,6 +128,11 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
   const pl = ev.sourceEntity; if (!pl || !isPlayer(pl)) return;
   if (ev.id === "umbral:menu") openMain(pl, ev.message === "clasico");
   else if (ev.id === "umbral:nivel") { const n = parseInt(ev.message); n > 0 ? setLevel(pl, n) : pl.sendMessage("§5[Sistema]§c Ejemplo: /scriptevent umbral:nivel 40"); }
+  else if (ev.id === "umbral:sombra") { // prueba: /scriptevent umbral:sombra warden 50
+    const [t, n] = ev.message.trim().split(/\s+/), k = MOBS[t] ? t : attempt(() => mobKey("minecraft:" + t)), p = getP(pl); if (!MOBS[k]) return pl.sendMessage("§5[Sistema]§c Ejemplo: /scriptevent umbral:sombra warden 50");
+    if (!p.cls) return pl.sendMessage("§5[Sistema]§c Primero debes despertar: /scriptevent umbral:despertar");
+    const rec = { i: p.next++, t: k, l: clamp(parseInt(n) || 30, 1, 100), x: 0, n: "", down: 0 }, v = pl.getViewDirection(), m = Math.hypot(v.x, v.z) || 1, l = pl.location; p.sh.push(rec); save(pl);
+    const e = summon(pl, rec, suelo(pl.dimension, { x: l.x + v.x / m * 7, y: l.y, z: l.z + v.z / m * 7 })); pl.sendMessage(e ? `§5[Sistema]§c ${MOBS[k].n}: ${e}.` : `§5[Sistema]§r ${MOBS[k].n} se une a tu ejército.`); }
   else if (ev.id === "umbral:bola") tirarBola(pl, 12); // prueba sin maná ni espera
   else if (ev.id === "umbral:despertar") awaken(pl);
 }, { namespaces: ["umbral"] });

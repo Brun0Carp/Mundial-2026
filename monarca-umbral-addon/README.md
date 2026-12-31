@@ -6,14 +6,14 @@ Es una obra propia inspirada en el género de "cazadores que suben de nivel": no
 
 ## La forma más fácil: mundo listo
 
-Abre `dist/MonarcaUmbral_v0.8.mcworld` con Minecraft. Se añade a tu lista de mundos con el add-on ya incluido y activado.
+Abre `dist/MonarcaUmbral_v0.9.mcworld` con Minecraft. Se añade a tu lista de mundos con el add-on ya incluido y activado.
 
 ## Instalar en un mundo tuyo
 
-1. Descarga `dist/MonarcaUmbral_v0.8.mcaddon`.
+1. Descarga `dist/MonarcaUmbral_v0.9.mcaddon`.
 2. Ábrelo con Minecraft (Archivos → tocar el archivo → *Abrir con Minecraft*) y espera el aviso de importación completada.
-3. Crea o edita un mundo → **Paquetes de comportamiento** → activa *Monarca Umbral v0.8*. Comprueba que en **Paquetes de recursos** también esté activo.
-4. Entra al mundo: debe salir el título «MONARCA UMBRAL v0.8 activo» y recibirás tres objetos.
+3. Crea o edita un mundo → **Paquetes de comportamiento** → activa *Monarca Umbral v0.9*. Comprueba que en **Paquetes de recursos** también esté activo.
+4. Entra al mundo: debe salir el título «MONARCA UMBRAL v0.9 activo» y recibirás tres objetos.
 
 Requiere Minecraft **1.21.90 o superior**. No hacen falta funciones experimentales. Haz una copia del mundo antes de añadirlo a una partida importante.
 
@@ -165,8 +165,8 @@ Las imágenes `docs/interfaz.png` y `docs/placas.png` son simulaciones hechas co
 ### Actualizar un mundo que ya tienes
 
 1. Haz una copia del mundo (Editar mundo → Copiar mundo).
-2. Abre `MonarcaUmbral_v0.8.mcaddon`.
-3. En los ajustes del mundo, quita la versión anterior y activa la v0.8 en **Paquetes de comportamiento** y en **Paquetes de recursos**.
+2. Abre `MonarcaUmbral_v0.9.mcaddon`.
+3. En los ajustes del mundo, quita la versión anterior y activa la v0.9 en **Paquetes de comportamiento** y en **Paquetes de recursos**.
 
 El add-on conserva su identificador, así que el progreso guardado sigue siendo válido.
 
@@ -218,3 +218,12 @@ Las medidas de los mobs parten de [bedrock-samples](https://github.com/Mojang/be
 | Astro Oscuro | 90 | Violeta | Eclipse y fragmentos en órbita |
 
 `docs/rangos.mp4` es una simulación, no una captura del juego. Colores y adornos: `tools/sombras/rangos.mjs`.
+
+## Novedades de la v0.9
+
+- **Ritual de los jefes** (Warden, Wither, Dragón del End y Guardián Anciano): eclipse, oscuridad, cristales y manos que brotan del charco, y un surgir de 4 segundos con rugido que empuja a los enemigos cercanos. Al regresar tras caer, surgen sin el ritual.
+- **Forma de Soberano**: Warden, Wither y Dragón tienen adornos exclusivos y un núcleo de luz en el pecho.
+- **Juicio**: la habilidad de los jefes encierra al enemigo en sombra y lo rompe en pedazos. No encierra a otros jefes.
+- Prueba (requiere trucos y haber despertado): `/scriptevent umbral:sombra warden 50`. También sirve con `wither`, `ender_dragon` o cualquier mob del bestiario.
+
+`docs/jefe.mp4` es una simulación, no una captura del juego. Diseño de los jefes: `tools/sombras/jefes.mjs`.

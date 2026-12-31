@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.creaking",
     "surgir": "animation.umbral.surgir.creaking",
     "hundir": "animation.umbral.hundir.creaking",
+    "surgir_jefe": "animation.umbral.surgir.creaking",
     "reverencia": "animation.umbral.reverencia.creaking",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.creaking",

@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.parched",
     "surgir": "animation.umbral.surgir.parched",
     "hundir": "animation.umbral.hundir.parched",
+    "surgir_jefe": "animation.umbral.surgir.parched",
     "reverencia": "animation.umbral.reverencia.parched",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.parched",

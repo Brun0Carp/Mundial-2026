@@ -1,0 +1,41 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.umbral_corona": {
+   "geometry": "Geometry.velo",
+   "materials": [
+    {
+     "*": "Material.velo"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "ignore_lighting": true
+  },
+  "controller.render.umbral_porrango": {
+   "arrays": {
+    "textures": {
+     "Array.rango": [
+      "Texture.rango0",
+      "Texture.rango1",
+      "Texture.rango2",
+      "Texture.rango3",
+      "Texture.rango4",
+      "Texture.rango5",
+      "Texture.rango6"
+     ]
+    }
+   },
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.rango[query.property('umbral:rango')]"
+   ]
+  }
+ }
+}

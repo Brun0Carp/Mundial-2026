@@ -33,6 +33,11 @@ for q,h in enumerate(COLOR):
         if m==1: e=np.clip(1-np.abs(xx2-15.5)/9,0,1)[...,None];t[...,:3]=t[...,:3]*(1-e)+k*e*.55;t[...,3]=255-170*e[...,0];t[d<4,:3]=k*.8+51;t[d<4,3]=12
         if m==2: t[...,:3]=k*.55+255*.45*(.6+.4*ru2[...,None]);t[...,3]=10;t[d<5,:3]=k
         L[256:320,m*64:m*64+64]=t.repeat(2,0).repeat(2,1)
+    # cristal: celdas con aristas encendidas · núcleo: luz con destellos · negro: pupila
+    y6,x6=np.mgrid[0:64,0:64]; pts=np.random.default_rng(9).random((15,2))*64; ds=np.sort(np.stack([np.hypot(x6-px_,y6-py_) for px_,py_ in pts]),0); e=np.clip(1-(ds[1]-ds[0])/2.1,0,1)*.85; f=(np.argmin(np.stack([np.hypot(x6-px_,y6-py_) for px_,py_ in pts]),0)*37%11)/11; dd=np.minimum(np.minimum(x6,63-x6),np.minimum(y6,63-y6)); e=np.maximum(e,(dd<2)*.9)
+    t=np.zeros((64,64,4)); t[...,:3]=(np.array([7,11,22])+k*(.05+.20*f)[...,None])*(1-e[...,None])+(k*.78+56)*e[...,None]; t[...,3]=95-83*np.clip(e,0,1); L[256:320,192:256]=t
+    r6=np.hypot(x6-31.5,y6-31.5)/31.5; th=np.arctan2(y6-31.5,x6-31.5); g6=np.clip(1.15-r6*(.95+.12*np.sin(th*8)),0,1)**.8; t=np.zeros((64,64,4)); t[...,:3]=k*.55*g6[...,None]+255*np.clip(g6*1.25-.45,0,1)[...,None]; t[...,3]=8; t[r6>1.02+.06*np.sin(th*8)]=0; L[256:320,256:320]=t
+    t=np.zeros((64,64,4)); t[...,:3]=[1,2,5]; t[...,3]=255; t[dd<4,:3]=k*.6; t[dd<4,3]=40; L[256:320,320:384]=t
     guardar(L,f'rango_{q}')
 # Partículas (32 px cada una): 0 trozo con borde frío · 1 lengua de sombra · 2 bocanada · 3 niebla
 P=np.zeros((32,128,4));yy,xx=np.mgrid[0:32,0:32]-15.5;g=np.random.default_rng(4);ru=np.kron(g.random((16,16)),np.ones((2,2)))
@@ -51,3 +56,28 @@ Z[:,32:64]=np.exp(-(xx/5.2)**2)*np.clip(np.sin(np.clip((yy+15.5)/31,0,1)*np.pi),
 Z[:,64:96]=np.clip(np.exp(-(xx/4)**2-(yy/3.2)**2)+.75*np.exp(-(xx/9)**2-(yy/.9)**2)+.3*np.exp(-(xx/.9)**2-(yy/6)**2),0,1)*np.clip(1.25-r,0,1)
 th=np.arctan2(yy,xx);Z[:,96:]=np.clip(1-r,0,1)**1.4*(.62+.38*np.sin(th*9+np.sin(th*4)*2))
 Image.fromarray(np.dstack([np.full((32,128,3),255),np.clip(Z,0,1)*255]).astype('uint8'),'RGBA').save(R+'/luz.png',optimize=True)
+
+# Rayos (4 variantes de 32 px, blancos)
+Q=np.zeros((128,128)); g=np.random.default_rng(12)
+for v in range(4):
+    x0=16.; xs=[]
+    for y0 in range(128): x0+=g.normal(0,1.1)+(16-x0)*.05+(g.random()<.09)*g.normal(0,5); x0=min(26,max(6,x0)); xs.append(x0)
+    for y0,xc in enumerate(xs):
+        d=np.abs(np.arange(32)-xc); f=min(1,(127-y0)/14,y0/4+.3); Q[y0,v*32:v*32+32]=np.clip(np.clip(1.7-d,0,1)+.5*np.exp(-(d/3.4)**2),0,1)*f
+    for _ in range(3): # ramas
+        y0=int(g.integers(15,95)); xc=xs[y0]; s0=g.choice([-1,1])
+        for q in range(int(g.integers(9,20))):
+            xc+=s0*g.random()*1.3; yq=y0+q
+            if yq<128: d=np.abs(np.arange(32)-xc); Q[yq,v*32:v*32+32]=np.maximum(Q[yq,v*32:v*32+32],np.clip(1.2-d,0,1)*.75*(1-q/20))
+Image.fromarray(np.dstack([np.full((128,128,3),255),np.clip(Q,0,1)*255]).astype('uint8'),'RGBA').save(R+'/rayos.png',optimize=True)
+# Eclipse 512×512: disco · corona · disco agrietado · rayos de la corona
+M=256; y7,x7=np.mgrid[0:M,0:M]; x7=(x7-127.5)/127.5; y7=(y7-127.5)/127.5; r=np.hypot(x7,y7); th=np.arctan2(y7,x7); hielo=np.array([170,220,255.]); X=np.zeros((512,512,4))
+d=X[:M,:M]; d[r<.72]=[2,3,7,255]; bo=(r<.72)&(r>.70); d[bo,:3]=[225,244,255]; d[bo,3]=8
+fil=sum(np.sin(th*n+p)*a for n,p,a in((7,.4,.5),(13,2.1,.35),(29,1.2,.3),(53,.3,.22))); w=np.clip(1-(r-.70)/(.17+.075*fil),0,1)**1.9; co=X[:M,M:]; co[...,:3]=hielo*.8+255*.2*w[...,None]; co[...,3]=np.where(r>.69,w*235,0)
+g=np.random.default_rng(5); c7=X[M:,:M]; c7[...]=d
+for _ in range(7):
+    px_,py_=0.,0.; an=g.random()*6.28
+    for q in range(70):
+        an+=g.normal(0,.28); px_+=np.cos(an)*.0115; py_+=np.sin(an)*.0115; h=np.hypot(x7-px_,y7-py_)<.012*(1.15-q/90); h&=r<.71; c7[h,:3]=[215,240,255]; c7[h,3]=8
+ra=X[M:,M:]; ray=np.clip(sum(np.maximum(0,np.sin(th*n+p))**9 for n,p in((5,.7),(9,2.),(4,1.3)))*.5,0,1); ra[...,:3]=hielo; ra[...,3]=np.where(r>.44,(ray*.8+.2)*np.clip(1-(r-.44)/.56,0,1)**1.7*150,0)
+Image.fromarray(np.clip(X,0,255).astype('uint8'),'RGBA').save(R+'/eclipse.png',optimize=True)

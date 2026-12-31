@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.creeper",
     "surgir": "animation.umbral.surgir.creeper",
     "hundir": "animation.umbral.hundir.creeper",
+    "surgir_jefe": "animation.umbral.surgir.creeper",
     "reverencia": "animation.umbral.reverencia.creeper",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.creeper",

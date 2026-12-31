@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.piglin",
     "surgir": "animation.umbral.surgir.piglin",
     "hundir": "animation.umbral.hundir.piglin",
+    "surgir_jefe": "animation.umbral.surgir.piglin",
     "reverencia": "animation.umbral.reverencia.piglin",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.piglin",

@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.zombie_villager_v2",
     "surgir": "animation.umbral.surgir.zombie_villager_v2",
     "hundir": "animation.umbral.hundir.zombie_villager_v2",
+    "surgir_jefe": "animation.umbral.surgir.zombie_villager_v2",
     "reverencia": "animation.umbral.reverencia.zombie_villager_v2",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.zombie_villager_v2",

@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.sniffer",
     "surgir": "animation.umbral.surgir.sniffer",
     "hundir": "animation.umbral.hundir.sniffer",
+    "surgir_jefe": "animation.umbral.surgir.sniffer",
     "reverencia": "animation.umbral.reverencia.sniffer",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.sniffer",

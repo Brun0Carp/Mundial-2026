@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.drowned",
     "surgir": "animation.umbral.surgir.drowned",
     "hundir": "animation.umbral.hundir.drowned",
+    "surgir_jefe": "animation.umbral.surgir.drowned",
     "reverencia": "animation.umbral.reverencia.drowned",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.drowned",

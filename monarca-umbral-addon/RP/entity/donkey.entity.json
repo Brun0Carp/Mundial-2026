@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.donkey",
     "surgir": "animation.umbral.surgir.donkey",
     "hundir": "animation.umbral.hundir.donkey",
+    "surgir_jefe": "animation.umbral.surgir.donkey",
     "reverencia": "animation.umbral.reverencia.donkey",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.donkey",

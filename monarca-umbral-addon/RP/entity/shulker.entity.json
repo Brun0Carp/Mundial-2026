@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.shulker",
     "surgir": "animation.umbral.surgir.shulker",
     "hundir": "animation.umbral.hundir.shulker",
+    "surgir_jefe": "animation.umbral.surgir.shulker",
     "reverencia": "animation.umbral.reverencia.shulker",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.shulker",

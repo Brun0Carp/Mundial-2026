@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.glow_squid",
     "surgir": "animation.umbral.surgir.glow_squid",
     "hundir": "animation.umbral.hundir.glow_squid",
+    "surgir_jefe": "animation.umbral.surgir.glow_squid",
     "reverencia": "animation.umbral.reverencia.glow_squid",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.glow_squid",

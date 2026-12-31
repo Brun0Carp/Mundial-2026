@@ -1,11 +1,11 @@
 // Ejército: ecos de los caídos, extracción, invocación, nivelación e IA de habilidades.
 import { world, system } from "@minecraft/server";
-import { MOBS, RANKS, rankOf, TIER_LEVEL } from "./mobs.js";
+import { MOBS, RANKS, rankOf, TIER_LEVEL, mobKey } from "./mobs.js";
 import { now, ok, alive, attempt, clamp, dist, hpOf, mid, burst, luz, ring, sound, later, isShadow, FAMILY, DIMS, freeSpot } from "./util.js";
 import { getP, save, maxActive, maxStore } from "./player.js";
 import { run } from "./fx.js";
 import { plate } from "./ui.js";
-import { POSE, T_SURGIR, pose, charco, cerrar, surgir, hundir, quieta, mirar, suelo, grito, efecto, limpiarCharcos } from "./ritual.js";
+import { POSE, T_SURGIR, T_JEFE, esJefe, ritualJefe, juicio, initRitual, pose, charco, cerrar, surgir, hundir, quieta, mirar, suelo, grito, efecto, limpiarCharcos } from "./ritual.js";
 
 /** clave "idJugador|idSombra" → { e, pid, rec, cd, miss } */
 export const active = new Map();
@@ -21,7 +21,7 @@ export const shadowName = (r) => r.n || MOBS[r.t].n;
 /** Actualiza la placa sobre la cabeza solo si algo cambió. */
 export function refresh(a, p) {
   if (!ok(a.e)) return;
-  if (now() - a.nace < T_SURGIR - 4) return; // la placa aparece cuando ya salió del suelo
+  if (now() - a.nace < a.sale - 4) return; // la placa aparece cuando ya salió del suelo
   const h = hpOf(a.e); if (!h) return;
   const t = plate(a.rec, shadowName(a.rec), h.currentValue, h.effectiveMax, meleeDamage(a.rec, p), p.opt.plate);
   if (t !== a.tag) { a.e.nameTag = t; a.tag = t; }
@@ -82,7 +82,8 @@ export function extract(player) {
 
 // ───────── Invocar y guardar ─────────
 /** grupo: el charco lo pone quien invoca a todo el ejército. */
-export function summon(player, rec, at, grupo = false) {
+/** vuelve: regreso automático, sin el ritual largo de los jefes. */
+export function summon(player, rec, at, grupo = false, vuelve = false) {
   const p = getP(player), key = keyOf(player.id, rec.i);
   if (active.has(key)) return "ya está fuera";
   if (rec.down > now()) return `se recompone (${Math.ceil((rec.down - now()) / 20)} s)`;
@@ -91,13 +92,14 @@ export function summon(player, rec, at, grupo = false) {
   if (!at) at = freeSpot(player.dimension, player.location);
   try { e = player.dimension.spawnEntity(`umbral:s_${rec.t}`, at); }
   catch (x) { return `no se pudo invocar aquí`; }
-  e.setDynamicProperty("k", key); 
+  const jefe = esJefe(rec.t) && !vuelve; e.setDynamicProperty("k", key); 
   attempt(() => e.getComponent("minecraft:tameable")?.tame(player));
-  active.set(key, { e, pid: player.id, rec, cd: now() + 45, miss: 0, nace: now() });
+  active.set(key, { e, pid: player.id, rec, cd: now() + (jefe ? T_JEFE + 10 : 45), miss: 0, nace: now(), sale: jefe ? T_JEFE : T_SURGIR });
   e.triggerEvent(`umbral:rango_${rankOf(rec.l)}`); e.triggerEvent(`umbral:modo_${p.mode}`);
   later(2, () => { if (ok(e)) { hpOf(e)?.resetToMaxValue(); const a = active.get(key); if (a) refresh(a, p); } });
-  if (!grupo) { const g = suelo(e.dimension, at, 1, 4); if (g) charco(e.dimension, g, ancho(rec.t) * 1.5, 1, 40); sound(e.dimension, "mob.warden.dig", at, 0.5, 1.2); }
-  aspecto(e, rankOf(rec.l), player); surgir(e, player.location);
+  if (!grupo) { const g = suelo(e.dimension, at, 1, 4); if (g) charco(e.dimension, g, jefe ? 5.4 : ancho(rec.t) * 1.5, 1, jefe ? 84 : 40); sound(e.dimension, "mob.warden.dig", at, 0.5, 1.2); }
+  aspecto(e, rankOf(rec.l), player); surgir(e, player.location, jefe);
+  if (jefe && !(grupo && grupo !== rec)) { try { ritualJefe(player, e, rec.t, shadowName(rec), rankOf(rec.l), COLOR_RANGO[rankOf(rec.l)]); } catch (x) { console.warn(`[Umbral] ritual: ${x}\n${x?.stack}`); } }
   return "";
 }
 export function recall(key) {
@@ -116,12 +118,13 @@ export function summonBest(player) {
   const fila = Math.min(5, Math.max(3, Math.ceil(Math.sqrt(l.length * 1.6)))), sep = 2.3, filas = Math.ceil(l.length / fila);
   // Los más anchos van atrás para no tapar a los demás.
   const orden = [...l].sort((a, b) => MOBS[a.t].h - MOBS[b.t].h);
+  const mayor = orden.filter((r) => esJefe(r.t)).at(-1); // en grupo, un solo ritual: el del jefe más grande
   orden.forEach((r, i) => {
     const y = Math.floor(i / fila), enFila = Math.min(fila, l.length - y * fila), x = (i % fila - (enFila - 1) / 2) * sep, z = 4.5 + y * sep;
-    const g = suelo(dim, { x: o.x + f.x * z - f.z * x, y: o.y, z: o.z + f.z * z + f.x * x }); if (!summon(player, r, g ?? undefined, true)) n++;
+    const g = suelo(dim, { x: o.x + f.x * z - f.z * x, y: o.y, z: o.z + f.z * z + f.x * x }); if (!summon(player, r, g ?? undefined, mayor ?? true)) n++;
   });
   const c = suelo(dim, { x: o.x + f.x * (4.5 + (filas - 1) * sep / 2), y: o.y, z: o.z + f.z * (4.5 + (filas - 1) * sep / 2) });
-  if (n) { grito(player); if (c) charco(dim, c, Math.max(3, fila * sep * 0.62, filas * sep * 0.7) + 1.2, 1, 55); }
+  if (n) { grito(player); if (c) charco(dim, c, Math.max(3, fila * sep * 0.62, filas * sep * 0.7) + 1.2, 1, mayor ? 86 : 55); }
   return n;
 }
 export function setMode(player, mode) {
@@ -155,7 +158,7 @@ export function onShadowDeath(e) {
   const p = getP(pl), cost = 5 + MOBS[a.rec.t].t * 5;
   if (p.mana >= cost) {
     p.mana -= cost; a.rec.down = now() + 100;
-    later(105, () => { if (ok(pl) && getP(pl).sh.includes(a.rec)) summon(pl, a.rec); });
+    later(105, () => { if (ok(pl) && getP(pl).sh.includes(a.rec)) summon(pl, a.rec, undefined, false, true); });
   } else { a.rec.down = now() + 1200; pl.sendMessage(`§5[Sistema]§7 ${shadowName(a.rec)} cayó sin maná para regresar. Volverá en 60 s.`); }
 }
 
@@ -164,8 +167,11 @@ function useAbility(a, pl, target, onHit) {
   a.cd = now() + ab.cd * 20 * fast;
   sound(a.e.dimension, ab.s, a.e.location, 0.7, 0.8);
   if (target !== a.e) burst(target.dimension, mid(target), ab.c); else ring(a.e.dimension, a.e.location, 1, ab.c, 8);
+  // Los jefes encierran al objetivo en sombra; el daño llega al romperse.
+  let espera = onHit ? 11 : 0;
+  if (esJefe(a.rec.t) && target !== a.e && (hpOf(target)?.effectiveMax ?? 0) < 150) { const m = MOBS[attempt(() => mobKey(target.typeId))] ?? { w: 0.8, h: 1.8 }, r = rankOf(a.rec.l); espera = juicio(target, m.w, m.h, r, COLOR_RANGO[r]); }
   // Tras un golpe el objetivo es inmune medio segundo: el daño extra espera a que termine.
-  run({ s: a.e, o: pl, t: target, p: power(a.rec, p), c: ab.c, delay: onHit ? 11 : 0, rec: a.rec }, ab.fx);
+  run({ s: a.e, o: pl, t: target, p: power(a.rec, p), c: ab.c, delay: espera, rec: a.rec }, ab.fx);
 }
 export function onShadowHit(e, target) {
   const a = infoOf(e); if (a) enCombate(a.pid); if (!a || MOBS[a.rec.t].a.k !== "hit" || a.cd > now()) return;
@@ -183,12 +189,12 @@ function reverencias(players) {
     if (q.hasta) { if (t >= q.hasta || q.t === t) { levantar(pid); if (q.t === t) q.hasta = 0; else peleas.delete(pid); } else for (const a of activeOf(pid)) if (a.rev && ok(a.e)) mirar(a.e, pl.location); continue; }
     if (t - q.t < 30) continue;
     q.hasta = t + 90; sound(pl.dimension, "mob.warden.heartbeat", pl.location, 0.8, 0.7);
-    for (const a of activeOf(pid)) { a.rev = ok(a.e) && t - a.nace > T_SURGIR + 10 && dist(a.e.location, pl.location) < 20; if (a.rev) { quieta(a.e, 90); mirar(a.e, pl.location); pose(a.e, POSE.reverencia); } }
+    for (const a of activeOf(pid)) { a.rev = ok(a.e) && t - a.nace > a.sale + 10 && dist(a.e.location, pl.location) < 20; if (a.rev) { quieta(a.e, 90); mirar(a.e, pl.location); pose(a.e, POSE.reverencia); } }
   }
 }
 
 export function initShadows() {
-  later(45, limpiarCharcos);
+  later(45, limpiarCharcos); initRitual();
   // Comportamiento, 2 veces por segundo
   system.runInterval(() => {
     const players = new Map(world.getAllPlayers().map((p) => [p.id, p])), t = now(); reverencias(players);
@@ -197,7 +203,7 @@ export function initShadows() {
       if (!pl) { recall(k); continue; }
       if (!ok(a.e)) {
         // El trozo de mundo se descargó: la sombra vuelve junto a su dueño.
-        if (++a.miss > 2) { active.delete(k); if (alive(pl)) summon(pl, a.rec); }
+        if (++a.miss > 2) { active.delete(k); if (alive(pl)) summon(pl, a.rec, undefined, false, true); }
         continue;
       }
       a.miss = 0;
@@ -208,7 +214,7 @@ export function initShadows() {
           if (alive(pl)) a.e.teleport(freeSpot(pl.dimension, pl.location), { dimension: pl.dimension });
           continue;
         }
-        if (t - a.nace < T_SURGIR) continue;
+        if (t - a.nace < a.sale) continue;
         const ab = MOBS[a.rec.t].a;
         if (a.cd > t || ab.k === "hit") continue;
         if (ab.k === "aura") { useAbility(a, pl, a.e, false); continue; }

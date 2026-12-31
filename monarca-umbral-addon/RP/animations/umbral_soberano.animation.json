@@ -1,0 +1,193 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.umbral.soberano": {
+   "loop": true,
+   "bones": {
+    "s_nucleo": {
+     "scale": "1.0 + math.sin(query.life_time * 150) * 0.05"
+    },
+    "s_pupila": {
+     "position": [
+      "math.sin(query.life_time * 37) * math.cos(query.life_time * 91) * 1.6",
+      "math.sin(query.life_time * 53) * 0.8",
+      0
+     ]
+    },
+    "s_aro": {
+     "rotation": [
+      0,
+      0,
+      "query.life_time * -22"
+     ]
+    },
+    "s_abanico": {
+     "rotation": [
+      0,
+      0,
+      "math.sin(query.life_time * 45) * 5.0"
+     ],
+     "position": [
+      0,
+      "math.sin(query.life_time * 80) * 0.9",
+      0
+     ]
+    },
+    "s_garra_l0": {
+     "rotation": [
+      "math.sin(query.life_time * 95 + 0) * 7.0",
+      0,
+      0
+     ]
+    },
+    "s_garra_l1": {
+     "rotation": [
+      "math.sin(query.life_time * 95 + 40) * 7.0",
+      0,
+      0
+     ]
+    },
+    "s_garra_l2": {
+     "rotation": [
+      "math.sin(query.life_time * 95 + 80) * 7.0",
+      0,
+      0
+     ]
+    },
+    "s_garra_l3": {
+     "rotation": [
+      "math.sin(query.life_time * 95 + 120) * 7.0",
+      0,
+      0
+     ]
+    },
+    "s_una_l0": {
+     "rotation": [
+      "math.sin(query.life_time * 95 + 0) * 11.0",
+      0,
+      0
+     ]
+    },
+    "s_una_l1": {
+     "rotation": [
+      "math.sin(query.life_time * 95 + 40) * 11.0",
+      0,
+      0
+     ]
+    },
+    "s_una_l2": {
+     "rotation": [
+      "math.sin(query.life_time * 95 + 80) * 11.0",
+      0,
+      0
+     ]
+    },
+    "s_una_l3": {
+     "rotation": [
+      "math.sin(query.life_time * 95 + 120) * 11.0",
+      0,
+      0
+     ]
+    },
+    "s_hoz_l0": {
+     "rotation": [
+      0,
+      "1 * math.sin(query.life_time * 80 + 0) * 8.0",
+      "1 * math.sin(query.life_time * 80 + 0) * 6.0"
+     ]
+    },
+    "s_hoz_l1": {
+     "rotation": [
+      0,
+      "1 * math.sin(query.life_time * 80 + 40) * 8.0",
+      "1 * math.sin(query.life_time * 80 + 40) * 6.0"
+     ]
+    },
+    "s_hoz_l2": {
+     "rotation": [
+      0,
+      "1 * math.sin(query.life_time * 80 + 80) * 8.0",
+      "1 * math.sin(query.life_time * 80 + 80) * 6.0"
+     ]
+    },
+    "s_garra_r0": {
+     "rotation": [
+      "math.sin(query.life_time * 95 + 0) * 7.0",
+      0,
+      0
+     ]
+    },
+    "s_garra_r1": {
+     "rotation": [
+      "math.sin(query.life_time * 95 + 40) * 7.0",
+      0,
+      0
+     ]
+    },
+    "s_garra_r2": {
+     "rotation": [
+      "math.sin(query.life_time * 95 + 80) * 7.0",
+      0,
+      0
+     ]
+    },
+    "s_garra_r3": {
+     "rotation": [
+      "math.sin(query.life_time * 95 + 120) * 7.0",
+      0,
+      0
+     ]
+    },
+    "s_una_r0": {
+     "rotation": [
+      "math.sin(query.life_time * 95 + 0) * 11.0",
+      0,
+      0
+     ]
+    },
+    "s_una_r1": {
+     "rotation": [
+      "math.sin(query.life_time * 95 + 40) * 11.0",
+      0,
+      0
+     ]
+    },
+    "s_una_r2": {
+     "rotation": [
+      "math.sin(query.life_time * 95 + 80) * 11.0",
+      0,
+      0
+     ]
+    },
+    "s_una_r3": {
+     "rotation": [
+      "math.sin(query.life_time * 95 + 120) * 11.0",
+      0,
+      0
+     ]
+    },
+    "s_hoz_r0": {
+     "rotation": [
+      0,
+      "-1 * math.sin(query.life_time * 80 + 0) * 8.0",
+      "-1 * math.sin(query.life_time * 80 + 0) * 6.0"
+     ]
+    },
+    "s_hoz_r1": {
+     "rotation": [
+      0,
+      "-1 * math.sin(query.life_time * 80 + 40) * 8.0",
+      "-1 * math.sin(query.life_time * 80 + 40) * 6.0"
+     ]
+    },
+    "s_hoz_r2": {
+     "rotation": [
+      0,
+      "-1 * math.sin(query.life_time * 80 + 80) * 8.0",
+      "-1 * math.sin(query.life_time * 80 + 80) * 6.0"
+     ]
+    }
+   }
+  }
+ }
+}

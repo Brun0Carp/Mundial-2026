@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.slime",
     "surgir": "animation.umbral.surgir.slime",
     "hundir": "animation.umbral.hundir.slime",
+    "surgir_jefe": "animation.umbral.surgir.slime",
     "reverencia": "animation.umbral.reverencia.slime",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.slime",

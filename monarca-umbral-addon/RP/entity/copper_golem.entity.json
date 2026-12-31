@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.copper_golem",
     "surgir": "animation.umbral.surgir.copper_golem",
     "hundir": "animation.umbral.hundir.copper_golem",
+    "surgir_jefe": "animation.umbral.surgir.copper_golem",
     "reverencia": "animation.umbral.reverencia.copper_golem",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.copper_golem",

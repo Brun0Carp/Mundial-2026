@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.frog",
     "surgir": "animation.umbral.surgir.frog",
     "hundir": "animation.umbral.hundir.frog",
+    "surgir_jefe": "animation.umbral.surgir.frog",
     "reverencia": "animation.umbral.reverencia.frog",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.frog",

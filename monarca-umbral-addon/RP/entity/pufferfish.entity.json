@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.pufferfish",
     "surgir": "animation.umbral.surgir.pufferfish",
     "hundir": "animation.umbral.hundir.pufferfish",
+    "surgir_jefe": "animation.umbral.surgir.pufferfish",
     "reverencia": "animation.umbral.reverencia.pufferfish",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.pufferfish",

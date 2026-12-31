@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.spider",
     "surgir": "animation.umbral.surgir.spider",
     "hundir": "animation.umbral.hundir.spider",
+    "surgir_jefe": "animation.umbral.surgir.spider",
     "reverencia": "animation.umbral.reverencia.spider",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.spider",

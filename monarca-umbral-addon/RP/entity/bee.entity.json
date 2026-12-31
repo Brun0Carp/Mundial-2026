@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.bee",
     "surgir": "animation.umbral.surgir.bee",
     "hundir": "animation.umbral.hundir.bee",
+    "surgir_jefe": "animation.umbral.surgir.bee",
     "reverencia": "animation.umbral.reverencia.bee",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.bee",

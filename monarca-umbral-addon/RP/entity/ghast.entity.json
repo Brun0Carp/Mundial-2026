@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.ghast",
     "surgir": "animation.umbral.surgir.ghast",
     "hundir": "animation.umbral.hundir.ghast",
+    "surgir_jefe": "animation.umbral.surgir.ghast",
     "reverencia": "animation.umbral.reverencia.ghast",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.ghast",

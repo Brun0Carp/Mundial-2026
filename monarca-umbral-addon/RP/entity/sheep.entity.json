@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.sheep",
     "surgir": "animation.umbral.surgir.sheep",
     "hundir": "animation.umbral.hundir.sheep",
+    "surgir_jefe": "animation.umbral.surgir.sheep",
     "reverencia": "animation.umbral.reverencia.sheep",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.sheep",

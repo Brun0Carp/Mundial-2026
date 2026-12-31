@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.iron_golem",
     "surgir": "animation.umbral.surgir.iron_golem",
     "hundir": "animation.umbral.hundir.iron_golem",
+    "surgir_jefe": "animation.umbral.surgir.iron_golem",
     "reverencia": "animation.umbral.reverencia.iron_golem",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.iron_golem",

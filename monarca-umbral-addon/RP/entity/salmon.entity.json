@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.salmon",
     "surgir": "animation.umbral.surgir.salmon",
     "hundir": "animation.umbral.hundir.salmon",
+    "surgir_jefe": "animation.umbral.surgir.salmon",
     "reverencia": "animation.umbral.reverencia.salmon",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.salmon",

@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.camel",
     "surgir": "animation.umbral.surgir.camel",
     "hundir": "animation.umbral.hundir.camel",
+    "surgir_jefe": "animation.umbral.surgir.camel",
     "reverencia": "animation.umbral.reverencia.camel",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.camel",

@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.ocelot",
     "surgir": "animation.umbral.surgir.ocelot",
     "hundir": "animation.umbral.hundir.ocelot",
+    "surgir_jefe": "animation.umbral.surgir.ocelot",
     "reverencia": "animation.umbral.reverencia.ocelot",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.ocelot",

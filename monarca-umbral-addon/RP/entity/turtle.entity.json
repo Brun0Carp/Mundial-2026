@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.turtle",
     "surgir": "animation.umbral.surgir.turtle",
     "hundir": "animation.umbral.hundir.turtle",
+    "surgir_jefe": "animation.umbral.surgir.turtle",
     "reverencia": "animation.umbral.reverencia.turtle",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.turtle",

@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.enderman",
     "surgir": "animation.umbral.surgir.enderman",
     "hundir": "animation.umbral.hundir.enderman",
+    "surgir_jefe": "animation.umbral.surgir.enderman",
     "reverencia": "animation.umbral.reverencia.enderman",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.enderman",

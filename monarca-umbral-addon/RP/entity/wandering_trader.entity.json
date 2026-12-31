@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.wandering_trader",
     "surgir": "animation.umbral.surgir.wandering_trader",
     "hundir": "animation.umbral.hundir.wandering_trader",
+    "surgir_jefe": "animation.umbral.surgir.wandering_trader",
     "reverencia": "animation.umbral.reverencia.wandering_trader",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.wandering_trader",

@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.tadpole",
     "surgir": "animation.umbral.surgir.tadpole",
     "hundir": "animation.umbral.hundir.tadpole",
+    "surgir_jefe": "animation.umbral.surgir.tadpole",
     "reverencia": "animation.umbral.reverencia.tadpole",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.tadpole",

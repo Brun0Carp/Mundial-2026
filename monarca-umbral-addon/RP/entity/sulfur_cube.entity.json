@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.sulfur_cube",
     "surgir": "animation.umbral.surgir.sulfur_cube",
     "hundir": "animation.umbral.hundir.sulfur_cube",
+    "surgir_jefe": "animation.umbral.surgir.sulfur_cube",
     "reverencia": "animation.umbral.reverencia.sulfur_cube",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.sulfur_cube",

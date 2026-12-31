@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.vindicator",
     "surgir": "animation.umbral.surgir.vindicator",
     "hundir": "animation.umbral.hundir.vindicator",
+    "surgir_jefe": "animation.umbral.surgir.vindicator",
     "reverencia": "animation.umbral.reverencia.vindicator",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.vindicator",

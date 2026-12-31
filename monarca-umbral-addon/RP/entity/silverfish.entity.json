@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.silverfish",
     "surgir": "animation.umbral.surgir.silverfish",
     "hundir": "animation.umbral.hundir.silverfish",
+    "surgir_jefe": "animation.umbral.surgir.silverfish",
     "reverencia": "animation.umbral.reverencia.silverfish",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.silverfish",

@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.chicken",
     "surgir": "animation.umbral.surgir.chicken",
     "hundir": "animation.umbral.hundir.chicken",
+    "surgir_jefe": "animation.umbral.surgir.chicken",
     "reverencia": "animation.umbral.reverencia.chicken",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.chicken",

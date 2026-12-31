@@ -45,6 +45,7 @@
     "ataque": "animation.umbral.ataque.phantom",
     "surgir": "animation.umbral.surgir.phantom",
     "hundir": "animation.umbral.hundir.phantom",
+    "surgir_jefe": "animation.umbral.surgir.phantom",
     "reverencia": "animation.umbral.reverencia.phantom",
     "pose": "controller.animation.umbral.pose",
     "aura": "controller.animation.umbral.aura.phantom",
